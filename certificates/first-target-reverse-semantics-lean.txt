@@ -1,0 +1,22 @@
+Command: /Users/marcospozzi/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean -o /private/tmp/first-target-build/FirstTargetReverseSemantics.olean FirstTargetReverseSemantics.lean
+'BeyondStrassen.FirstTargetReverseSemantics.eval_add' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetReverseSemantics.program_has_realization' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetReverseSemantics.realization_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetReverseSemantics.saturation_no_feedback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetReverseSemantics.program_saturation_no_feedback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetReverseSemantics.program_saturation_preserves_decoders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Exit: 0
+
+Command: /Users/marcospozzi/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker -v FirstTargetReverseSemantics
+replaying FirstTargetReverseSemantics
+Exit: 0
+
+Lean source SHA256: 69b1edb79b779ee2b2c0ce1733924ad57eb4d01eb8382e172bde7ef8c33a0fc5

@@ -1,0 +1,13 @@
+{
+  "all_assignments": 262144,
+  "output_checks": 524288,
+  "gates": 14,
+  "polar_ranks": [
+    18,
+    18,
+    18
+  ],
+  "circuit_sha256": "4a56c690598a8b4ac0c476d014938731ea502dafc8f63bc9be776438616a8da7",
+  "scope": "full pair upper bound; no unrestricted lower bound",
+  "verified": true
+}

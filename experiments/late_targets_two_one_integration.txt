@@ -1,0 +1,84 @@
+Two one-direction increments: exact recursion and promise-weight integration
+
+STATUS. Structural reductions only. Neither closes the remaining general
+two-one increment case. They are included to identify the useful invariant
+and the precise remaining deficit, not as a lower-bound certificate.
+
+1. Affine recursion at a terminal one-fresh-direction gate
+
+Suppose a (r+1)-gate scalar prefix uses exactly2r effective raw directions
+and computes a nonsingular quadratic q0. Strip trailing two-fresh-direction
+gates using the derivative rigidity argument in rank16_structure_raw_increment.txt.
+If the terminal critical gate introduces one fresh raw coordinate T, write
+
+  w=(T+u(z))*v(z),      q0=r_old(z)+w+affine.
+
+The derivative in T forces v to be affine. On either affine level v=delta,
+w=delta*(T+u(z)) is already affine in the old signal span and raw inputs,
+so its paid gate can be deleted without losing any prefix decoder. The
+restricted scalar has rank2r-2, because q0 was nonsingular and v is a
+nonzero homogeneous normal. T now occurs only affinely. The remaining paid
+signals depend on2r-2 effective coordinates: the old2r-1 coordinates z
+have been restricted by the nonconstant affine v.
+
+Thus each branch is another surplus-one scalar prefix, with one fewer gate
+and one fewer symplectic pair. The sole earlier one-increment pattern can
+turn into either a zero increment or a second one increment after this
+restriction. Repeated branching does not immediately prove the desired
+tree condition: each query lowers the codimension-sensitive reference
+budget by two, but deletes only one paid gate.
+
+2. The fresh coordinate can be integrated without changing the promise
+
+Now specialize to the original raw16 gate9 case in eighteen variables.
+Let W be the16-dimensional raw-normal space, equal to the rowspace of the
+completion F0=F+B_p, and let P be the two-dimensional promise-normal plane.
+The preceding completion argument proves V*=W direct_sum P.
+
+Let T be the fresh coordinate at the terminal one-increment gate, and let
+W_old be the15-dimensional old raw-normal span. There is a unique input
+direction e_T satisfying
+
+  W_old(e_T)=0,       P(e_T)=0,       T(e_T)=1.
+
+In particular p(x+e_T)=p(x), so the promise indicator is invariant under
+translation in the fresh direction. Every paid signal before the last
+gate is likewise invariant.
+
+For any free decoder after gate9, eliminate its last-gate coefficient
+using the exact scalar identity q0=r_old+w+affine. On the promise this
+transfers either zero or one copy of f to the second target g. The new
+target is H=g or H=f+g, both nonsingular. The remaining paid decoder A_old
+is invariant under e_T; all arbitrary affine corrections may be retained.
+
+Choose coordinates x=z+T*e_T, with z ranging over any complementary affine
+section. Write the affine correction's T coefficient as beta, and write
+the target difference H(z+e_T)+H(z) as the affine function L_H(z). Then
+the exact signed-sum identity is
+
+  sum_(p=0) (-1)^(H+A_old+affine)
+    = 2 * sum_(z : p(z)=0 and L_H(z)=beta)
+          (-1)^(H(z)+A_old(z)+affine(z)).
+
+This is an exact cancellation identity: the two T values cancel unless
+the derivative condition holds, and otherwise contribute twice the
+T=0 term. There is no replacement of the zero-product promise by an
+unjustified full-cube condition.
+
+The derivative condition's homogeneous normal is B_H(e_T,-). The affine
+operand v has homogeneous normal B_F(e_T,-), because p is invariant under
+e_T. These two normals are independent: neither can be zero, and equality
+would place e_T in the radical of H+F, which is the other nonsingular
+member of the target pencil. Thus the new automatic condition is genuinely
+independent of the branch condition v=delta.
+
+3. What remains missing
+
+The integration identity gives an extra affine condition for free, but
+the remaining old-wire circuit can still contain interacting nonlinear
+signals. Combining this condition with the recursion in Section1 has not
+yet produced a uniform decoder correlation bound of16384. In particular,
+one must track what happens to the reference-product full-sum decoder and
+to the restricted promise through repeated branching. This note does not
+silently charge the automatic condition as an additional removable gate,
+and does not establish the full raw16 or gate10/gate11 exclusions.

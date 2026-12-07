@@ -1,0 +1,9 @@
+budget 5 unrestricted necessary test passes=0
+good codimension one 0:
+surviving first planes 0 / 10795
+d=3 visited=45 pass=45 rank fail=0 gate fail=0
+d=4 visited=58 pass=49 rank fail=9 gate fail=0
+d=5 visited=72 pass=18 rank fail=0 gate fail=54
+d=6 visited=57 pass=3 rank fail=0 gate fail=54
+d=7 visited=255 pass=0 rank fail=156 gate fail=99
+d=8 visited=1 pass=0 rank fail=0 gate fail=1

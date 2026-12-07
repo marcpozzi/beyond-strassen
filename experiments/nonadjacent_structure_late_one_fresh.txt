@@ -1,0 +1,104 @@
+First target ten, raw sixteen: a final partner using the fresh direction
+======================================================================
+
+Status: written exclusion of both one-fresh subcases. The uniform proof
+in nonadjacent_structure_late_isotropic_erasure.txt subsequently covers
+this entire branch together with the zero- and two-fresh cases.
+
+Let the first nine gates depend on fifteen raw directions z, let gate
+ten introduce c, and let gate eleven introduce t. The three target
+polar forms on all seventeen variables have rank sixteen and independent
+radical vectors. Normalize
+
+ h=(c+U(z))W(z),             f=R(z)+h+affine,
+ j=(t+A(z)+alpha*h)L(z,c),   g=S(z)+beta*h+j+affine.
+
+The first scalar's c derivative makes W raw affine. The second scalar's
+t derivative makes L raw affine. Raw c terms in the first operand of j
+are absorbed into t. U,A,R,S are available from the nine-gate old prefix
+and raw affine forms in z.
+
+Suppose L uses c. Replace c by L, allowing a raw-affine change in U;
+then j=c(t+A+alpha*h).
+
+If alpha=0, the c coefficient of g is A+beta*W, hence A is raw affine.
+The gate j is independent of h. Move j before h. Its raw operands c
+and t+A introduce two independent directions to the old raw span, so
+the reordered ten-gate prefix has raw rank seventeen. The scalar
+
+                    g+beta*f=S+beta*R+j+affine
+
+is available there. If any target was available earlier, use that
+earlier-target exclusion; otherwise this is exactly the already excluded
+first-ten/raw-seventeen branch. Every paid signal is retained.
+
+If alpha=1, expand
+
+ f=f0+cW,                    f0=R+UW,
+ g=g0+ct+cP,                g0=S+beta*UW,
+ P=A+(beta+1)W+UW.
+
+Quadraticity forces P affine, so UW is an available old-prefix signal
+modulo affine (UW=A+(beta+1)W+P). Thus BOTH f0 and g0 are quadratic
+outputs available after the first nine gates. All three nonzero old
+forms have rank fourteen on fifteen raw directions: each of f,g,f+g
+is obtained from its corresponding old form by adding one rank-two
+product, has rank sixteen, and the old rank is at most fourteen.
+
+Such a nine-gate old pair is impossible by the established scalar
+classification. One of its three nonzero components is available by
+gate eight; individual rank fourteen requires at least seven gates.
+If the first occurs at seven, optimal rigidity supplies seven raw-
+affine products. If at eight, its raw rank is fourteen or fifteen,
+covered respectively by the general surplus-one nonsingular theorem
+or the one-unused-direction scalar theorem. The latter give the
+reference budgets (0,8),(1,7),(2,5), or an earlier-target reorder.
+
+For either of the other old target components, the full-XOR complementary
+rank inequality on a depth-d leaf is
+
+                 28-4d <= 2*rank(error)+2*b.
+
+At first target eight, this forces error rank at least six on every
+leaf, and the remaining single gate cannot turn correlation at most
+1/8 into exact agreement. At first target seven, the rank is at least
+eight, and the two remaining gates cannot turn correlation at most
+1/16 into exact agreement. This excludes alpha=1 as well.
+
+The partner avoiding c: one common dummy gives one more deletion
+---------------------------------------------------------------
+
+If L avoids c, the c derivative of g is W*(beta+alpha*L). If alpha=1,
+its affineness forces the homogeneous parts of W,L to be dependent.
+Then the radicals of f,g,f+g lie in the two-dimensional c,t plane,
+contradicting their independence. The same contradiction occurs if
+W,L are dependent with alpha=0. Thus this remaining branch has
+
+                 h=(c+U)W,       j=(t+A)L,
+
+with W,L independent old raw-affine forms and no paid dependence of
+j on h. After changing the second target by beta*f, its target is
+independent of c, and the two radical directions are t,c. The guards
+are W=F(e_G,-) and L=G(e_F,-), on the old fifteen-dimensional quotient
+by span(e_F,e_G).
+
+In the actual F8 representation, imposing W=L=0 together with the
+original hyperplane condition forces <e,z>=0 over F8. The common field
+radical F8*e has binary dimension three. Quotienting the already unused
+span(e_F,e_G) leaves exactly one common dummy direction. Thus the old
+guarded inputs are a regular twelve-variable pair plus one dummy k.
+Both terminal products vanish on the guard.
+
+The old prefix's raw forms span all fifteen old directions. Restricting
+the two independent guards leaves rank thirteen, so some old paid raw
+operand genuinely uses k. Choose its earliest occurrence. After the
+guard restriction, every earlier paid signal depends only on the twelve
+regular inputs. Set k equal to the operand's earlier-signal offset and
+delete the resulting zero gate. The protected outputs are independent
+of k modulo free affine corrections, so both are preserved. This would
+give an eight-gate circuit for the regular pair, contradicting its
+nine-gate lower bound.
+
+This closes the partner-avoiding subcase and hence both one-fresh cases.
+The later uniform two-dummy argument uses the full first scalar to
+force successive paid occurrences and covers all raw increments at once.

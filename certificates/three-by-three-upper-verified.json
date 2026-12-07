@@ -1,0 +1,8 @@
+{
+  "and_gates": 21,
+  "multiplicative_depth": 1,
+  "input_assignments": 262144,
+  "scalar_output_checks": 2359296,
+  "verified": true,
+  "novelty_claim": false
+}

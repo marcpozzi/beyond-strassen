@@ -1,0 +1,486 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={When can two binary matrix products share an AND gate?}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.48em}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\MC}{\operatorname{MC}}
+\newcommand{\GL}{\operatorname{GL}}
+\begin{document}
+\begin{center}
+{\small RESEARCH ADDENDUM \quad 5 DECEMBER 2026}\\[.8em]
+{\LARGE When can two binary matrix products\\[.15em] share an AND gate?}
+\end{center}
+
+\textbf{Abstract.}
+Let $A,A',B,C$ be $2\times2$ matrices over $\F$, with $B,C$ arbitrary and
+independent, in the unrestricted Boolean XOR--AND model (affine operations
+and fan-out are free; each two-input AND costs one and may depend on earlier
+gates). Computing all eight entries of $(AB,A'C)$ takes exactly $13$ AND
+gates for all $34$ linear difference spaces $L\subseteq M_2(\F)$ conjugate
+into the off-diagonal plane (in particular for $A'=A+tD$ with any fixed
+matrix $D$ and input bit $t$). By contrast, sharing only one specified entry
+(or any rank-one linear observation of $A$) requires exactly $14$ AND gates,
+even with an arbitrary free Boolean oracle of the shared bit. Across $s\ge2$
+products $(A_1B_1,\dots,A_sB_s)$, sharing the single diagonal product
+$(A_i)_{11}(A_i)_{22}$ has exact cost $6s+1$, whereas sharing only one entry
+$(A_i)_{22}=d$ requires at least $6s+2$ AND gates even with an arbitrary
+oracle of $d$.
+We further establish six stronger results:
+(i)~by pure algebra with zero search, even an arbitrary Boolean oracle of
+\emph{all} entries of $A$ (all $65{,}536$ functions of $A$ free) still leaves
+$\MC(\langle 2,2,c\rangle \mid \mathrm{oracle}(A)) = 3c$ for all $c\ge1$
+(even on the $12$-matrix nonlinear promise $ad=0$), yielding exact cost $6s$
+on the $12^s$ zero-diagonal batch promise;
+(ii)~a \emph{complete $67/67$ single-block oracle-$A$ sharp dichotomy} by pure
+algebra with zero search (\texttt{lean/OracleA67Dichotomy.lean}): even with all
+$65{,}536$ Boolean functions of $A$ free,
+$\MC((A\oplus\Delta)y\mid\Delta\in L,\;\mathrm{oracle}(A))=3$ on the $34$
+off-diagonal-conjugate spaces and unconditional $4$ on all $33$ remaining
+spaces (powered by two reusable pure-algebra engines,
+\texttt{two\_gate\_oracle\_range\_le\_4} and
+\texttt{two\_gate\_single\_bit\_factorization}), complementing the unconditional
+$35$-plane full-product dichotomy $\MC(AB\mid\mathrm{oracle}(p(A),q(A)))=6$ on
+the $18$ \texttt{O06} planes vs.\ $7$ on all $17$ remaining planes;
+(iii)~for coupled matrix-vector batches $(A_1x_1,\dots,A_sx_s)$ across
+\emph{all} $67$ linear difference spaces $L\le M_2(\F)$ (all $11$
+$\GL_2\times\GL_2$ orbits, zero open cases) and \emph{every} $s\ge2$, we
+establish the complete pure-kernel classification
+$\MC(A_1x_1,\dots,A_sx_s\mid A_i-A_j\in L)=3s+1$ if and only if $L$ is
+$(\GL_2\times\GL_2)$-conjugate into $\{a=d=0\}$ ($34$ spaces; at $s=2$,
+exact $7$ vs.\ $8$), refining into a sharp $34/22/11$ all-$s$ trichotomy:
+exact $3s+1$ on $34$ spaces, exact direct sum $4s$ for all $s\ge0$ AND exact
+hybrid $\MC(A_0Y,A_1x_1,\dots,A_mx_m\mid A_i-A_0\in L)=(3c+1)+4m$ for all
+$c\ge1,m\ge0$ ($11$ for $(AB,A'y)$) across \emph{all} $22$ direct-sum spaces
+(\texttt{O03}, \texttt{O04}, \texttt{O08}, \texttt{O09}, \texttt{O10}) by pure
+algebra with zero search, and exact $8$ at $s=2$ lifted to
+$3s+2\le\MC\le 4s$ for all $s\ge2$ on the final $11$ spaces (\texttt{O05} [$9$],
+\texttt{O07} [$2$]);
+(iv)~a pure-algebra general $n\times n$ exact direct-sum theorem proving
+$\MC(A_1x_1,\dots,A_sx_s)=n^2 s$ for all $n\ge1,s\ge0$ across shared-row,
+shared-column, and single-entry sharing even with an arbitrary Boolean oracle
+of the shared row/column/entry (\texttt{lean/GeneralNDirectSum.lean});
+(v)~a pure-algebra general $n\times n$ \emph{rank-$\le 2$ hyperplane} exact
+direct-sum theorem (\texttt{lean/GeneralNRank2DirectSum.lean}, zero search)
+proving $\MC(A_1x_1,\dots,A_sx_s\mid \operatorname{tr}(\Phi A_i)=\operatorname{tr}(\Phi A_j))=n^2 s$
+for all $n\ge2$, all $s\ge0$, and every rank-$1$ or rank-$2$ hyperplane
+$\Phi\in M_n(\F)$ (raw and with arbitrary hyperplane-bit oracle), together with
+an arbitrary-base hybrid direct-sum theorem ($+n^2 m$), an all-$n$ embedded
+$2\times2$ $67/67$ classification lift, and an explicit $3\times3$
+$343/511$-hyperplane theorem ($\MC=9s$ on all $49+294=343$ nonzero singular
+hyperplanes of $M_3(\F)$, leaving only the $168$-element full-rank orbit); and
+(vi)~a division-free general $n\times n$ symmetric-pair precomputation
+scheme over $\F$ achieving
+$\MC(\langle n,n,c\rangle)\le \binom{n}{2} + c\frac{n(n+1)}{2}$ and
+partially shared batch cost $\binom{n}{2} + s\frac{n^2(n+1)}{2}$ --- giving
+$\MC(\langle 3,3,3\rangle)\le 21$ (batches in $18s+3$) and division-free
+$\MC(\langle 4,4,4\rangle)\le 46$ (strictly beating AlphaTensor's $47$
+bilinear rank over $\F$, with batches in $40s+6$).
+Every settled theorem is formally verified inside Lean~4's kernel across
+$52$ modules with zero \texttt{sorry} and zero \texttt{native\_decide}.
+
+\section*{1. One reusable multiplication and $\MC(\langle 2,2,c\rangle)=3c+1$}
+Write one left matrix as $\bigl(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr)$
+and a right-hand column as $(u,v)^{\mathrm T}$. Compute $H=ad$ once. Three
+further AND gates give both entries of the output column:
+\begin{align*}
+  S       &= (a+v)(d+u)+H,\\
+  y_1     &= S+(b+d+u)v,\\
+  y_2     &= S+(a+c+v)u.
+\end{align*}
+Indeed $S=au+dv+uv$, so $y_1=au+bv$ and $y_2=cu+dv$. Every column may have
+its own $a,b,c,d$ provided its diagonal product $ad$ equals $H$, giving
+$3c+1$ AND gates for $c$ columns (and $13$ for two $2\times2$ products).
+
+\textbf{All 34 off-diagonal-conjugate spaces.}
+Invertible changes $A\mapsto PAQ$, $B\mapsto Q^{-1}B$, $C\mapsto Q^{-1}C$
+($P,Q\in\GL_2(\F)$) preserve $\MC$ since outputs decode via $P^{-1}$. If a
+linear difference space $L\subseteq M_2(\F)$ is conjugate into the
+off-diagonal plane $\{b,c\}$---covering $\{0\}$ ($1$), all lines of either
+rank ($15$), and all one-invertible planes ($18$), for $34$ spaces in
+total---then $A$ and $A'$ share $(a,d)$ in the transformed coordinates and
+cost at most $13$ gates (\texttt{lean/ShareUpperAll.lean}).
+
+\textbf{Self-contained kernel lower bound.}
+Setting $A'=A$ (or $A_1=\dots=A_s=A$) embeds ordinary $2\times2$ by
+$2\times c$ multiplication $\langle 2,2,c\rangle$. For all $c\ge1$,
+\href{https://arxiv.org/abs/1904.07683}{Rosowski (2019, Theorem~2)} gave the
+$3c+1$ upper bound and
+\href{https://doi.org/10.5281/zenodo.24783207}{Obuchi (2026, Theorem~G)}
+proved the matching unrestricted lower bound. In
+\texttt{lean/TwoByTwoBatchLower.lean} (built on multi-output private-variable
+elimination in \texttt{lean/MultiElim.lean}), we formalize a parameterized
+version of Obuchi's Theorem~G (\texttt{theorem\_G\_with}) completely inside
+Lean~4's kernel, obtaining self-contained proofs of
+$\MC(\langle 2,2,c\rangle)=3c+1$ for all $c\ge1$, the exact $6s+1$ optimum
+for all $s\ge1$ diagonal-product-sharing batches, and the universal lower
+bound $13$ on all $67$ linear difference spaces.
+
+\section*{2. Exact Full-Oracle Rectangular Theorem and Nonlinear Promises}
+Instantiating \texttt{TwoByTwoBatchLower.theorem\_G\_with} with an arbitrary
+left-matrix oracle $K_A$ and proving the $c=1$ base case
+$\MC(Ay\mid ad=0,\;\mathrm{oracle}(A))\ge 3$ directly by pure Boolean algebra
+in \texttt{lean/FullOracleBatchLower.lean} (zero search) establishes:
+\begin{enumerate}
+  \item \textbf{Exact full-oracle rectangular theorem}
+    (\texttt{full\_oracle\_batch\_lower}, \texttt{full\_oracle\_batch\_upper},
+    \texttt{full\_oracle\_single\_exact}): Even when all $65{,}536$ Boolean
+    functions of $A$ are free and $A$ is restricted to the $12$-matrix
+    nonlinear promise $ad=0$ (\texttt{zero\_diag\_oracle\_rect\_lower}),
+    \[
+      \MC\bigl(\langle 2,2,c\rangle \;\big|\; \mathrm{oracle}(A)\bigr) = 3c
+      \quad (\forall c\ge1), \qquad
+      \MC\bigl(AB \;\big|\; \mathrm{oracle}(A)\bigr) = 6.
+    \]
+    Thus an omniscient preprocessing oracle of $A$ saves at most one AND gate.
+  \item \textbf{Exact $6s$ nonlinear batch complexity}
+    (\texttt{zero\_diag\_batch\_lower}, \texttt{zero\_diag\_batch\_upper}):
+    On the $12^s$-tuple nonlinear promise $(A_i)_{11}(A_i)_{22}=0$,
+    computing $(A_1B_1,\dots,A_sB_s)$ has exact unrestricted cost $6s$ for
+    every $s\ge1$.
+  \item \textbf{Full-marginal sharing ($S_{160}$) vs.\ asymmetric promise ($S_{192}$)}
+    (\texttt{promise\_192\_upper}, \texttt{count\_12\_zero\_diag},
+    \texttt{count\_192\_pairs}):
+    On $S_{192}=\{(A,A'):ad=0\}$ ($192/256=75\%$ of pairs), $13$ gates
+    trivially suffice as $6+7$ without sharing because the left marginal
+    already costs $6$. On $S_{160}=\{(A,A'):ad=a'd'\}$ ($12^2+4^2=160$ of
+    $256$ pairs, $62.5\%$, including pairs differing in every entry),
+    \emph{both} marginals cover all of $M_2(\F)$ (cost $7$), yet one shared
+    bit $ad$ achieves exact cost $6s+1$ for all $s\ge1$.
+\end{enumerate}
+
+\section*{3. Bilinear gap and infinite-family single-entry separation ($s\ge2$)}
+On the linear subfamily where $A_1,\dots,A_s$ share $(a,d)$ and vary freely in
+$(b_i,c_i)$, setting all $A_i=A$ gives $\langle 2,2,2s\rangle$, which requires
+$7s$ bilinear multiplications over $\F$ by
+\href{https://doi.org/10.1137/0120004}{Hopcroft and Kerr (1971, Theorem~3)}
+(attained by $s$ Strassen circuits), giving an exact gap of $s-1$ against
+$6s+1$. Conversely, when $s\ge2$ left matrices share only one entry
+$(A_i)_{22}=d$, \texttt{lean/SingleEntryBatchLower.lean} proves
+\[
+  \MC\bigl(A_1B_1,\dots,A_sB_s \;\big|\; (A_i)_{22}=d,\;\mathrm{oracle}(d)\bigr)
+  \;\ge\; 6s+2 \qquad (\forall s\ge2),
+\]
+strictly separating single-entry sharing from $6s+1$ for every $s\ge2$, even
+with an arbitrary Boolean oracle of $d$.
+
+\newpage
+\section*{4. Complete 11-orbit classification and unconditional 35-plane dichotomy}
+Under $(P,Q)\cdot L = PLQ$ for $(P,Q)\in\GL_2(\F)\times\GL_2(\F)$, the $67$
+subspaces $L\subseteq M_2(\F)$ form exactly $11$ orbits (shared-row
+\texttt{O03} and shared-column \texttt{O04} are distinct under right
+multiplication by $B,C$):
+
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\small
+\begin{tabular}{@{}lrrrlrrrl@{}}
+\hline
+Orbit & Dim & Spaces & Inv. & Representative $L$ (shared invariant) & $(AB,A'C)$ & $(Ax,A'y)$ & Oracle & Verification / Obstruction\\
+\hline
+\texttt{O00} & 0 & 1 & 0 & $\{0\}$ ($A'=A$) & 13 & 7 & 6/3 & Lean (\texttt{ShareUpperAll}, \texttt{FullOracleBatchLower})\\
+\texttt{O01} & 1 & 9 & 0 & $\langle E_{12}\rangle$ (three entries) & 13 & 7 & 6/3 & Lean (\texttt{ShareUpperAll}, \texttt{TwoByTwoBatchLower})\\
+\texttt{O02} & 1 & 6 & 1 & $\langle E_{12}+E_{21}\rangle$ ($a,d,b+c$) & 13 & 7 & 6/3 & Lean (\texttt{ShareUpperAll}, \texttt{TwoByTwoBatchLower})\\
+\texttt{O03} & 2 & 3 & 0 & $\{c=d=0\}$ (shared row $(c,d)$) & 13--14 & 8 & 7/4 & Lean \texttt{RowOracleLower}, \texttt{SharedRowColBatchLower} ($4s$, $7+4m$)\\
+\texttt{O04} & 2 & 3 & 0 & $\{b=d=0\}$ (shared col $(b,d)$) & 13--14 & 8 ($4s$) & 7/4 & Lean \texttt{GeneralNDirectSum} ($n^2 s$), \texttt{All22HybridExact} (hybrid $11$); 35-plane certs\\
+\texttt{O05} & 2 & 9 & 2 & $\{c=0,a=d\}$ ($c$ and trace) & 13--14 & 8 ($\ge 3s{+}2$) & 7/4 & Lean \texttt{O05ColLower}, \texttt{AllSBatchClassification}, \texttt{O09O05O07PartialBounds}\\
+\texttt{O06} & 2 & 18 & 1 & $\{a=d=0\}$ (off-diag conjugate) & 13 & 7 ($3s{+}1$) & 6/3 & Lean (\texttt{ShareUpperAll}, \texttt{AllSBatchClassification}, \texttt{All22HybridExact})\\
+\texttt{O07} & 2 & 2 & 3 & $\mathbb F_4\subset M_2(\F)$ & 13--14 & 8 ($\ge 3s{+}2$) & 7/4 & Lean \texttt{O07ColLower}, \texttt{AllSBatchClassification}, \texttt{O09O05O07PartialBounds}\\
+\texttt{O08} & 3 & 9 & 2 & $\{d=0\}$ (one entry / rank-1 obs.) & 14 & 8 ($4s$) & 7/4 & Lean (\texttt{ShareLower}, \texttt{GeneralNDirectSum}, \texttt{All22HybridExact}, \texttt{O09O05O07PartialBounds})\\
+\texttt{O09} & 3 & 6 & 4 & $\{a=d\}$ (shared trace / rank-2 obs.) & 13--14 & 8 ($4s$) & 7/4 & Lean \texttt{AllSBatchClassification} ($4s$), \texttt{All22HybridExact} ($11$), \texttt{O09O05O07PartialBounds}\\
+\texttt{O10} & 4 & 1 & 6 & $M_2(\F)$ (independent) & 14 & 8 & 7/4 & Lean (\texttt{DirectSum}, \texttt{SharedRowColBatchLower})\\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Pure-kernel 14-gate single-entry proof.}
+Peeling the last AND gate of any minimum circuit for $(AB,A'C)$ with
+$A_{22}=A'_{22}=d$ and free $\mathrm{oracle}(d)$ leaves a prefix computing a
+nonzero hyperplane of the $8$-dimensional output space. Exploiting the
+$288$-element symmetry group preserving $d$, we compress the $50{,}830$-node
+recurrence certificate by $159\times$ into $319$ nodes with explicit
+biorthogonal elimination witnesses (\texttt{experiments/share\_lower\_compress.cpp}
+$\to$ \texttt{lean/ShareLowerCert.lean}). \texttt{lean/ShareLower.lean}
+checks all $319$ nodes directly inside Lean's kernel by pure definitional
+reduction (\texttt{rfl}) and proves both $\MC\ge14$ and that all $255$
+nonzero output hyperplanes require $\ge13$ gates even with
+$\mathrm{oracle}(d)$. Inducting via $6$-gate single-block peeling yields
+$\MC\ge 6s+2$ for all $s\ge2$ and $\MC=14$ on all $9$ spaces of \texttt{O08}
+(\texttt{lean/SingleEntryBatchLower.lean}).
+
+\textbf{Complete unconditional 35-plane preprocessing dichotomy.}
+In \texttt{lean/RowOracleLower.lean}, we prove inside Lean's kernel that
+$\MC(AB\mid \mathrm{oracle}(c,d))=7$ unconditionally. Extending to all $35$
+two-dimensional linear observations $(p(A),q(A))$ via exact stabilizer
+reduction and exhaustive coordinate-kernel search in
+\texttt{experiments/share\_oracle\_35planes.cpp}
+(\texttt{certificates/share\_oracle\_35planes.txt}, arbitrary depth and
+arbitrary nonlinear feedback, $511$-mask coverage and $256$-point symmetry
+soundness asserted):
+\texttt{O06} ($18$ planes, control) achieves $\MC=6$, whereas all $17$
+remaining planes---\texttt{O03} ($0/29$ orbits), \texttt{O04} ($0/33$),
+\texttt{O05} ($0/61$), and \texttt{O07} ($0/25$)---have unconditional
+$\MC(AB\mid \mathrm{oracle}(p(A),q(A)))=7$ with zero degenerate cases. Since
+\texttt{O09} carries strictly less information than \texttt{O05}, \emph{no}
+separate-product preprocessing architecture (even with an arbitrary unbounded
+Boolean oracle of the shared part of $A$) can beat $7s$ on any of the $23$
+open spaces. Independently, \texttt{experiments/share\_depth1\_ab.cpp}
+verifies the exact $18/17$ split over all $10{,}795$ rank-1 alternating forms
+in $\Lambda^2(\F^8)$, and \texttt{experiments/share\_oracle\_35planes\_col1.cpp}
+(\texttt{certificates/share\_oracle\_35planes\_col1.txt}) proves the matching
+unconditional single-column dichotomy $\MC(Ax\mid \mathrm{oracle}(p(A),q(A)))=3$
+on the $18$ \texttt{O06} planes versus $4$ on all $17$ remaining planes.
+
+\textbf{Complete 67/67 classification for $(Ax,A'y)$ across all 11 orbits.}
+In \texttt{lean/SharedRowColBatchLower.lean} (pure algebra, zero search), we
+prove exact all-$s$ direct-sum complexity $\MC(A_1x_1,\dots,A_sx_s)=4s$ on
+\texttt{O03} (even with $\mathrm{oracle}(c,d)$), \texttt{O04} (even with
+$\mathrm{oracle}(b,d)$, via a new Guarded-Substitution Elimination lemma), and
+\texttt{O08} (even with $\mathrm{oracle}(d)$), together with the exact hybrid
+shared-row theorem $\MC(A_0B_0,A_1x_1,\dots,A_mx_m\mid\mathrm{oracle}(c,d))=7+4m$
+($11$ for $(AB,A'y)$, one column short of $(AB,A'C)$ on \texttt{O03}), settling
+all $16$ spaces of $\texttt{O03}\cup\texttt{O04}\cup\texttt{O08}\cup\texttt{O10}$.
+For shared-trace \texttt{O09}, \texttt{lean/SharedTraceColCert.lean},
+\texttt{lean/SharedTraceColCheck.lean}, and \texttt{lean/SharedTraceColLower.lean}
+combine a $72$-symmetry-compressed $2$-level first-gate restriction and
+$4$-output polar certificate ($419$ \texttt{Cert4} trees, $2{,}495$ nodes,
+pure-kernel \texttt{rfl}) with two pure-algebra oracle kills
+(\texttt{kill\_x\_oracle}: $3+4=7$; \texttt{kill\_y\_oracle\_on\_rep1}: $3+3=6$)
+to prove $\MC(Ax,A'y\mid \operatorname{tr}(M(A+A'))=0)=8$ across all $6$
+shared-trace hyperplanes $M\in\GL_2(\F)$.
+Finally, using our generalized oracle-enhanced polar engine
+(\texttt{lean/PolarOracleEngine.lean}) and pure-algebra single-column oracle
+lower bounds (\texttt{lean/SingleColOracleLower.lean}), we close the final $11$
+spaces: a $108$-symmetry-compressed certificate proves $\MC=8$ on both
+$\mathbb{F}_4$ field planes of \texttt{O07} (\texttt{lean/O07ColLower.lean}),
+and a $192$-symmetry-compressed certificate paired with five auxiliary
+pure-kernel lower bounds (\texttt{lean/O05AuxLower.lean}), fresh-product
+peeling, and sequential private-variable peels proves $\MC=8$ on all $9$
+planes of \texttt{O05} (\texttt{lean/O05ColLower.lean}).
+\texttt{lean/Complete67Classification.lean} combines all five minimal
+obstructions with an upper-triangular basis decomposition for arbitrary linear
+subspaces $L\le M_2(\F)$, proving the complete $67/67$ dichotomy
+$\MC(Ax,A'y\mid A'-A\in L)=7 \iff L$ is $(\GL_2\times\GL_2)$-conjugate into
+$\{a=d=0\}$ ($34$ spaces at $7$, $33$ spaces at $8$, zero open cases).
+Finally, \texttt{lean/AllSBatchClassification.lean} extends this to
+\emph{every} batch size $s\ge2$ by pure algebra with zero search:
+(a)~a $4$-gate block-peeling engine (\texttt{peel\_o09\_block\_4},
+\texttt{peel\_G\_block}) eliminates private $(b,c)$ ($-2$) and peels the
+residual $(a,x_0,x_1)$ block ($-2$), proving exact $\MC=4s$ for all $s\ge0$
+across all $6$ shared-trace hyperplanes of \texttt{O09} (superseding the
+$419$-tree search at $s=2$) and exact hybrid
+$\MC(A_0Y,A_1x_1,\dots,A_mx_m\mid\operatorname{tr}(A_i)=\operatorname{tr}(A_0))=(3c+1)+4m$
+for all $c\ge1,m\ge0$ ($11$ for $(AB,A'y)$);
+(b)~pure-algebra $3$-gate block peels (\texttt{peel\_o05\_block\_3},
+\texttt{peel\_o07\_block\_3\_pv}) lift the $s=2$ base cases on \texttt{O05}
+and \texttt{O07} to $3s+2\le\MC\le 4s$ for all $s\ge2$;
+yielding the master all-$s$ theorem
+$\MC(A_1x_1,\dots,A_sx_s\mid A_i-A_j\in L)=3s+1 \iff L$ is
+$(\GL_2\times\GL_2)$-conjugate into $\{a=d=0\}$ across all $67$ subspaces
+($34$ exact $3s+1$, $22$ exact direct sum $4s$, $11$ in $[3s+2,4s]$).
+
+\textbf{Complete 67/67 single-block oracle-$A$ dichotomy (pure algebra, zero search).}
+Strengthening the $35$-plane single-column search by providing an arbitrary
+Boolean oracle of \emph{all four entries of $A$} (all $65{,}536$ functions of
+$A$ free), \texttt{lean/OracleA67Dichotomy.lean} proves by $100\%$ pure algebra
+(\texttt{complete\_67\_oracleA\_dichotomy}, zero search) that for every linear
+subspace $L\le M_2(\F)$,
+\[
+  \MC\bigl((A\oplus\Delta)y\;\big|\;\Delta\in L,\;\mathrm{oracle}(A)\bigr)
+  = \begin{cases}
+      3 & \text{if } L\text{ is }(\GL_2\times\GL_2)\text{-conjugate into }\{a=d=0\}\;(34\text{ spaces}),\\
+      4 & \text{otherwise}\;(33\text{ spaces: }\texttt{O03, O04, O05, O07, O08, O09, O10}).
+    \end{cases}
+\]
+The proof rests on two general pure-algebra engines:
+(1)~\texttt{two\_gate\_oracle\_range\_le\_4}, proving that any $2$-gate
+circuit over $\mathrm{oracle}(U)\cup\{y_0,y_1\}$ computing $M(u)y$ forces
+$M(u)$ to take at most $4$ distinct matrix values (in Subcase~1.2, the vanishing
+$y_0y_1$ coefficient $Q(g_2)=u_{10}v_{01}\oplus u_{01}v_{10}=0$ is a $2\times2$
+determinant over $\F$ forcing $(\Delta_{10}g_2,\Delta_{01}g_2)$ through one
+bit), immediately killing all $y$-free first gates; and
+(2)~\texttt{two\_gate\_single\_bit\_factorization}, where $x(x\oplus1)=0$ over
+$\F$ annihilates arbitrary nonlinear feedback $g_2\to g_3$ on $g_1=0$, yielding
+a $p$-free master bilinear determinant identity with
+$\det(\Phi_\Delta,\Psi_\Delta)=u^2\oplus uv\oplus v^2=1$ on \texttt{O07}
+($\mathbb{F}_4$, killing all non-constant factors immediately) and $\det=u$ on
+\texttt{O05} (collapsing the first-gate factor to
+$\{\mathrm{const},a\oplus\alpha,a\oplus c\oplus\alpha\}$ and refuting the
+canonical gate in \texttt{o05\_g1\_canon\_impossible}).
+
+\section*{5. General $n\times n$ schemes, rank-$\le 2$ hyperplanes, and $3\times3$ 343/511 theorem}
+Precomputing only the $\binom{n}{2}=\frac{n(n-1)}{2}$ off-diagonal pair
+products $H_{ij}=A_{ij}A_{ji}$ ($i<j$) allows every column $Ax$ over $\F$ to
+be computed with $\frac{n(n+1)}{2}$ AND gates, completely division-free
+(unlike Waksman's 1970 scheme, which requires division by~$2$):
+\[
+  G_{ij} = (A_{ij}+x_i)(A_{ji}+x_j)\quad (i<j),\qquad
+  D_i = \Bigl(A_{ii} + \sum_{j\ne i}(A_{ji}+x_j)\Bigr)x_i,
+\]
+\[
+  (Ax)_i = D_i + \sum_{j<i}(G_{ji}+H_{ji}) + \sum_{j>i}(G_{ij}+H_{ij}).
+\]
+Formalized in \texttt{lean/GeneralSharingUpper.lean} for all $n,c,s\ge1$:
+\begin{itemize}
+  \item \texttt{general\_rect\_upper}:
+    $\MC(\langle n,n,c\rangle)\le \binom{n}{2} + c\frac{n(n+1)}{2}$.
+  \item \texttt{general\_shared\_batch\_upper}: For $s\ge1$ binary $n\times n$
+    products sharing only the $\binom{n}{2}$ nonlinear bits
+    $A_r(i,j)A_r(j,i)$ ($i<j$)---allowing all $n$ diagonal entries and
+    individual off-diagonal entries to vary freely across a fraction
+    $(5/8)^{\binom{n}{2}}$ of ordered matrix pairs---$\MC\le \binom{n}{2} +
+    s\frac{n^2(n+1)}{2}$.
+  \item \texttt{three\_by\_three\_upper\_21} \&
+    \texttt{three\_by\_three\_batch\_upper}:
+    $\MC(\langle 3,3,3\rangle)\le 21$ (matching Rosowski 2019 and strictly
+    beating Laderman's bilinear rank $23$ over $\F$ by $2$), with partially
+    shared batches in $18s+3$ (across $125/512$ of $3\times3$ pairs).
+  \item \texttt{four\_by\_four\_upper\_46} \&
+    \texttt{four\_by\_four\_batch\_upper}:
+    $\MC(\langle 4,4,4\rangle)\le 46$ (division-free over $\F$, strictly
+    beating AlphaTensor's $47$ bilinear rank over $\F$ by $1$ and Strassen's
+    $49$ by $3$), with partially shared batches in $40s+6$.
+\end{itemize}
+
+\textbf{General $n\times n$ exact direct sum and complete $67/67$ hybrid classification.}
+Via a Redundant-Gate Quotient Lemma (\texttt{drop\_affine\_relations}),
+a Shared-Bit Multiplicative Peeling Lemma (\texttt{peel\_mul\_bit}), and
+family-level private-variable elimination (\texttt{eliminate\_section\_family}),
+\texttt{lean/GeneralNDirectSum.lean} proves by pure algebra with zero search that
+$\MC(A_1x_1,\dots,A_sx_s)=n^2 s$ for \emph{all} $n\ge1$ and $s\ge0$ across
+shared-row, shared-column, and single-entry partial sharing, both on raw inputs
+and with an arbitrary free Boolean oracle of the shared row, column, or entry.
+Combining \texttt{peel\_shared\_row\_n\_block},
+\texttt{peel\_shared\_col\_n\_block} ($n=2$), and \texttt{peel\_o09\_block\_4}
+with a kernel \texttt{Bool} $\leftrightarrow$ \texttt{Prop} $5$-orbit census
+(\texttt{isDirectSum22\_iff\_mask}), \texttt{lean/All22HybridExact.lean} proves
+the complete $67/67$ hybrid classification
+(\texttt{complete\_67\_hybrid\_classification}) for
+$(A_0Y,A_1x_1,\dots,A_mx_m\mid A_i-A_0\in L)$ ($c\ge1,m\ge0$):
+exact $3(c+m)+1$ ($10$ for $(AB,A'y)$) across all $34$ off-diagonal spaces,
+exact $(3c+1)+4m$ ($11$ for $(AB,A'y)$) across all $22$ direct-sum spaces
+(\texttt{O03}, \texttt{O04}, \texttt{O08}, \texttt{O09}, \texttt{O10}), and
+sharp $3(c+m)+1\le\MC\le(3c+1)+4m$ on the $11$ spaces of \texttt{O05}/\texttt{O07}.
+
+\textbf{General $n\times n$ rank-$\le 2$ hyperplanes, all-$n$ embedded 67/67 lift, and $3\times3$ 343/511 theorem.}
+In \texttt{lean/GeneralNRank2DirectSum.lean} ($100\%$ pure algebra, zero search),
+outer-frame inductive block peeling (\texttt{peel\_outer\_frame},
+\texttt{peel\_to\_subblock}) removes exact $n^2-r^2$ unrestricted AND gates
+from any $n\times n$ block constrained on its top-left $r\times r$ submatrix
+while preserving an arbitrary base $(U,B,\mathrm{rest})$. Combined with
+constructive Gaussian-elimination equivalence (\texttt{rank1\_outer\_equiv\_diag1},
+\texttt{rank2\_outer\_equiv\_diag2}) and \texttt{peel\_o09\_block\_4}, this proves:
+\begin{enumerate}
+  \item \textbf{Rank-$\le 2$ hyperplane direct sum}
+    (\texttt{general\_rank\_le\_2\_hyperplane\_exact}): For all $n\ge2$,
+    $s\ge0$, and every rank-$1$ or rank-$2$ hyperplane $\Phi\in M_n(\F)$,
+    $\MC(A_1x_1,\dots,A_sx_s\mid \operatorname{tr}(\Phi A_i)=\operatorname{tr}(\Phi A_j))=n^2 s$
+    both raw and with an arbitrary Boolean oracle of $\operatorname{tr}(\Phi A_1)$.
+  \item \textbf{Arbitrary-base hybrid direct sum}
+    (\texttt{general\_rank\_le\_2\_hybrid\_lower}): Attaching $m$ additional
+    $n\times n$ blocks sharing any rank-$\le 2$ hyperplane functional
+    $\operatorname{tr}(\Phi A_i)=t(u)$ (surjective $t\in\mathrm{Aff}(B)$) to any
+    base $(U,B,\mathrm{rest})$ adds at least $n^2 m$ AND gates.
+  \item \textbf{All-$n$ embedded $2\times2$ $67/67$ classification}
+    (\texttt{embedded\_2x2\_all\_n\_67\_classification}): For all $n\ge2$ and
+    $s\ge2$ on $n\times n$ matrices constrained on their top-left $2\times2$
+    submatrix, the $67$ subspaces split into $34$ at exact $(n^2-1)s+1$,
+    $22$ at exact $n^2 s$, and $11$ (\texttt{O05}/\texttt{O07}) in
+    $[(n^2-1)s+2,\,n^2 s]$ (exact $2n^2$ at $s=2$).
+  \item \textbf{Explicit $3\times3$ $343/511$-hyperplane theorem}
+    (\texttt{three\_by\_three\_343\_of\_511\_hyperplanes\_exact},
+    \texttt{count3\_rank1/2/3}): Kernel counts give $1$ (rank~$0$) $+$ $49$
+    (rank~$1$) $+$ $294$ (rank~$2$) $+$ $168$ (rank~$3$) $=512$ matrices in
+    $M_3(\F)$; all $49+294=343$ nonzero singular hyperplanes ($67.1\%$ of all
+    $511$) have exact $\MC=9s$ for all $s\ge0$ (raw and oracle), leaving only
+    the single $168$-element full-rank orbit ($\operatorname{tr}(A_i)=\operatorname{tr}(A_j)$).
+\end{enumerate}
+
+\textbf{Structural barriers and empirical rigidity on open frontiers.}
+(1)~With the shared bit $d$ kept strictly public, the recurrence still
+certifies $\MC\ge14$ at $s=2$ (all $30$ pure hyperplanes peel $7$ gates), but
+pure elimination caps at $6s$, single-cut peeling caps at $6s+1$, and
+reaching $14$ requires cut-depth~$3$ (cuts at dims $8,6,4$); closing
+$s\ge3$ from $6s+2$ to $7s$ requires coupled cut-depth $\ge4$.
+(2)~On shared-row \texttt{O03}, the private-direction DP already certifies
+$\ge13$ on $111/255$ output hyperplanes (all $30$ pure and $81$ top-row
+mixed); the exact frontier at value $12$ consists of the $144=12\times12$
+hyperplanes where the last gate touches the shared bottom row in both blocks.
+(3)~Across all $15$ codimension-$1$ hyperplanes of $M_2(\F)$
+(\texttt{IsHyperplane}, bridged to \texttt{O08} [$9$] $+$ \texttt{O09} [$6$]
+in \texttt{all\_15\_hyperplanes\_ab\_ac\_classification}),
+\texttt{lean/O09O05O07PartialBounds.lean} proves exact $\MC(AB,A'C)=14$ on all
+$9$ \texttt{O08} spaces and sharp pure-algebra $13\le\MC\le14$ on all $6$
+\texttt{O09} spaces, with exact $13$ on both the direct subtype $C_{11}=0$
+(\texttt{o09\_ab\_ac\_rank1\_col\_restriction\_exact\_13}) and the Orbit-$1$
+$(0,1)$-rank output hyperplane (\texttt{o09\_ab\_ac\_orbit1\_hyperplane\_exact\_13}),
+explicit $12$-gate collapse circuits on both trace fibers $\operatorname{tr}=0$
+and $\operatorname{tr}=1$, and an explicit $13$-gate circuit when
+$\operatorname{tr}(B)=\operatorname{tr}(C)$. Reproducibly checked by
+\texttt{experiments/frontier\_barriers\_audit.cpp}
+(\texttt{certificates/frontier\_barriers\_audit.txt}), $1$-step polar-oracle DP
+across all $32{,}767$ nonzero linear forms ($140$ orbits under the
+$2{,}592$-element group) reaches $13$ on only $13$ orbits ($512$ forms) and
+stalls at $12$ on $127$ orbits ($32{,}255$ forms), while seeded hyperplane DP
+hits $13$ on all $18$ rank-$(0,1)$ hyperplanes and $12$ on the remaining $237$.
+(4)~On \texttt{O05} and \texttt{O07} at $s\ge1$,
+\texttt{lean/O09O05O07PartialBounds.lean} proves shared-invariant oracle lower
+bounds $\ge 3s+1$ ($\ge 4$ at $s=1$, $\ge 7$ at $s=2$), proves direct-subtype
+$a$-hyperplane bounds $\ge 7$ at $s=2$ with $\mathrm{oracle}(c,t)$
+($124/128$ affine functions) and $\ge 11$ at $s=3$ on $2{,}044/2{,}048$
+affine functions (count and soundness proved inside Lean via
+\texttt{o05\_s3\_affine\_surj\_count\_2044} and
+\texttt{o05\_s3\_affine\_surj\_lower\_11}), and exhibits explicit $3s$-gate
+collapse circuits ($9$ gates at $s=3$) on all six shared-invariant hyperplanes
+($c=0,t=0,c=t$ on \texttt{O05}; $u=0,v=0,u=v$ on \texttt{O07});
+\texttt{experiments/frontier\_barriers\_audit.cpp} verifies that $1$-step polar
+DP at $s=3$ caps at $10$ on $7/19$ orbits ($14{,}148$ forms) of \texttt{O07}
+($12$ orbits $=2{,}235$ forms at $9$) and $79/116$ orbits ($10{,}417$ forms) of
+\texttt{O05} ($37$ orbits $=5{,}966$ forms at $9$), with $0$ orbits reaching
+$\ge 11$.
+(5)~\emph{Empirical frontier rigidity (diagnostic only, not a proof):} A
+$5{,}000{,}000$-flip Kauers--Moosbauer symplectic flip-graph search calibrated
+against \texttt{O06} positive controls (which hit exact $10$, $10$, and $13$ in
+$<1\text{s}$) found zero improvements below $11$ on \texttt{O07}/\texttt{O05}
+$(AB,A'y)$, $12$ on \texttt{O07}/\texttt{O05} ($s=3$), $14$ on all open
+$(AB,A'C)$ orbits, and $18$ on the $3\times3$ full-rank shared-trace frontier
+(with $1$-step polar DP on $(AB,A'y)$ stalling at base $9$: $8:138$, $9:3957$
+on \texttt{O07} and $8:1058$, $9:3037$ on \texttt{O05}).
+
+\section*{6. Master Theorem-to-Lean Traceability and Reproducibility}
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\small
+\begin{tabular}{@{}lll@{}}
+\hline
+Headline Theorem & Lean Module & Key Verified Declaration(s)\\
+\hline
+$\MC(AB)=7$ and $\MC((A_iB_i))=7s$ & \texttt{MatrixExact}, \texttt{DirectSum} & \texttt{exact\_multiplicative\_complexity}, \texttt{DirectSum.exact}\\
+$\MC(\langle 2,2,c\rangle)=3c+1$, $6s+1$ batch & \texttt{TwoByTwoBatchLower} & \texttt{theorem\_G}, \texttt{diag\_product\_batch\_lower}\\
+Full-oracle $3c$ and nonlinear $6s$ & \texttt{FullOracleBatchLower} & \texttt{full\_oracle\_batch\_lower}, \texttt{zero\_diag\_batch\_lower}\\
+$67/67$ Oracle-$A$ Dichotomy ($34\times 3$ vs.\ $33\times 4$) & \texttt{OracleA67Dichotomy} & \texttt{complete\_67\_oracleA\_dichotomy}\\
+Single-entry $\MC=14$ and batch $\ge 6s+2$ & \texttt{ShareLower}, \texttt{SingleEntryBatchLower} & \texttt{single\_entry\_lower}, \texttt{single\_entry\_batch\_lower}\\
+$67/67$ $(Ax,A'y)$ and all-$s$ $34/22/11$ & \texttt{Complete67Classification}, \texttt{AllSBatchClassification} & \texttt{complete\_67\_classification}, \texttt{complete\_all\_s\_67\_classification}\\
+$67/67$ Hybrid Classification ($22$ exact) & \texttt{All22HybridExact} & \texttt{complete\_67\_hybrid\_classification}\\
+$15$-Hyperplane \& \texttt{O05}/\texttt{O07} Frontier Bounds & \texttt{O09O05O07PartialBounds} & \texttt{all\_15\_hyperplanes\_ab\_ac\_classification}, \texttt{o05\_s3\_affine\_surj\_lower\_11}\\
+General-$n$ Row/Col/Entry Direct Sum ($n^2 s$) & \texttt{GeneralNDirectSum} & \texttt{general\_shared\_row\_vec\_batch\_raw\_and\_oracle\_exact}\\
+General-$n$ Rank-$\le 2$ Hyperplanes \& $3\times3$ $343/511$ & \texttt{GeneralNRank2DirectSum} & \texttt{general\_rank\_le\_2\_hyperplane\_exact}, \texttt{three\_by\_three\_343\_of\_511\_hyperplanes\_exact}\\
+General-$n$ Division-Free Upper ($21$, $46$) & \texttt{GeneralSharingUpper} & \texttt{general\_rect\_upper}, \texttt{four\_by\_four\_upper\_46}\\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Reproducibility.}
+Running \texttt{./verify.sh --full --lean} compiles and checks all $52$ Lean
+4.36.0 modules with standard axioms only, replays them through
+\texttt{leanchecker -v}, byte-matches the generated $319$-node single-entry
+Lean certificate, the $419$-tree shared-trace Lean certificate, the
+\texttt{O07} and \texttt{O05} Lean certificate/check modules, the
+$50{,}830$-node truth-table certificate, the $35$-pregate coupled-column
+obstruction, the $35$-plane single-column oracle dichotomy, and the
+frontier-barriers polar-DP audit certificate, and runs all
+$32$ partial-sharing unit tests; \texttt{./verify.sh --oracle35} additionally
+replays the full multi-threaded $35$-plane full-product unconditional oracle
+certificate byte-for-byte.
+\end{document}

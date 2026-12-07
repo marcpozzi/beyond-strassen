@@ -1,0 +1,58 @@
+{
+  "scope": "fixed optimal8 quadratic prefix followed by unrestricted affine-feedback suffix; no general lower bound",
+  "promise_operands": [
+    278,
+    98304
+  ],
+  "prefix_gate_indices": [
+    1,
+    2,
+    3,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "suffix_gates": 5,
+  "positive_control": true,
+  "rounds": [
+    {
+      "iteration": 0,
+      "truth_rows": 220,
+      "variables": 23103,
+      "clauses": 85068,
+      "seconds": 0.03554191600414924,
+      "status": "SAT",
+      "full_promise_counterexamples": 0
+    }
+  ],
+  "status": "SAT",
+  "witness": {
+    "suffix_operands": [
+      [
+        36,
+        237568
+      ],
+      [
+        72,
+        393216
+      ],
+      [
+        144,
+        2048
+      ],
+      [
+        352,
+        24576
+      ],
+      [
+        2,
+        6144
+      ]
+    ],
+    "readout": 4223664128
+  },
+  "independently_verified_promise_rows": 196608,
+  "source_sha256": "4f3334f334fd553de82612e376b12d46c673b5b0434a01936af1e55d202c2fdf"
+}

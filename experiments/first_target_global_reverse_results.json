@@ -1,0 +1,259 @@
+{
+  "scope": "Formal mass maximum/equality theorem plus independent finite threshold audit; no end-to-end circuit lower bound",
+  "exhaustive_rows": [
+    {
+      "k": 0,
+      "skeletons": 1,
+      "decoder_cases": 1,
+      "maximal": 1,
+      "exact_three_quarters": 0,
+      "rank_max": {
+        "0": {
+          "numerator": 1,
+          "denominator": 1,
+          "gates": [],
+          "decoder": 0
+        }
+      }
+    },
+    {
+      "k": 1,
+      "skeletons": 1,
+      "decoder_cases": 2,
+      "maximal": 1,
+      "exact_three_quarters": 0,
+      "rank_max": {
+        "0": {
+          "numerator": 4,
+          "denominator": 4,
+          "gates": [
+            [
+              0,
+              0
+            ]
+          ],
+          "decoder": 1
+        }
+      }
+    },
+    {
+      "k": 2,
+      "skeletons": 4,
+      "decoder_cases": 16,
+      "maximal": 1,
+      "exact_three_quarters": 6,
+      "rank_max": {
+        "0": {
+          "numerator": 16,
+          "denominator": 16,
+          "gates": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "decoder": 3
+        },
+        "1": {
+          "numerator": 12,
+          "denominator": 16,
+          "gates": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "decoder": 2
+        }
+      }
+    },
+    {
+      "k": 3,
+      "skeletons": 64,
+      "decoder_cases": 512,
+      "maximal": 1,
+      "exact_three_quarters": 36,
+      "rank_max": {
+        "0": {
+          "numerator": 64,
+          "denominator": 64,
+          "gates": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "decoder": 7
+        },
+        "1": {
+          "numerator": 48,
+          "denominator": 64,
+          "gates": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "decoder": 6
+        },
+        "2": {
+          "numerator": 40,
+          "denominator": 64,
+          "gates": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "decoder": 5
+        }
+      }
+    },
+    {
+      "k": 4,
+      "skeletons": 4096,
+      "decoder_cases": 65536,
+      "maximal": 1,
+      "exact_three_quarters": 162,
+      "rank_max": {
+        "0": {
+          "numerator": 256,
+          "denominator": 256,
+          "gates": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "decoder": 15
+        },
+        "1": {
+          "numerator": 192,
+          "denominator": 256,
+          "gates": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "decoder": 14
+        },
+        "2": {
+          "numerator": 160,
+          "denominator": 256,
+          "gates": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "decoder": 13
+        },
+        "3": {
+          "numerator": 136,
+          "denominator": 256,
+          "gates": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "decoder": 11
+        }
+      }
+    }
+  ],
+  "lean": {
+    "version": "4.36.0",
+    "compile_exit": 0,
+    "independent_checker_exit": 0,
+    "axiom_report": "'BeyondStrassen.FirstTargetGlobalReverseMass.mass_le' depends on axioms: [propext, Quot.sound]\n'BeyondStrassen.FirstTargetGlobalReverseMass.mass_eq_max_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "source_sha256": {
+    "experiments/first_target_global_reverse_check.py": "9fb80a6e9891f01c73dfbcb784c3fab32ed249d5de60f0956177bec166d48335",
+    "experiments/first_target_global_reverse_rigidity.cpp": "2e7428c9a4a07aacd77f2b2d9c8efbf9b56156dcf494779e3e3d1b3dca550793",
+    "experiments/first_target_global_reverse_rank.cpp": "e8f73d20401014ea49caac9c717d65e35f57f15ba0f22ed528507d840c448f70",
+    "experiments/first_target_global_reverse_rigidity.txt": "b98366a4039ced74aaa162b5994346ce775ecf5d2ee3f4b6739d5d4e55852dab",
+    "lean/FirstTargetGlobalReverseMass.lean": "a0a55de235160be4958ed03e1533f33691944e53fce83d5b04f0a9d08045bf9e"
+  }
+}

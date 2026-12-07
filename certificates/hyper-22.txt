@@ -1,0 +1,3 @@
+normal 22 initial 0
+candidate envelopes 2579
+IMPOSSIBLE; histogram (individual target coordinates present): 2541 36 2 0 0

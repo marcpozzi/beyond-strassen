@@ -1,0 +1,15 @@
+Fresh build: /private/tmp/auxiliary-pair-erasure-uyx1l4b3
+PrivateVariables compile
+'PrivateVariables.eliminate_private' depends on axioms: [propext, Quot.sound]
+PrivateVariables replay
+replaying PrivateVariables
+GuardedErasure compile
+'PrivateVariables.eliminate_section' depends on axioms: [propext, Quot.sound]
+'PrivateVariables.peel_six' depends on axioms: [propext, Quot.sound]
+GuardedErasure replay
+replaying GuardedErasure
+AuxiliaryPairErasure compile
+'PrivateVariables.erase_two_on_zero_guard' depends on axioms: [propext, Quot.sound]
+'PrivateVariables.zero_guard_pair_lower_bound' depends on axioms: [propext, Quot.sound]
+AuxiliaryPairErasure replay
+replaying AuxiliaryPairErasure

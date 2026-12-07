@@ -1,0 +1,70 @@
+Full-cube constant-rank12 pairs need at least nine unrestricted gates
+
+STATUS. Written corollary of the newly completed nine-gate/rank16 scalar
+decoder theorem. This does not claim that all of that theorem's geometric
+and circuit-classification bridges have already been formalized in Lean.
+No additional circuit-normalization theorem from the literature is used.
+
+Let f,g be quadratic functions on twelve variables, and suppose the polars
+of f,g,f+g all have rank12. Then every unrestricted circuit computing the
+pair has at least nine AND gates.
+
+Suppose a circuit with at most eight gates computed the pair. Some nonzero
+pencil member cancels the last gate's readout coefficient, so the earliest
+nonzero target is available by gate7. Rename that member f. The scalar
+rank lower bound forces first availability at gate6 or gate7.
+
+1. First target at six
+
+Scalar saturation forces an optimal quadratic prefix of six products with
+f equal to their full sum modulo affine functions. For any available
+decoder a, the selected and complementary subsets represent R=g+a against
+both g and f+g. Therefore
+
+  24 <= 2*rank(R)+12,
+
+so rank(R)>=6. Its full-cube correlation has magnitude at most2^12/8.
+The at most two remaining unrestricted gates can multiply this bound by
+at most4, reaching only2^12/2, below the required2^12.
+
+2. First target at seven: reduce to exactly the established rank16 theorem
+
+Introduce four independent padding coordinates x1,x2,y1,y2, and define
+
+  P=x1*y1,           Q=x2*y2,
+  f_pad=P+Q,
+  g_pad=P+(x1+x2)*(y1+y2).
+
+The cross matrices of f_pad and g_pad are respectively
+
+  [1 0]              [0 1]
+  [0 1]              [1 1].
+
+These matrices and their XOR are invertible. Thus all three padding
+polars have rank4, and the direct-sum pair
+
+  f_total=f+f_pad,       g_total=g+g_pad
+
+has all three polars of rank16 on sixteen variables.
+
+Append the two paid products P,Q to the original seven-gate prefix. This
+is an actual nine-gate scalar program for f_total. The written nine-gate
+decoder theorem bounds every available decoder's absolute correlation
+with g_total by2^16/8=8192.
+
+For any original available decoder a, the decoder a+P is available in this
+extended prefix. Its correlation factors exactly over the independent
+original and padding coordinates:
+
+  Corr(g_total,a+P) = Corr(g,a)*Corr(g_pad,P) = 8*Corr(g,a),
+
+because g_pad+P=(x1+x2)*(y1+y2), whose signed sum on four bits is8.
+Consequently every original decoder has |Corr(g,a)|<=1024=2^12/4.
+The one remaining gate can multiply the bound by at most2, again reaching
+only2^12/2. Contradiction.
+
+This padding argument needs only the already established fixed-dimensional
+rank16/nine-gate theorem. It does not assume a dimension-uniform extension
+of the scalar classification. In particular, it applies to the regular
+twelve-dimensional two-block F8 pencil used in the common-private-product
+reduction for late first targets.

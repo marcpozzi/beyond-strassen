@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-05",
+  "proof_status": "conditional argument; unrestricted pair theorem remains unresolved after proof audit",
+  "unrestricted_lower_bound": 17,
+  "upper_bound": 21,
+  "unconditional_lean_lower_bound": 17,
+  "lean_lower18_complete": false,
+  "external_theorem": {
+    "authors": "Roland Mirwald and Claus-Peter Schnorr",
+    "year": 1992,
+    "doi": "10.1016/0304-3975(92)90235-8",
+    "theorem": "4.6, two-output quadraticization",
+    "scope_confirmation": "https://arxiv.org/pdf/1407.6169",
+    "independently_reproved_here": false,
+    "formalized_in_Lean_here": false,
+    "proof_reconstruction_status": "unresolved: available private-support inference has a checked counterexample; theorem conclusion is not refuted"
+  },
+  "checks": {
+    "structural_certificate_nodes": 175,
+    "structural_certificate_edges": 990,
+    "normalized_suffix_extensions": [
+      255,
+      127,
+      63
+    ],
+    "independent_pair_checkers": 3,
+    "pair_masks": [
+      123,
+      174,
+      213
+    ],
+    "pair_polar_ranks": [
+      18,
+      18,
+      18
+    ],
+    "division_subspace_hyperplanes": 7,
+    "prior_lean_source_hashes_unchanged": true
+  },
+  "supersedes_current_bound_in": [
+    "certificates/three-by-three-18-structural-manifest.json",
+    "certificates/three-by-three-followup-manifest.json"
+  ],
+  "files": {
+    "paper/three-by-three-lower18.md": "0155be4badd999ea272027c6fb0ce2667e2257f90bef30c029d54d84e3172f43",
+    "paper/three-by-three-followup.md": "5c355dd8f018b428cab3835b2af447887a6f715ebde1bb81bd923cdd52f1cc4a",
+    "paper/three-by-three-option-b.md": "329faea384faa3bed3cf1e11dddc3d3e9fd2855781e143302d5aa20b18c47e3e",
+    "experiments/five_output_pair_bridge.py": "0534a43cbea7b11815831c8e96725fb4b099e6d2f969a614d01fcd38425f26aa",
+    "experiments/five_output_elimination_pair_check.py": "68b08a97a1d62006e665f097dd9f38bdc4662c53c506599384afb5a2ec70d7c6",
+    "experiments/five_output_rigidity_audit.py": "2800441112ca33ff1469e7864feddc23adb11dd2c6f2e42e5131623f2ed49e59",
+    "experiments/three_by_three_18_rigidity.py": "5ba2580bda7e91b3bdba39ad52af62c6edb7930ae35d5f0acca21232d8ede6c9",
+    "experiments/three_by_three_18_rigidity.md": "be2ce453e60254f236d385bee9dffbd19add9ec5ea516d6da2af86328f7443cb",
+    "experiments/three_by_three_certificate.py": "df7596c3666958514458deb1c47428a990dfbc4d12efdd00493c2036160c1e9c",
+    "certificates/five-output-pair-bridge.json": "435f8764a72de7e17469bd76dfc7e53d843642698173a5b533f88e62d89c36b8",
+    "certificates/five-output-elimination-pair.json": "92a136d04699fed1c8f39f0ef20d68781f5ed93199d099e7410cf2f3f091588c",
+    "certificates/five-output-rigidity-audit.json": "a5d9c32164bd9f4bdd8271ed21523041f0386422431539a3aefb46c3c1e6b401",
+    "certificates/three-by-three-18-rigidity-proof.json": "c960fa0c8508a9f4d3963796ff6a766478e6646d8746aba183f5c06a84b65d5d",
+    "certificates/three-by-three-18-rigidity.json": "26d3861df5a97290e3e77626da8bf29aed7fbe1475ffb10a5696e069b96bc533",
+    "certificates/three-by-three-lean-complete-manifest.json": "68e3ad3f6886b4aab6429c877299b15a463df69418ab06cd5ae84920008d1ac2",
+    "certificates/three-by-three-lean18-conditional-manifest.json": "05bbbc0eb40c00c75ca543ca63b13133a1cf9fed1378ae124141108b00afaa0e"
+  },
+  "conditional_unrestricted_lower_bound": 18,
+  "conditional_five_output_lower_bound": 15,
+  "audit": "experiments/pair_theorem_audit.md",
+  "current_lean18_status_manifest": "certificates/three-by-three-lean18-conditional-manifest.json",
+  "conditional_lean18_reduction_kernel_replayed": true,
+  "unconditional_depth_one_pair14_kernel_replayed": true
+}

@@ -1,0 +1,158 @@
+An exact unrestricted suffix exclusion, and the first-target-at-eight case
+
+Status: the fixed-prefix lower bound is now proved end to end in Lean
+(CompatibleFixedPrefixLower.suffix_lower_five), including its finite
+matrix certificates and unrestricted circuit semantics. The exact1/32
+correlation and first-target-at-eight reduction below remain mathematical
+arguments with finite checks. These results do not exclude all12gate
+circuits: the first target may appear after gate8 and its prefix may have
+nonquadratic intermediate signals.
+
+1. Phase expansion permits arbitrary nonlinear feedback
+
+Write chi_f=(-1)^f. For Boolean functions b,u,v,
+
+    2 chi_(b+uv) = chi_b + chi_(b+u) + chi_(b+v) - chi_(b+u+v).
+
+If a signal is free after one paid gate uv, its decoder is either b or
+b+uv with b free before that gate. The identity therefore expresses its
+sign as a real linear combination of earlier free characters with total
+absolute coefficient at most2. Inducting backward through k gates gives
+
+    chi_C = sum_j alpha_j chi_(a_j),
+    a_j in the initially free affine signal space,
+    sum_j |alpha_j| <= 2^k.                                  (1)
+
+Earlier gates may be nonlinear and may feed both operands of any later
+gate. They remain variables of the intermediate affine decoder until their
+own elimination step. No intermediate-degree bound is imposed.
+
+If C agrees with target Q on Omega, multiply (1) by chi_Q and average:
+
+    1 <= 2^k max_(a initially free) |E_Omega chi_(Q+a)|.        (2)
+
+2. The fixed eight-product prefix requires at least five more gates
+
+Use the existing full14 witness, remove gate0, and let p be its product.
+The promise operands are [278,98304] in the original18-bit coordinates.
+The fixed prefix consists of witness gates [1,2,3,8,9,10,11,12]. It already
+computes q123 on p=0. The remaining target is q174.
+
+Let Q be q174 plus any subset of the eight prefix products. These256
+functions, and their completions Q+p, are all homogeneous bilinear in the
+nine A and nine B coordinates. The exact512 polar ranks have distribution
+
+    rank10:10, rank12:66, rank14:191, rank16:188, rank18:57.
+
+Each completion has bilinear matrix rank at least5, and for every pair
+(Q,Q+p), at least one matrix has rank at least6.
+
+For an n-by-n bilinear form A^T M B with rank r, every affine-shifted
+normalized Walsh coefficient has magnitude at most2^(-r). At zero shift
+the coefficient equals positive2^(-r). This follows by summing over B:
+only A satisfying M^T A equal the B-frequency contribute.
+
+Because 1_Omega=(1+chi_p)/2 and density(Omega)=3/4,
+
+    E_Omega chi_(Q+a) = (2/3)(E chi_(Q+a) + E chi_(Q+p+a)).
+
+Consequently its maximum absolute value over every affine shift a is
+
+    (2/3)(2^(-rank M_Q)+2^(-rank M_(Q+p))).
+
+The two individual maxima have the same positive sign at zero shift, so
+this upper bound is attained. The global maximum over the256 prefix cosets
+is exactly1/32, attained at the ten masks
+
+    100,108,112,120,224,228,232,236,240,248.
+
+Putting this into (2) gives 1<=2^k/32, hence k>=5. In particular four
+arbitrarily interacting suffix gates would give 1<=1/2, a contradiction.
+The previously verified five-gate suffix provides equality in gate count.
+Thus this fixed prefix has exact unrestricted suffix cost five.
+
+This resolves the mathematical fixed-prefix question for which the SAT
+search had returned UNKNOWN. It does not change that historical solver
+status, and it does not certify a different prefix.
+
+The script compatible_specific_scalar_suffix.py reproduces the finite
+checks. Its receipt certificates/compatible-specific-scalar-suffix.json
+contains all512 matrices. For each it gives an explicit invertible5x5
+bilinear minor, its inverse, and the inverse of the corresponding10x10
+principal polar minor. It also gives a6x6 minor when available, and an
+exact-rank certificate consisting of a maximal invertible minor and
+expressions for every row in the selected row basis.
+
+3. A general quadratic-oracle extraction consequence
+
+Suppose the initially free signal space consists entirely of quadratics,
+including arbitrary affine functions of the original inputs. If k gates
+compute a quadratic target Q on Omega, (2) supplies an initially free a
+with |E_Omega chi_(Q+a)|>=2^(-k).
+
+Let r be the smaller polar half-rank of Q+a and Q+a+p. The same promise
+identity and the scalar quadratic Walsh formula imply
+
+    |E_Omega chi_(Q+a)| <= (4/3)2^(-r).
+
+If r>=k+1 this is at most(2/3)2^(-k), a contradiction. Therefore r<=k.
+One of Q+a or Q+a+p is a sum of at most k affine products plus an affine
+term. On Omega this gives a k-product depth-one replacement for the target,
+using the initially free quadratics in its output decoder.
+
+This statement needs only one target. It does not allow an arbitrary
+nonquadratic prefix to be replaced by a quadratic oracle space.
+
+4. Excluding every12gate candidate whose first pencil target appears at8
+
+Suppose a prefix of8 gates computes one of q123,q174,q213 on Omega.
+Let U be its raw operand-linear span and pi:V->F2^r the corresponding
+surjective map, so r<=16. Its output is a(x)+H(pi(x)), with a affine.
+Let P=span(u,v) be the promise-normal plane.
+
+If P is contained in U, choose any linear section of pi. Quadratic gluing
+on the promise yields
+
+    q + delta*p = a + h composed with pi,
+
+with h quadratic. Both terms h composed with pi and p have polar support
+inside U. This would give rank(B_q)<=r<=16, contradicting rank(B_q)=18.
+
+Hence P is not contained in U. Choose a section of pi contained in one
+promise hyperplane. This shows that H itself is quadratic on the ENTIRE
+smaller cube, and gives the same displayed equation. Necessarily delta=1;
+otherwise q would factor through a space of dimension at most16.
+Since adding a rank-two polar changes rank by at most two,
+
+    16 <= rank(B_(q+p)) = rank(B_h) <= r <=16.
+
+Thus r=16 and h is a nondegenerate quadratic, hence bent. The prefix has
+eight gates on sixteen independent raw inputs. The no-relation port/Gauss
+lemma in compatible_specific_ports.txt forces its actual feedback matrix
+to vanish. All eight gates therefore have original-input affine operands.
+
+Now consider a12gate circuit extending this prefix and computing the
+whole pair. Its four-gate suffix has only quadratic signals initially
+free. Apply the scalar extraction in Section3 to the other independent
+pencil target. It replaces that suffix by at most four affine products.
+Together with the prefix, this would be a depth-one12gate circuit for the
+pair on the promise. In coherent quadratic completions, at least one of
+the three nonzero pencil members has completion bit zero and therefore
+rank18; the other two have rank at least16, since adding p changes polar
+rank by at most2. Every depth-one gate contributes a rank-at-most-two
+form to exactly two of the three decoders. Therefore
+
+    50 <= 18+16+16 <= sum of the three completed ranks <= 4*12=48,
+
+a contradiction. This is also consistent with the previously established
+depth-one promise lower bound of at least13 for every first-product orbit.
+
+This argument applies to any of the three nonzero pencil targets and to
+any eight-gate prefix, not only the fixed one in Section2.
+
+The scalar promise lower bound is at least8. A last-output cut of a
+12gate pair circuit makes some nonzero pencil target available by gate11.
+Therefore any still-possible12gate circuit must first make a pencil target
+available at gate9,10,or11, with nonquadratic information in that prefix.
+Those cases remain unresolved. No extension of the bound to all12gates is
+claimed here.

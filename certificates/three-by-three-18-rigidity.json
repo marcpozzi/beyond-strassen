@@ -1,0 +1,143 @@
+{
+  "unrestricted_18_proved": false,
+  "independent_finite_check": true,
+  "lean_formalized": false,
+  "proof_nodes": 175,
+  "proof_edges": 990,
+  "proof_sha256": "c960fa0c8508a9f4d3963796ff6a766478e6646d8746aba183f5c06a84b65d5d",
+  "source_sha256": "d0a6a4f2d0e42643b598c8053e2b26d319a5e3d24ca278f8167682c3472e9513",
+  "last_gate_normal_rank_counts": {
+    "1": 49,
+    "2": 294,
+    "3": 168
+  },
+  "normalized_pencil_count": 255,
+  "normalized_pencil_lower_histogram": {
+    "16": 231,
+    "15": 24
+  },
+  "surviving_pencils": 24,
+  "full_pencil_orbit": 1344,
+  "normalized_three_space_count": 127,
+  "normalized_three_space_lower_histogram": {
+    "15": 126,
+    "14": 1
+  },
+  "surviving_three_spaces": 1,
+  "full_three_space_orbit": 192,
+  "field_generator": 172,
+  "field_normal_basis": [
+    99,
+    172,
+    273
+  ],
+  "six_output_basis": [
+    12,
+    19,
+    38,
+    66,
+    132,
+    259
+  ],
+  "six_output_rank_distribution": {
+    "2": 49,
+    "3": 14
+  },
+  "equivalent_source_record": 495,
+  "source_normal_basis": [
+    84,
+    163,
+    286
+  ],
+  "source_six_output_basis": [
+    11,
+    20,
+    33,
+    71,
+    129,
+    259
+  ],
+  "normalized_four_space_count": 63,
+  "normalized_four_space_lower_histogram": {
+    "14": 49,
+    "13": 14
+  },
+  "surviving_four_spaces": 14,
+  "full_four_space_orbit": 2688,
+  "frobenius_matrix": 417,
+  "frobenius_squared_matrix": 177,
+  "four_space_normal_basis": [
+    28,
+    99,
+    172,
+    269
+  ],
+  "five_output_basis": [
+    12,
+    53,
+    66,
+    151,
+    259
+  ],
+  "five_output_rank_distribution": {
+    "2": 21,
+    "3": 10
+  },
+  "equivalent_five_output_source_record": 489,
+  "source_five_output_basis": [
+    10,
+    21,
+    97,
+    129,
+    261
+  ],
+  "sufficient_unrestricted_target": "five_output_lower_bound_14",
+  "depth_one_five_output_lower_bound": 14,
+  "hypothetical_17_must_have_degree_ge_3_within_first_gates": 13,
+  "five_output_weight_obstruction": {
+    "required": 216,
+    "available_at_13": 208
+  },
+  "depth_one_six_output_lower_bound": 15,
+  "depth_one_full_matrix_lower_bound": 18,
+  "quadratic_intermediate_full_matrix_lower_bound": 18,
+  "quadratic_product_lemma_checks": [
+    {
+      "input_bits": 1,
+      "quadratic_functions": 4,
+      "pairs_checked": 16,
+      "quadratic_products": 16,
+      "empty_fiber_cases": 16
+    },
+    {
+      "input_bits": 2,
+      "quadratic_functions": 16,
+      "pairs_checked": 256,
+      "quadratic_products": 256,
+      "empty_fiber_cases": 232
+    },
+    {
+      "input_bits": 3,
+      "quadratic_functions": 128,
+      "pairs_checked": 16384,
+      "quadratic_products": 8320,
+      "empty_fiber_cases": 5800
+    },
+    {
+      "input_bits": 4,
+      "quadratic_functions": 2048,
+      "pairs_checked": 4194304,
+      "quadratic_products": 194560,
+      "empty_fiber_cases": 158440
+    }
+  ],
+  "coding_obstruction": {
+    "length": 14,
+    "dimension": 6,
+    "min_distance": 6,
+    "radius3_ball": 470,
+    "residual_length": 8,
+    "residual_dimension": 5,
+    "residual_min_distance": 3
+  }
+}

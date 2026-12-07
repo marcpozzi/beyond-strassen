@@ -1,0 +1,80 @@
+Independent audit of the general nonadjacent shared-fan argument
+
+The proof in nonadjacent_structure_shared_fan.txt was independently checked
+by the decoder agent. The final helper-rebasing clarification was also
+reviewed. No mathematical gap remains identified in the written
+nonadjacent two-one reduction and its reference trees. This is a written
+mathematical review, not a Lean verification of the classification.
+
+Peeling identities
+
+For a meeting pair g=(X+u)(Y+v), terminal w=X(t+A+alpha*g), and scalar
+q=R+beta*g+w, full quadratic rank forces alpha=0, beta=1. Quadratic
+derivatives then make u and A+v raw affine. With T=t+Y+A+v and
+h'=u(Y+v), the exact identities are
+  q=R+h'+XT,
+  g=h'+X(Y+v),
+  w=XT+X(Y+v).
+Thus the removed signals cannot silently be replaced by raw padding;
+the shared nonlinear helper must be retained. It is the same helper at
+the next peel, modulo an old raw-affine correction. The avoiding case
+makes the pair raw affine and absent from the helper, so it can be
+retained as independent padding.
+
+Coordinate and fan invariant
+
+The exact product identity PQ=P(P+Q+1) allows alignment of a pair with
+the final affine partner without changing its paid signal. The inverse
+meeting peel replaces a temporary raw pair (a,b) by
+  (a,X+b), (T+a,X).
+This preserves the partner sum and adds XT to the raw-product sum. The
+new four raw forms span exactly a,b,X,T. When the helper is rebased by
+a raw-affine correction C, all first factors and the temporary first
+factor shift by C. Every first factor has coefficient one on that
+temporary factor, so the stronger span invariant is preserved.
+
+The resulting m fan leaves have raw span exactly
+  d,B,X1,T1,...,X(m-1),T(m-1),
+and partner span exactly B,X1,...,X(m-1). Their partner sum is B and
+raw-product sum is dB plus the peeled hyperbolic products. Original
+scalar coefficients of all these leaves are one.
+
+Reordering branches
+
+When B avoids the first deficient raw direction c, the common helper
+is independent of that first deficient paid signal. Reorder the fans
+before it. Modulo the initial old raw span there is precisely one
+relation among the 2m fan forms: the sum of ALL m partners equals B.
+Any m-1 complete pairs are therefore independent; the final fan adds
+one direction and h adds c. This is the already handled adjacent
+terminal two-one pattern, retaining all original paid signals.
+
+When B uses c and the helper has no h coefficient, the fan forms are
+all independent modulo the initial old span. Reordering produces the
+one-zero pattern, again preserving every signal.
+
+The remaining tree branch
+
+When B uses c and the helper includes h, the adjacent quadratic argument
+makes the old prefix an optimal nonsingular scalar program. Query B.
+On either level, the common helper and h are in the old affine/paid span,
+and q is the full XOR of the old product references plus all raw fan
+products, modulo affine. Querying the selected fan-partner sum, if it
+is nonconstant, makes both the selected and complementary partner sums
+constant. Compress each group independently by the exact identity
+  sum_(j in I) a_j b_j
+    =sum_(j in I,j!=p) b_j(a_j+a_p)+epsilon*a_p.
+The two nonempty groups save two references; the scalar full-XOR and
+selected decoder are preserved. Constant selectors use the shallower
+branch. Counts are k-3 at depth two and at most k-2 at depth one, so
+restoring independent padding gives the required 9/8/6 budgets.
+
+Assessment and scope
+
+Combined with the prior one-zero and adjacent written results, this
+closes the written first-target-nine/raw-rank-sixteen classification,
+subject to the already established target-completion and correlation
+bridges used throughout the project. The independent smallest-chart
+certificate provides additional finite evidence. It does not settle
+general first-target-ten/eleven circuits and is not an end-to-end Lean
+proof of the unrestricted eighteen-gate lower bound.

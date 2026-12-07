@@ -1,0 +1,133 @@
+{
+  "scope": "Literal lambda=1 normalization identities on17rawinputs; not a universal circuit enumeration or Lean endpoint",
+  "assignments_per_family": 131072,
+  "families": [
+    {
+      "prior": 1,
+      "active_coefficients": [
+        0,
+        3,
+        3,
+        2,
+        3,
+        3,
+        0,
+        0
+      ],
+      "kappa": 0,
+      "nu": 1
+    },
+    {
+      "prior": 2,
+      "active_coefficients": [
+        0,
+        0,
+        3,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "kappa": 1,
+      "nu": 1
+    },
+    {
+      "prior": 3,
+      "active_coefficients": [
+        0,
+        0,
+        0,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "kappa": 0,
+      "nu": 0
+    },
+    {
+      "prior": 4,
+      "active_coefficients": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        1
+      ],
+      "kappa": 0,
+      "nu": 1
+    },
+    {
+      "prior": 5,
+      "active_coefficients": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        2
+      ],
+      "kappa": 1,
+      "nu": 0
+    },
+    {
+      "prior": 6,
+      "active_coefficients": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "kappa": 0,
+      "nu": 0
+    },
+    {
+      "prior": 1,
+      "active_coefficients": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        2,
+        0,
+        0
+      ],
+      "kappa": 1,
+      "nu": 1
+    },
+    {
+      "prior": 2,
+      "active_coefficients": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        0,
+        3,
+        1
+      ],
+      "kappa": 0,
+      "nu": 1
+    }
+  ],
+  "decoders_checked": 8192,
+  "tree_leaves_checked": 22976,
+  "lower18_proved": false,
+  "source_sha256": {
+    "experiments/gate9_lowrank_rank17_check.py": "2122bc65566312732057187d44c3268e59383c7c479bd2489524585820f5a8cd",
+    "experiments/gate9_lowrank_rank17_proof.txt": "d955c8ca2c16c5c0412b64b0624af0e256360ba689a0aefd60cd7bfd9e560876"
+  }
+}

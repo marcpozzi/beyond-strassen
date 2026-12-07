@@ -1,0 +1,60 @@
+{
+  "leaf_expansion_cases": 16384,
+  "cases": {
+    "sources_2_dimension_6": {
+      "quartic": {
+        "graphs": 1,
+        "linear_annihilator_checks": 64
+      },
+      "cubic": {
+        "three_planes_enumerated": 1395,
+        "admitted_decomposable_cubics": 39,
+        "promise_planes_checked": 273,
+        "outside_column_cases": 6,
+        "cubic_normalization_map_rank": 8
+      }
+    },
+    "sources_3_dimension_6": {
+      "quartic": {
+        "graphs": 7,
+        "linear_annihilator_checks": 448
+      },
+      "cubic": {
+        "three_planes_enumerated": 1395,
+        "admitted_decomposable_cubics": 72,
+        "promise_planes_checked": 504,
+        "outside_column_cases": 0,
+        "cubic_normalization_map_rank": 12
+      }
+    },
+    "sources_3_dimension_8": {
+      "quartic": {
+        "graphs": 7,
+        "linear_annihilator_checks": 1792
+      },
+      "cubic": {
+        "three_planes_enumerated": 97155,
+        "admitted_decomposable_cubics": 216,
+        "promise_planes_checked": 1512,
+        "outside_column_cases": 9,
+        "cubic_normalization_map_rank": 18
+      }
+    },
+    "sources_4_dimension_8": {
+      "quartic": {
+        "graphs": 63,
+        "linear_annihilator_checks": 16128
+      },
+      "cubic": {
+        "three_planes_enumerated": 97155,
+        "admitted_decomposable_cubics": 306,
+        "promise_planes_checked": 2142,
+        "outside_column_cases": 0,
+        "cubic_normalization_map_rank": 24
+      }
+    }
+  },
+  "whole_independent_source_depth_two_exclusion": "written_proof",
+  "universal_circuit_classification_proved": false,
+  "unconditional_matrix_lower18_proved": false
+}

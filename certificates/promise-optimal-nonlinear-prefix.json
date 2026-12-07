@@ -1,0 +1,40 @@
+{
+  "source_sha256": {
+    "experiments/promise_optimal_nonlinear_prefix.py": "f688fe7c11e9b9b95a9d3e4c5d37faf046eba73cf1ad0f42814a033411e2d4a4",
+    "lean/PromiseOptimalNonquadratic.lean": "be627baf44699efce6b58e45f0b7340814a9cc3d4d47fd4ac68ac135c3c6ef7e"
+  },
+  "promise": "A0*A1=0",
+  "three_gate_circuit": [
+    "w=A0*B0",
+    "h=(w+B1+B2)*A2",
+    "h'=(w+B1)*(A1+A2)"
+  ],
+  "readout": "w+h+h'=A0*B0+A1*B1+A2*B2+A0*A1*B0",
+  "six_variable_promise_points": 48,
+  "quadratic_restriction_rank": 21,
+  "rank_after_either_interacting_wire": 22,
+  "parity_obstruction_cube": [
+    0,
+    1,
+    4,
+    5,
+    8,
+    9,
+    12,
+    13
+  ],
+  "interacting_wire_parities": [
+    1,
+    1
+  ],
+  "scalar_polar_rank": 6,
+  "q123_private_change_rank": 9,
+  "q123_extension_gate_count": 9,
+  "q123_extension_checked_inputs": 262144,
+  "q123_extension_promised_inputs": 196608,
+  "scalar_optimality_reference": "BeyondStrassen.PairPromisePublicLower10.scalar_lower9 with j=1, m=123",
+  "conclusion": "An optimal nine-gate scalar prefix on an actual A-only promise can have wires with no quadratic completion",
+  "weak_quadratic_readout_flattening_refuted": false,
+  "promise_lower13_proved": false,
+  "matrix_lower18_proved": false
+}

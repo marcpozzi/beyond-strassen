@@ -1,0 +1,287 @@
+Shared-fan reduction of the remaining two-one pattern
+====================================================
+
+Status: general written proof, independently reviewed by two other agents;
+the explicit helper-rebasing clarification was added following review.
+Not a Lean theorem. The argument below reduces every nonadjacent two-one
+raw-increment pattern to the already proved one-zero/adjacent cases, or
+to an explicit two-query reference tree. All retained paid signals are
+preserved; a scalar-only circuit replacement is not used.
+
+Throughout, arithmetic is Boolean and raw-affine output corrections may
+be suppressed. The scalar target q is quadratic and nonsingular on all
+2k-2 raw directions of its k-gate critical core. Trailing two-fresh gates
+have already been stripped as independent hyperbolic padding. The core
+has two one-fresh gates, with zero or more two-fresh gates between them.
+
+1. Peeling the last intervening two-fresh gate
+---------------------------------------------
+
+Let z be all older raw coordinates, and write the last intervening gate
+and the terminal one-fresh gate as
+
+ g=(x+u(z))(y+v(z)),
+ w=(t+A(z)+alpha*g)L(z,x,y),
+ q=R(z)+beta*g+w.
+
+The final operand L is raw affine, because differentiating q in the
+fresh direction t recovers L. The other raw parts have been absorbed
+into x,y,t; u,v,A are available from older paid signals and raw affine
+forms. In particular A does not include g.
+
+If L has no x,y component, the xy coefficient of q is beta+alpha*L.
+Nonsingularity makes L nonconstant, so quadraticity forces alpha=0.
+Nonsingularity in x,y then forces beta=1. The x,y derivatives force u,v
+to be raw affine. The gate g is therefore a raw-affine product, unused
+by w. Shift x,y by u,v: q becomes their independent hyperbolic product
+plus a nonsingular scalar on the remaining variables. Move g after w
+and retain it as independent padding. This operation preserves every
+wire and every eventual decoder.
+
+If L has a nonzero x,y component, put L=X by an invertible affine change
+of x,y. The product g can retain its exact form (X+u)(Y+v): when L uses
+the sum of the original two raw forms, use the Boolean identity
+PQ=P(P+Q+1) to change the two actual operand forms without changing g.
+Thus
+
+ g=(X+u)(Y+v),       w=X(t+A+alpha*g).
+
+If alpha=1, the XY coefficient of q is beta+1+u; quadraticity forces u
+constant. Then the polar rows in directions Y and t are both multiples
+of the X row, contradicting nonsingularity. Hence alpha=0. Nonsingularity
+forces beta=1; the Y derivative forces u raw affine, and the X derivative
+forces A+v raw affine. Put
+
+ C=A+v,       T=t+Y+C,       h'=u(Y+v).
+
+The affine coordinate change is invertible, and exactly
+
+ q=R+h'+XT,
+ g=h'+X(Y+v),
+ w=XT+X(Y+v).
+
+Thus R+h' is a nonsingular quadratic on the older coordinates plus Y.
+The new temporary terminal gate h' has one fresh raw direction Y and
+the affine partner u; u must be nonconstant, or the reduced target would
+have a zero polar row in Y.
+
+The key point is v=A+C with C raw affine. Both original gates g,w, and
+the new temporary terminal h', use the SAME nonlinear helper A, modulo
+raw affine terms. We retain the original signals g,w as helper-bearing
+raw products. We do not replace their decoder span by {h',XT}.
+
+2. Exact common-helper and raw-coordinate invariant
+--------------------------------------------------
+
+Repeat the peel until the first one-fresh gate h is adjacent to the
+temporary terminal gate. Gates from the avoiding case are independent
+raw-affine padding. All actual gates from the meeting case, together
+with the original final gate, are a family of m>=1 leaves
+
+                  F_j=(a_j+A)b_j,       1<=j<=m.
+
+The common helper A is a free linear combination of the initial paid
+prefix and possibly h, plus raw affine terms. No removed intervening
+gate occurs in this helper. Every leaf has coefficient one in the
+scalar readout, because each meeting peel forced beta=1.
+
+The remaining temporary terminal gate is (d+A)B, and there are m-1
+independent hyperbolic pairs (X_i,T_i), independent of its core, such that
+
+ sum_j b_j=B,
+ sum_j a_j b_j=dB+sum_i X_i T_i.
+
+More strongly, the 2m homogeneous raw forms {a_j,b_j} are independent,
+and their span is exactly the span of
+
+                  d, B, X_1,T_1,...,X_(m-1),T_(m-1).
+
+The m partner forms b_j span exactly B,X_1,...,X_(m-1). Each first raw
+factor a_j is d plus a linear combination of the peeled T_i, with
+coefficient one on d. The partner forms use only B and the peeled X_i.
+
+Here is the precise inductive update, including when the temporary gate
+is not itself one of the original leaves. At a meeting peel put
+
+             d_old=T_new+d_new,       B_old=X_new.
+
+Make this substitution in EVERY existing leaf form, preserving all its
+old X_i,T_i coefficients, and append the new original leaf whose raw
+pair is
+
+                       (d_new, X_new+B_new).
+
+The existing raw-product sum becomes
+(T_new+d_new)X_new+sum_old X_i T_i; adding the new leaf gives exactly
+d_new B_new+X_new T_new+sum_old X_i T_i. The existing partner sum is
+X_new; appending X_new+B_new gives B_new. The old 2m-form span together
+with the two new forms is exactly the span of d_new,B_new,X_new,T_new
+and all old peeled pairs. These are independent coordinates because
+the reduced scalar was proved nonsingular at the preceding step.
+
+Helper rebasing is also harmless. If A is replaced by A+C for an older
+raw-affine C, shift EVERY a_j and the temporary d by C. Since every a_j
+has d coefficient one, its expression as d plus peeled T_i is unchanged
+in the renamed coordinates. The change d<-d+C is invertible because C
+does not use the fresh d. This explicitly covers rebasing by A+v during
+a peel even when the affine correction uses the next pair being peeled.
+
+For a single old leaf this update is the elementary identity replacing
+one temporary raw pair (a,b) by (a,X+b),(T+a,X): the partner sum is b,
+the raw-product sum is ab+XT, and the four forms span a,b,X,T.
+The scalar nonsingularity established at each peel guarantees that the
+temporary partner B is nonconstant and independent of the fresh d.
+
+Let the initial prefix have r gates on r independent raw pairs z. The
+first one-fresh gate and common helper can be written
+
+ h=(c+U)W,       A=A0+alpha*h,
+
+where U,W,A0 are available from those r old gates and raw affine forms.
+The temporary adjacent core has nonsingular target
+
+ q_core=R+e*h+(d+A0+alpha*h)B
+
+on 2r+2 raw directions. The actual target is
+
+ q=q_core+sum_i X_i T_i
+  =R+e*h+sum_j (a_j+A)b_j.
+
+There are k=r+1+m actual nonpadding gates and 2k-2 raw directions.
+
+3. When B does not use c: reorder to the adjacent case
+-----------------------------------------------------
+
+Suppose B depends only on the old raw directions z. The same c-derivative
+argument as in the adjacent two-one proof applies to q_core:
+
+                 derivative_c(q_core)=W(e+alpha*B).
+
+If alpha=1, this affine function vanishes on B=e, so its homogeneous
+part is zero or the homogeneous part of B. The c and d polar rows would
+be dependent. Thus alpha=0, e=1, and W is a raw-affine form independent
+of B. In particular every fan leaf uses A0 and is independent of h.
+
+Reorder all m fan leaves before h. The raw fan span modulo the initial
+old raw directions has rank 2m-1, and its unique relation is
+
+                            sum_j b_j=B.
+
+This relation uses a partner from EVERY leaf pair. Therefore any m-1
+complete leaf pairs are independent modulo the old raw span. Order them
+first: each contributes two fresh directions; the final fan pair adds
+one. The gate h then adds exactly one fresh direction, c, since c is
+outside the old-plus-fan span and its other raw form W is old.
+
+The reordered circuit has adjacent terminal one-fresh gates and retains
+all the original paid signals. It is covered by the already independently
+reviewed proof in rank16_structure_adjacent_two_one.txt.
+
+4. When B uses c and alpha=0: reorder to the one-zero case
+--------------------------------------------------------
+
+Replace c by B, so h=(B+U)W, allowing a raw-affine correction in U. If
+alpha=0, all leaves again use only A0 and are independent of h. Their
+2m raw forms are now independent modulo the initial old raw directions:
+B adds the first fresh core direction, d the second, and the other
+2m-2 directions are the independent peeled pairs.
+
+Reorder all leaves before h. Each leaf contributes two raw directions;
+h contributes zero, because B and the old raw parts of U,W are already
+present. This is the established one-zero terminal pattern. If e=0,
+h is dispensable from the target and can be moved after it instead.
+All decoder signals are retained in either reordering.
+
+5. When B uses c and alpha=1: two-query fan tree
+------------------------------------------------
+
+Again put c=B, so
+
+ h=(B+U)W,       A=A0+h.
+
+Expanding the adjacent core gives
+
+ q_core=Qold+Bd+BP,
+ Qold=R+e*UW,
+ P=A0+(e+1)W+UW.
+
+Quadraticity forces P raw affine, and the affine change d<-d+P shows
+that Qold is a nonsingular quadratic on the 2r old raw directions.
+If e=0 this is already the old-gate scalar R. If e=1, UW=A0+P, so R+A0
+is an old-gate scalar with the same nonsingular polar form. Independent-
+port optimal rigidity therefore makes each of the r old paid gates a
+raw-affine product, and Qold is the XOR of all r products modulo affine.
+
+In both cases UW belongs to the old affine/paid span: for e=0 use
+UW=A0+W+P, and for e=1 use UW=A0+P. Hence on any level B=delta, both
+h=UW+delta*W and A=A0+h belong to this old affine/paid span. Moreover
+
+          q=sum_(old i) Q_i + sum_(fan j) a_j b_j + affine
+
+on this level, because BP=delta*P is affine.
+
+Fix any free decoder of all the original paid signals. Apart from an
+old-span term and a possible h term, it selects a subset S of the fan:
+
+             sum_(j in S) a_j b_j + A*B_S,
+             B_S=sum_(j in S)b_j.
+
+First query B. If B_S is nonconstant on the current B leaf, query B_S
+as well. These two affine queries are independent by that condition.
+On the resulting leaf, the selected and complementary partner sums are
+both constant, B_S=epsilon and B_(S complement)=delta+epsilon. The
+nonlinear-helper contribution A*B_S is in the retained old span.
+
+For any nonempty group I of raw-affine products with constant partner
+sum sum_(j in I)b_j=epsilon, choose any pivot p in I and use the identity
+
+ sum_(j in I) a_j b_j
+   =sum_(j in I, j!=p) b_j(a_j+a_p)+epsilon*a_p.
+
+This removes one reference product, preserves the group's entire sum
+modulo affine, and uses only raw-affine product factors. Apply it to S
+and its complement. A nonconstant B_S ensures that both groups are
+nonempty. The r old products plus the two compressed groups contain
+
+                    r+(m-2)=k-3
+
+reference products at depth two. Their FULL XOR is q modulo affine,
+and the selected decoder belongs to their affine span.
+
+If B_S is already constant on the first B leaf, no second query is
+needed. Compress each nonempty group by the same identity. At least
+one group is nonempty, so at most r+m-1=k-2 reference products suffice
+at depth one. Empty groups contribute zero. This also handles m=1.
+
+6. Restoring padding and the exact conclusion
+---------------------------------------------
+
+The reordering cases use the existing 9/8/6 trees. The new alpha=1 fan
+case uses at most k-2 references at depth one or k-3 at depth two.
+Restoring 9-k independent padding products gives at most 7 references
+at depth one, or 6 at depth two, within the required 8/6 budgets.
+
+The selected decoder was arbitrary, every retained original paid signal
+was accounted for, and q is always the FULL reference XOR modulo affine.
+Thus the established complementary-rank/correlation criterion excludes
+the remaining two-one pattern. Together with the one-zero case this
+finishes the written gate-nine/raw-rank-sixteen exclusion.
+It does not by itself resolve gates ten or eleven, nor produce a complete
+Lean proof of the unrestricted eighteen-gate lower bound.
+
+7. Independent finite checks
+----------------------------
+
+nonadjacent_structure_fan_invariant.py checks the exact repeated-peel
+raw-product identity, partner sum, 2m-form rank, m-partner rank, and the
+stronger first-factor/partner supports through eight leaves. It also
+checks 1,792 embeddings into old coordinate spaces, including every
+possible choice of final fan pair in the old-B reordering. All checks
+pass; nonadjacent_structure_fan_invariant.json records the results.
+
+A separate agent's independently implemented smallest-nonadjacent-chart
+audit covers 160 nonsingular scalar charts and 2,560 decoder instances.
+Its explicit certificates preserve the target full XOR and selected
+decoder on all 2,368 replayed leaves with the padded 9/8/6 budgets.
+These finite audits support the general written proof and do not replace
+it. Neither the audits nor this note are an end-to-end Lean circuit proof.

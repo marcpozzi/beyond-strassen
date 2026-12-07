@@ -1,0 +1,4 @@
+c=1: {'examined': 1, 'full-rank nonzero': 1, 'one column': 1}
+c=2: {'examined': 15, 'full-rank nonzero': 6, 'two columns': 6}
+c=3: {'examined': 651, 'full-rank nonzero': 182, 'two columns': 168, 'one column': 14}
+c=4: {'examined': 97155, 'full-rank nonzero': 22560, 'two columns': 21840, 'one column': 720}

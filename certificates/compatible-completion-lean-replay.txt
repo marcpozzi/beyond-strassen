@@ -1,0 +1,145 @@
+Verified pinned sources for all 40 previously replayed Lean modules.
+Fresh output directory: /private/tmp/compatible-completion-replay-oaysreef
+Compiled CompatibleGlobalDualNorm; exit 0
+'BeyondStrassen.CompatibleGlobalDualNorm.add_wire_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.CompatibleGlobalDualNorm.program_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.CompatibleGlobalDualNorm.correlation_gate' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleGlobalDualNorm.correlation_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay CompatibleGlobalDualNorm; exit 0
+replaying CompatibleGlobalDualNorm
+Compiled CompatibleBilinearCorrelation; exit 0
+CompatibleBilinearCorrelation.lean:25:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+CompatibleBilinearCorrelation.lean:97:15: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CompatibleBilinearCorrelation.lean:97:17: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CompatibleBilinearCorrelation.lean:211:12: warning: This simp argument is unused:
+  List.countP_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp, ho, character] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CompatibleBilinearCorrelation.lean:253:33: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [promiseSum, fullSum, hp, hq, character] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'BeyondStrassen.CompatibleBilinearCorrelation.matApply_xor' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleBilinearCorrelation.fiber_size_le_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.CompatibleBilinearCorrelation.walsh_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.CompatibleBilinearCorrelation.bilinearWalsh_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.CompatibleBilinearCorrelation.promise_bound_of_completions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.CompatibleBilinearCorrelation.full_bilinear_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.CompatibleBilinearCorrelation.kernelSize_le_of_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay CompatibleBilinearCorrelation; exit 0
+replaying CompatibleBilinearCorrelation
+Compiled CompatibleLinearCertificates; exit 0
+CompatibleLinearCertificates.lean:20:12: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [matApply_xor, matApply_zero, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CompatibleLinearCertificates.lean:20:29: warning: This simp argument is unused:
+  matApply_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, matApply_xor, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CompatibleLinearCertificates.lean:38:36: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mask_xor, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'BeyondStrassen.CompatibleLinearCertificates.matApply_map' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleLinearCertificates.matApply_mask' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleLinearCertificates.kernelSize_le_of_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay CompatibleLinearCertificates; exit 0
+replaying CompatibleLinearCertificates
+Compiled CompatibleFixedPrefixMatrices; exit 0
+'BeyondStrassen.CompatibleFixedPrefixMatrices.kernel_size_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay CompatibleFixedPrefixMatrices; exit 0
+replaying CompatibleFixedPrefixMatrices
+Compiled CompatibleFixedPrefixLower; exit 0
+'BeyondStrassen.CompatibleFixedPrefixLower.matrix_oracle_identity' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleFixedPrefixLower.free_weighted_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.CompatibleFixedPrefixLower.promise_full_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.CompatibleFixedPrefixLower.no_four_gate_suffix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.CompatibleFixedPrefixLower.suffix_lower_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay CompatibleFixedPrefixLower; exit 0
+replaying CompatibleFixedPrefixLower
+Compiled CompatibleFixedPrefixBridge; exit 0
+'BeyondStrassen.CompatibleFixedPrefixBridge.original_suffix_lower_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.CompatibleFixedPrefixBridge.target_model' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleFixedPrefixBridge.oracle_model' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleFixedPrefixBridge.promise_model' depends on axioms: [propext, Quot.sound]
+Kernel replay CompatibleFixedPrefixBridge; exit 0
+replaying CompatibleFixedPrefixBridge
+Compiled compatible_specific_translation; exit 0
+'BeyondStrassen.CompatibleSpecificTranslation.constant_on_hyperplane' depends on axioms: [propext]
+'BeyondStrassen.CompatibleSpecificTranslation.overlap_obstruction' depends on axioms: [propext]
+'BeyondStrassen.CompatibleSpecificTranslation.translation_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.CompatibleSpecificTranslation.invariant_readout_derivative' does not depend on any axioms
+'BeyondStrassen.CompatibleSpecificTranslation.factorized_pair_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay compatible_specific_translation; exit 0
+replaying compatible_specific_translation
+Compiled CompatibleQuadraticExtraction; exit 0
+'BeyondStrassen.CompatibleQuadraticExtraction.four_cells_partition' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleQuadraticExtraction.small_cell' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleQuadraticExtraction.gate_extraction_of_low_weight' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleQuadraticExtraction.three_fiber_product_gluing' does not depend on any axioms
+Kernel replay CompatibleQuadraticExtraction; exit 0
+replaying CompatibleQuadraticExtraction
+PROVED IN LEAN: at least five unrestricted suffix gates after the recorded prefix.
+Intermediate gates and off-promise output behavior are unrestricted.
+The free family even grants arbitrary A-only Boolean functions.
+The general scalar quadratic-oracle rank equality is a written proof.
+The first-target-at-eight exclusion is a written proof, not a Lean endpoint.
+LowWeightProducts is an explicit premise only in the separate extraction module.
+UNPROVED: universal promise13, unrestricted pair14, matrix lower18.

@@ -1,0 +1,302 @@
+The zero-new terminal pattern: candidate written exclusion
+========================================================
+
+Status (2026-12-05): written mathematical argument independently reviewed
+by two other agents, with the small-chart audit described below. This
+is NOT a Lean theorem. It treats exactly one zero raw-rank increment and
+all other increments two. It does not treat the two-one pattern.
+
+The decoderwise reference-tree criterion used below is the one already
+recorded in gate9_lowrank_rank17_proof.txt. With a rank-sixteen scalar
+completion q=f+p in the eighteen-dimensional target problem, each affine
+leaf of codimension d on which q is the XOR of ALL b reference
+raw-affine products modulo affine terms, and the chosen prefix decoder
+belongs to their span modulo affine terms, satisfies
+
+                 34-4d <= 2 rank(R) + 2b.
+
+Thus leaf budgets (d,b)=(0,9),(1,8),(2,6) force even rank(R)>=8 for both
+residuals R=g+decoder and R+p. Each decoder then has promised absolute
+correlation at most 16384; three suffix ANDs multiply this by at most
+eight, which is less than |Omega|=196608. Trees may depend on the decoder.
+
+1. Terminal coordinates and active last gate
+--------------------------------------------
+
+Strip trailing gates introducing two new raw directions, as proved in
+rank16_structure_raw_increment.txt. Each stripped gate is a raw-affine
+product and can be put in its own independent hyperbolic coordinate pair
+while preserving all earlier coordinates. Suppose the remaining core
+has r+1 gates on 2r independent raw directions, r<=8. The first r raw
+operand pairs are independent, and the last pair adds no direction.
+
+The last gate can be assumed to occur in the scalar decoder. If not,
+the first r gates already compute a nonsingular quadratic on 2r raw
+directions; the independent-port rigidity lemma makes those gates
+quadratic. Moving the unused final gate after the stripped products
+then makes the original first target available by gate eight. The
+previous first-target-at-most-eight exclusion applies to the full
+circuit, with the moved gate retained for the suffix.
+
+Choose raw affine coordinates x=(x_1,y_1,...,x_r,y_r) so gate i<=r is
+the product of its two raw coordinates plus previous paid signals.
+Constants are absorbed into these coordinates. If t denotes the actual
+two operands at each of the first r gates and D_i=t_(2i-1)t_(2i), then
+
+                     x = t + N D.
+
+Column N_i is supported only in blocks j>i. This triangular coordinate
+map is a permutation of the Boolean cube. The final operands are
+
+                a(x)+alpha.g,       b(x)+beta.g,
+
+where a,b are raw affine forms, g=(g_1,...,g_r), and alpha,beta are
+constant bit vectors. The scalar q is this final product plus gamma.g
+and a raw affine correction. Its polar matrix F is nonsingular.
+
+Use a,b also for their homogeneous coefficient vectors. Put
+alpha'_i=alpha_i+a.N_i, beta'_i=beta_i+b.N_i, and c_i=(alpha_i,beta_i).
+Comparing coefficients in the independent port variables t gives:
+
+ (Q) F = D_delta + a wedge b,
+
+     where D_delta is block diagonal with blocks delta_i*J and
+     J=[[0,1],[1,0]]. Indeed all non-quadratic substitution terms can
+     reduce to degree two only inside an individual two-port block.
+
+ (C) D_delta N_i + alpha_i b + beta_i a is supported in block i.
+
+     This follows from cubic coefficients: initially the expression is
+     F N_i + alpha'_i b + beta'_i a. Substituting (Q) cancels the a.N_i
+     and b.N_i contributions. Different monomials D_i*t_j with j outside
+     block i cannot coincide.
+
+ (H) alpha'_i beta_j + beta'_i alpha_j = 0 for i<j.
+
+     The quartic coefficient of D_i D_j is initially
+     N_i^T F N_j + alpha'_i beta'_j + beta'_i alpha'_j. The cubic identity
+     says F N_i differs from alpha'_i b+beta'_i a only in block i;
+     N_j vanishes in that block. Hence this coefficient is exactly (H).
+
+Since rank(a wedge b)<=2 and rank(F)=2r, at most one delta_i is zero.
+We treat all delta_i=1 and exactly one zero separately.
+
+2. All diagonal blocks present: a common feedback sum
+----------------------------------------------------
+
+Let chi_i=a_(block i)^T J b_(block i). Nonsingularity of
+F=D+a wedge b with D nonsingular is equivalent to sum_i chi_i=0
+(the two-by-two rank-update determinant is (1+sum_i chi_i)^2).
+The cubic identity gives, for j>i,
+
+               N_i|j = J(alpha_i b_j+beta_i a_j),
+
+and gives alpha_i b_j+beta_i a_j=0 for j<i. Consequently
+
+             c'_i = (1+sum_(j>i) chi_j)c_i.
+
+If i<j and c_j is nonzero, the earlier-block cubic constraints force
+chi_l=0 for every l<j, including l<=i. Since total chi is zero,
+c'_i=c_i. The quartic identity (H) now says det(c_i,c_j)=0. Thus all
+nonzero c_i are parallel. This also covers any zero coefficients.
+
+An invertible change of the final two operands, compensated by free
+linear combinations of those operands in the scalar readout, makes
+beta=0. If alpha=0, every gate is already a raw-affine product and the
+core needs r+1 reference products at depth zero.
+
+Otherwise let m=max{i:alpha_i=1}. Define Q_i=x_i y_i and
+
+ H0 = sum_(i<m,alpha_i=1) Q_i,
+ K_j = b_(j,x)x_j+b_(j,y)y_j+b_(j,x)b_(j,y),
+ H = Q_m+(1+K_m)H0.
+
+The cubic constraints imply b_j=0 for j<m and give the exact circuit:
+
+ g_i=Q_i                    (i<m),
+ g_m=Q_m+K_m H0,
+ g_j=Q_j+K_j H              (j>m),
+ final gate=(a+H)b.
+
+Also b=sum_(j>=m)K_j+constant, and
+
+                     q=sum_i Q_i+ab+affine.
+
+Every nonconstant K_j is a raw-affine factor of Q_j: there is a raw
+affine M_j with Q_j=K_j M_j. If the two coefficients of b in block j
+are (1,0), (0,1), or (1,1), choose M_j=y_j, x_j, or x_j respectively.
+If both coefficients vanish, K_j=0 and Q_j is retained separately.
+
+Fix an arbitrary free prefix decoder, and let I be the selected late
+indices j>m and eta the final-gate coefficient. Let J be the complementary
+late indices. Earlier Q_i and free affine corrections can be ignored
+when choosing the tree, because they will be retained in every span.
+
+2a. K_m nonconstant.
+
+First query K_m. On K_m=1, Q_m is affine and H=Q_m is affine. Thus all
+late gates and the final gate are raw-affine products; g_m=Q_m+H0 is
+in the earlier-product/affine span. Deleting g_m from the reference list
+leaves r products spanning every decoder. Their full sum differs from q
+by Q_m+H*(sum_(j>m)K_j+b), which is affine on K_m=1 because H=Q_m is
+affine and sum_(j>m)K_j+b=K_m+constant is constant there. Hence q is
+the XOR of all retained reference products modulo affine, as required.
+This is (d,b)=(1,r).
+The products here are the actual late gates, not necessarily the Q_j.
+
+On K_m=0, Q_m=g_m=0 and H=H0. The decoder's feedback coefficient is
+
+                    sum_(j in I)K_j + eta*b
+
+up to a constant. Query K_I=sum_I K_j if eta=0, or K_J=sum_J K_j if
+eta=1. Since b=K_I+K_J+constant on this branch, the query makes the
+coefficient of H0 constant. If the selected query is constant, no second
+query is needed: the natural list of r products (all Q_i except Q_m,
+and ab) already spans q and the decoder.
+
+For a nonconstant query, call its index set A, with complement B. At
+least one K_j in A is nonconstant. Fix the query to epsilon and choose
+one such pivot j. The identity
+
+ sum_(i in A)Q_i
+   = sum_(i in A, K_i nonconstant, i!=j) K_i(M_i+M_j)
+     + sum_(i in A, K_i=0)Q_i + epsilon*M_j
+
+compresses that group's sum by one reference product. On this leaf,
+b=K_B+constant, so
+
+ sum_(i in B)Q_i+ab
+   = sum_(i in B, K_i nonconstant) K_i(M_i+a)
+     + sum_(i in B, K_i=0)Q_i + affine.
+
+The earlier Q_i are retained. If eta=0, the decoder uses the compressed
+queried group A=I. If eta=1, it uses the modified unqueried group B=I,
+including ab. Thus q is the full sum, modulo affine, of the displayed
+reference list, and the chosen decoder belongs to its span. The list
+contains (m-1)+(|A|-1)+|B|=r-2 products. This is (d,b)=(2,r-2).
+The two queried directions are independent because K_m uses block m
+and the second query only late blocks. Empty groups cause no problem:
+a compressed group is nonempty by its nonconstant-query condition, and
+an empty unqueried group makes ab affine on the leaf.
+
+2b. K_m identically zero.
+
+Now H=Q_m+H0 is already quadratic. Make just the selector query K_I
+or K_J described above. If it is constant, the original r+1 products
+Q_1,...,Q_r,ab span q and the decoder at depth zero. Otherwise the same
+compression and absorption retain all m early products and give r-1
+reference products at depth one. The displayed identities show that q
+is their full sum modulo affine. This is stronger than the required
+depth-one bound r.
+
+3. One missing diagonal block: one exceptional source
+-----------------------------------------------------
+
+Let delta_h=0. Nonsingularity forces a_h,b_h to be independent vectors
+on block h; otherwise a nonzero vector supported there would lie in
+ker F. The block-h part of (C), for i!=h, is
+
+                     alpha_i b_h+beta_i a_h=0.
+
+Thus alpha_i=beta_i=0 for every i!=h. The other blocks of (C) then show
+that all feedback is either into gate h from earlier gates or from
+gate h into later gates. Write
+
+ g_i=Q_i                                (i<h),
+ w=g_h=(x_h+U)(y_h+V),
+ g_j=Q_j+w K_j                           (j>h),
+ final gate=ab+w K_final,
+
+where U,V are sums of earlier Q_i, each late K_j is its standard raw
+affine factor as in section 2, and
+
+ K_final=alpha_h*b+beta_h*a+alpha_h*beta_h.
+
+The scalar polar identity gives q=sum_(i!=h)Q_i+ab+affine. In the actual
+decoder, each late gate has coefficient one, by comparing its own raw
+quadratic monomial x_j y_j. Therefore
+
+ w L = sum_(i<h)(1+gamma_i)Q_i + affine,
+ L=gamma_h+sum_(j>h)K_j+K_final.
+
+The right side has no x_h*y_h coefficient. Write
+L=l_x x_h+l_y y_h+L0, where L0 is independent of the hole variables.
+The coefficient of x_h*y_h in wL is
+
+                  L0+l_x(1+U)+l_y(1+V).
+
+It must vanish as a function of the other variables. With
+tau=x_h+U and sigma=y_h+V, this says
+
+                L=l_x(tau+1)+l_y(sigma+1).
+
+Since w=tau*sigma, it follows exactly that wL=0. This does not assume
+that w is quadratic or that U,V have any prescribed degree.
+
+If L is identically zero, its hole-variable coefficients force
+alpha_h=beta_h=0, and then all late feedback K_j vanishes and gamma_h=0.
+Gate h is unused by every other core gate and the scalar readout. Move
+it after the target and all stripped raw products; the target is then
+available by gate eight. Apply the already established early-target
+exclusion, retaining the moved gate for the eventual suffix.
+
+Otherwise (l_x,l_y) is nonzero. The identity above gives
+
+                     w=(1+L)T,
+
+where T is sigma if (l_x,l_y)=(1,0), and tau otherwise. In all cases T
+is raw affine plus a sum of earlier Q_i. Also K_final is nonconstant
+on the hole variables, so it is a raw-affine factor of ab: ab=K_final*M
+for a raw affine M (choose a or b using the same elementary identities
+as in section 2).
+
+First query L. On L=1, w=0 and the r remaining raw-affine products
+Q_i (i!=h), ab span q and every decoder. This is (d,b)=(1,r).
+
+On L=0, w=T and K_final=sum_(j>h)K_j+constant. For a chosen decoder
+let I be its selected late gates, J their complement, and eta its
+final-gate coefficient. Its feedback coefficient, modulo a constant,
+is K_I+eta*K_final. Query K_I if eta=0, or K_J if eta=1.
+If constant, retain the natural r-product list at depth one. Otherwise
+the query makes w's coefficient constant, hence available from earlier
+Q_i and affine terms. Compress the queried group by one product exactly
+as before, and absorb ab=K_final*M into the complementary late group
+by replacing each active K_i M_i with K_i(M_i+M). The selected decoder
+is preserved by the eta-dependent choice of queried group, while q is
+the full sum of the reference list modulo affine. This gives
+(h-1)+(|I|+|J|-1)=r-2 products at depth two. The queries are independent:
+L has a nonzero hole component, while the selector uses only late blocks.
+
+4. Restoring the stripped trailing gates
+---------------------------------------
+
+There are 8-r stripped independent hyperbolic products. Retain them on
+every leaf; the core queries involve only old coordinates. The counts
+become exactly (0,9), at most (1,8), or (2,6). The chosen decoder's
+coefficients on these products do not affect its core tree.
+
+The whole one-zero raw-increment pattern is therefore excluded
+by the existing correlation criterion. The two-one pattern still needs
+a separate argument before the raw-rank-sixteen first-target-nine case
+or the unrestricted eighteen-gate lower bound can be claimed.
+
+5. Independent finite audit
+---------------------------
+
+The reproducible C++ program rank16_structure_zero_new_audit.cpp examines
+all 8,519,680 four-gate charts with the first three raw pairs independent,
+every triangular paid-feedback pattern on those pairs, arbitrary final
+homogeneous raw forms/paid coefficients, and all scalar readouts involving
+the final gate. Final operand constants only add a free earlier signal
+and raw affine correction, so do not change this coverage.
+
+There are 27,280 nonsingular quadratic scalar outputs: 7,120 with all
+diagonal blocks present, and 20,160 with one missing block. Every output
+satisfies identities (Q), (C), (H) and the corresponding source
+classification. Among the latter, 16,128 have the identified dispensable
+gate. For all other outputs and all sixteen prefix decoders, the program
+constructs exactly the trees above and checks all 378,160 nonempty leaves:
+the leaf reference budget, target equality to the full reference XOR
+modulo affine, and decoder membership in the affine/reference span.
+All checks pass. This finite audit supports the written identities; it
+does not replace their general proof and is not a Lean certificate.

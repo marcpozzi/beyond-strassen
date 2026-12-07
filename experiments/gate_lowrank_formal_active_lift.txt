@@ -1,0 +1,60 @@
+Active nonlinear obstruction to the fixed-port lifting shortcut
+
+Scope: this refutes the assertion that every specified independent-port
+lift of a raw-rank-sixteen nine-gate scalar circuit becomes quadratic on
+one of the three seventeen-dimensional hyperplanes containing its original
+sixteen-dimensional raw-input subspace. It does not rule out a different
+equivalent circuit or all possible rewritings before lifting.
+
+On six independent affine coordinates A,B,C,D,E,F, take four paid gates:
+
+    w = A*B,
+    h = (A+w)*(C+w) = A*C*(1+B),
+    u = (D+h)*(E+h),
+    v = (F+h)*(A+B+C+D+E+F+h).
+
+The exact scalar decoder is
+
+    w+u+v = A*B+D*E+F*(A+B+C+D+E+F).
+
+This is quadratic of polar rank six. The cancellation is the identity
+h*(A+B+C)=0. Gate degrees are 2,3,4,4, so this is an active nonlinear
+prefix, unlike the earlier all-quadratic chain example.
+
+Its paid-signal space has dimension four modulo raw affines. The quadratic
+part has dimension two and only one independent rank-two generator. Thus
+it cannot be replaced, preserving all original signals, by an optimal
+three-gate scalar prefix followed by one spare gate: scalar saturation
+would require three independent rank-two generators in that signal space.
+
+For the independent-port lift, replace the repeated A in the first operand
+of h by P, and replace A+B+C+D+E+F in the second operand of v by G. The
+eight raw coordinates are A,B,P,C,D,E,F,G. The original six-dimensional
+space W is defined by
+
+    lambda = P+A = 0,
+    mu = G+A+B+C+D+E+F = 0.
+
+Exactly three linear hyperplanes contain W: lambda=0, mu=0, and
+lambda+mu=0. The lifted scalar output has degrees respectively
+
+    4, 4, 3.
+
+None is quadratic. The simple valid normalization h=C*(A+w) also fails:
+lift it as h=C*(P+w), retaining the same final port G. The three resulting
+degrees are respectively
+
+    4, 3, 4.
+
+Append five disjoint products on ten fresh independent variables. The
+actual circuit now has nine gates, sixteen raw inputs, and target rank
+sixteen. Its independent-port lift has eighteen raw inputs; the same two
+relations define W and the same three failed lifts occur. Fresh quadratic
+summands cannot cancel the existing higher-degree terms.
+
+The checker gate_lowrank_formal_active_lift.py verifies all polynomial
+identities and ranks, all three lifts for both specified representations,
+and independently evaluates the actual circuit on all 65536 inputs.
+Its JSON receipt explicitly keeps arbitrary equivalent representations
+unresolved. This is an obstruction to that shortcut, not a two-output
+counterexample and not a refutation of the matrix lower bound.

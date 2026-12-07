@@ -1,0 +1,118 @@
+{
+  "scope": "Exact algebraic audits, not an exclusion of4 interacting suffix gates",
+  "prefix_flat_obstruction": {
+    "prefix_gate_indices": [
+      1,
+      2,
+      3,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "prefix_factor_rank": 16,
+    "flat_count": 6561,
+    "target_polar_rank_histogram": {
+      "2": 4,
+      "4": 168,
+      "6": 1839,
+      "8": 4550
+    },
+    "basis_rows": [
+      16,
+      16384,
+      32,
+      143360,
+      64,
+      512,
+      306,
+      110592,
+      8,
+      3584,
+      128,
+      4096,
+      256,
+      45056,
+      1,
+      1536,
+      278,
+      98304
+    ],
+    "target_polar_in_basis": [
+      131200,
+      4164,
+      2178,
+      65600,
+      32800,
+      16656,
+      10378,
+      1093,
+      33312,
+      16640,
+      133248,
+      5188,
+      141314,
+      69696,
+      544,
+      272,
+      139272,
+      70657
+    ],
+    "schur_complement": [
+      8328,
+      4164,
+      2178,
+      5185,
+      32800,
+      16656,
+      10378,
+      1093,
+      33312,
+      16640,
+      10376,
+      5188,
+      2058,
+      1089,
+      544,
+      272
+    ],
+    "schur_component_pair_indices": [
+      [
+        0,
+        1,
+        3,
+        5,
+        6
+      ],
+      [
+        2,
+        4,
+        7
+      ]
+    ],
+    "scope": "Every affine flat making all8 prefix products affine leaves target polar rank at most8; scalar-rank restriction cannot prove5 suffix gates."
+  },
+  "one_gate_audits": [
+    {
+      "disjoint_oracles": 2,
+      "raw_inputs": 6,
+      "promise_points": 48,
+      "operand_planes": 10795,
+      "quadratic_products": 843,
+      "quadratic_products_using_oracles": 192,
+      "violations": 0,
+      "seconds": 0.01710787499905564
+    },
+    {
+      "disjoint_oracles": 3,
+      "raw_inputs": 8,
+      "promise_points": 192,
+      "operand_planes": 698027,
+      "quadratic_products": 11947,
+      "quadratic_products_using_oracles": 1152,
+      "violations": 0,
+      "seconds": 1.9182835419924231
+    }
+  ]
+}

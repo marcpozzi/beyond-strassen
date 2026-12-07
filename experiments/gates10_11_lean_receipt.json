@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-05",
+  "toolchain": "Lean4.36.0",
+  "modules": {
+    "FirstTargetElevenOneFresh": {
+      "compiled": true,
+      "independent_kernel_replayed": true,
+      "theorem_axioms": {
+        "promise_agreement_iff": [
+          "propext"
+        ],
+        "normalize_two_fresh_coefficients": [],
+        "arbitrary_multiplier_agrees": [
+          "propext"
+        ]
+      }
+    },
+    "FirstTargetFixedPrefixSharp": {
+      "compiled": true,
+      "independent_kernel_replayed": true,
+      "theorem_axioms": {
+        "kernel_pair_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "free_weighted_bound_sharp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  },
+  "paired_kernel_bound": 24,
+  "weighted_correlation_bound": 12288,
+  "actual_fixed_prefix_family_bound_lean_checked": true,
+  "one_fresh_direction_boolean_equivalence_lean_checked": true,
+  "all_twelve_gate_single_source_fans_excluded_written_proof": true,
+  "all_first_target_ten_and_eleven_cases_excluded": false,
+  "unconditional_matrix_lower18_proved": false,
+  "files": {
+    "lean/FirstTargetElevenOneFresh.lean": "a909d606483d060564e3158261d0f8e61a2e2a6d1308ed57748a49cab4b6bfc2",
+    "lean/FirstTargetFixedPrefixSharp.lean": "0fe9bfc1026928ccda09eaaa93afebb24e4763674d57744d8914b96d922a7f70",
+    "experiments/gates10_11_sharp_certificate.py": "7d7e58c6241b9bd14e9cb113513ed82cca2212cdf1a65c88292a31bbd942a635",
+    "experiments/gates10_11_sharp_template.txt": "a50a32bf4909363fc47941a7d9c317d8a8e07ce21260e061e9753080a652b789",
+    "experiments/gates10_11_sharp_bound.txt": "62ad541c6985b1170cfbba9e93b2d357a88131b3795471bdd69cecd0497af5cf",
+    "experiments/gates10_11_one_fresh.txt": "16a7e21736049599e3e8f98abdd04031a3d709b98452d9986bdfdf99286c49c5",
+    "experiments/gates10_11_single_source_fan.txt": "57c8b37ff864e275b3c82043a67aca18a7b0ce75d5a15f3820d761288cac5825",
+    "experiments/gates10_11_transvection_probe.py": "4dc9f469d741bfa09f140f4e8d1976d10495d6483a032891018cb7740f51c4d8",
+    "experiments/gates10_11_transvection_probe.json": "a4ef89ee63308d96dd08d6dcfdefca22c02ea50e7765313e1637a873e79574d3"
+  }
+}

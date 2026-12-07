@@ -1,0 +1,115 @@
+Joint maximum Walsh correlation: conjecture, tests, and a local obstruction
+
+Conjecture only
+
+For a Boolean function f on n inputs define
+
+    beta(f)=2^-n max_a |sum_x (-1)^(f(x)+a.x)|.
+
+The candidate global inequality is
+
+    beta(f)*beta(g)*beta(f+g) >= 2^(-2k)                       (1)
+
+whenever one unrestricted k-AND circuit computes f and g. The proposed
+statement allows nonquadratic outputs and arbitrary nonlinear feedback.
+It is NOT proved here. Nothing in this file is a Lean proof.
+
+For a quadratic scalar with polar half-rank r, beta is exactly 2^-r. Thus
+(1), if proved, would yield the full-cube quadratic-pair rank inequality.
+The actual three pencil members have half-rank nine, so (1) would force
+k>=14 and could feed the existing conditional matrix18 reduction.
+These tests concern the full cube. They do not directly prove compatible
+completion on a zero-product promise.
+
+Executed tests
+
+The C++ sampler evaluates every nonzero free output combination of each
+sampled circuit, then every output plane. Original affine output terms
+can be omitted because beta is invariant under adding an affine function.
+Every paid gate is required to be independent modulo previous free signals.
+The search combines random starts with hill climbing, so its sampled
+circuits are correlated and no probabilistic confidence claim is made.
+
+The nontrivial parameter cases are (n,k)=(6,3),(6,4),(8,4),(8,5),
+(10,6),(10,7). Additional ten-variable searches fix the first five gates
+as disjoint input products and allow arbitrary feedback in one or two
+remaining gates. Across all runs, 846400 semantically independent circuits
+were checked; no violation was found. Every parameter case reached
+equality in (1), verified independently from literal circuit truth tables.
+
+Some suggested larger gate counts need no search: Parseval gives
+beta(f)>=2^(-n/2) for every Boolean f. Therefore (1) holds automatically
+when k>=3n/4, including (8,6) and (10,8).
+
+Two sharper finite enumerations were exhaustive within their stated class.
+Start with r=n/2 disjoint products q_i=x_(2i)*x_(2i+1), so q_all is bent.
+Add one arbitrary AND uv, whose operands are free affine combinations of
+the raw inputs and all q_i. For every prefix readout q_c, test the pair
+
+    f=q_c+uv,       g=f+q_all.
+
+The enumeration covers every operand coefficient plane and all readout
+shifts, including the free corrections from removing operand constants
+and changing an operand basis:
+
+  n=6: 43435 operand planes, 173740 readout pairs;
+  n=8: 2794155 operand planes, 22353240 readout pairs.
+
+No violation occurs. These are not exhaustive checks of all circuits with
+four or five gates. The fixed disjoint-product prefix and the designated
+bent XOR output are genuine restrictions on their scope.
+
+The prefix checker uses exact Gaussian sums for free quadratic signals.
+The Python runner compares that formula against 80 independent full truth
+table Walsh transforms. It also checks the saved equality witnesses,
+their gate independence, their algebraic degrees, and selected Walsh
+coefficients by direct summation.
+
+A tempting local induction is false
+
+One might try to prove that the smallest three-correlation product among
+all readout planes of a free signal space can drop by at most a factor of
+four when one AND is added. This statement is false for a general free
+space, even when the added gate is semantically independent.
+
+Use ten variables and q=sum_(i=0)^4 x_(2i)*x_(2i+1). It has 528 zeros and
+maximum Walsh coefficient 32. Partition those zeros into three equal sets
+S1,S2,S3, each of size 176. Put u=q+1_S1 and v=q+1_S2. Then uv=q.
+The explicit seed 113 partition stored in the receipt gives
+
+    Wmax(u)=Wmax(v)=Wmax(u+v)=320.
+
+Before adding uv, the only nontrivial output plane modulo affine inputs
+therefore has Walsh product 320^3=32768000. After adding uv=q, the plane
+(q,u) has maxima 32,320,672 and product 6881280. Since
+
+    4*6881280=27525120 < 32768000,
+
+the proposed factor-four local update fails. The checker verifies that
+u,v and then q are successively independent modulo affine inputs.
+
+This does not refute (1): u and v were supplied as arbitrary free
+functions, and no small AND circuit for them is asserted. It does rule
+out an induction that remembers only the current minimum product and
+forgets how the free signal space was computed.
+
+Primary-source scope check
+
+Find and Boyar, Multiplicative Complexity of Vector Valued Boolean
+Functions (2015), Proposition 1.4 supplies the scalar unrestricted
+nonlinearity bound. Theorem 3.1 restricts its vector/code argument to
+Sigma-Pi-Sigma circuits. Section 5 discusses extending such bounds to
+general circuits as an open direction. This source neither establishes
+nor refutes (1). Its citations concerning quadratic two-output
+normalization do not supply a new proof here.
+
+Source: https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=919080
+Relevant printed pages: 4,8,17.
+
+Reproduction and receipt
+
+Run python3 experiments/compatible_global_joint_correlation_check.py.
+It rebuilds both C++ programs, repeats the searches and enumerations,
+performs the independent controls, and writes
+experiments/compatible_global_joint_correlation_results.json with source
+hashes. The receipt explicitly records conjecture_proved=false.

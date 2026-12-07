@@ -1,0 +1,294 @@
+Adjacent terminal one-new gates: written exclusion
+=================================================
+
+Status: written proof, not a Lean theorem. Both parts were independently
+reviewed by two other agents, and the lambda=0 part has the finite
+reference-tree audit recorded below. Together they treat the
+two-one raw-increment pattern when the two deficient gates are adjacent
+after stripping trailing two-fresh-direction gates. Nonadjacent deficient
+gates remain outside this argument.
+
+Notation and the common target criterion
+---------------------------------------
+
+Let r independent old raw pairs be processed by r paid gates g_i, each
+introducing two fresh raw directions. There are then two paid gates,
+introducing one raw direction each. The critical core has k=r+2 gates,
+2r+2 raw directions, and computes a nonsingular scalar quadratic q.
+After absorbing raw parts into the fresh coordinates c,d, write
+
+ h=(c+U)W,       j=(d+A+alpha*h)L,
+ q=q_old+e*h+j+affine,
+
+where U,A are linear combinations of the old paid signals, W is raw
+affine plus such a combination, and L is raw affine: differentiating q
+in the final fresh direction d forces that last operand to be affine.
+The raw affine correction to q can be ignored throughout. A raw c term
+in j's first operand has already been absorbed into d.
+
+We construct, decoder by decoder, affine trees whose leaves have budgets
+
+             (depth, number of reference products)
+                 (0,k), (1,k-1), or (2,k-3).
+
+On every leaf q must be the XOR of ALL reference products modulo affine,
+and the chosen prefix decoder must belong to their affine span. Restoring
+9-k independent hyperbolic padding products gives the established 9/8/6
+budgets in the eighteen-variable problem and promised correlation <=16384.
+Three suffix ANDs then cannot cover the promise of size196608. If a core
+gate is dispensable, moving it past q and all padding makes q available
+by gate eight; the earlier first-target exclusion applies instead.
+
+1. The final affine operand uses c
+---------------------------------
+
+If L has coefficient one on c, replace c by L; this changes U only by
+an old raw-affine function. We have
+
+ h=(c+U)W,       j=c(d+A+alpha*h).
+
+If alpha=0, j does not depend on h. Swap these two gates: j now introduces
+both c,d, and h introduces zero raw directions. This is exactly the
+one-zero terminal pattern of rank16_structure_zero_new.txt. If h has
+zero scalar coefficient, move it past the target instead.
+
+Suppose alpha=1. Expanding gives
+
+ q = q_old+e*UW+cd+cP,
+ P = A+(e+1)W+UW.
+
+Quadraticity forces P to be raw affine. The affine change d<-d+P splits
+off cd, so q_old+e*UW is a nonsingular quadratic on the 2r old directions.
+If e=0, q_old is already an old-gate scalar. If e=1, UW=A+P, so q_old+A
+is an old-gate scalar with the same nonsingular polar form. Independent-
+port optimal rigidity therefore makes every old gate a raw-affine
+product; the old nonsingular scalar is the XOR of all r such products
+modulo affine.
+
+In both cases UW is in the old affine/paid span: for e=0 use UW=A+W+P,
+and for e=1 use UW=A+P. Query c. On either level, h=UW+cW belongs to
+that same span, and j=q+q_old+e*h belongs to it as well. The restricted q
+is the full XOR of the r old reference products modulo affine (cd and
+cP are affine on the leaf). Thus every decoder is preserved with r=k-2
+products at depth one, stronger than required.
+
+2. The final affine operand is independent of c
+------------------------------------------------
+
+Now L depends only on old raw directions. The c derivative of q is
+
+                         W(e+alpha*L),
+
+and is affine. If alpha=1, this affine function vanishes on L=e; hence
+its homogeneous part is either zero or the homogeneous part of L.
+The polar rows of q in directions c and d would then be dependent,
+contradicting nonsingularity. (L is nonconstant, or the d row vanishes.)
+Thus alpha=0. Nonsingularity also forces e=1 and W to be a nonconstant
+raw-affine function independent of L. We have two independent end gates:
+
+ h=(c+U)W,       j=(d+A)L,
+ q=q0+cW+dL,    q0=q_old+UW+AL.
+
+Absorb any raw-affine parts of U,A into c,d, so U=u.g, A=v.g. The old
+scalar q0 is quadratic, though it need not be nonsingular.
+
+2a. Independent-port coefficient classification
+
+As in the zero-new proof, write x=t+N D(t), where D_i is the product of
+the two actual ports of old gate i, and column N_i has support only in
+later blocks. Let w,l be the homogeneous coefficient vectors of W,L.
+Off-block quadratic coefficients show that the old polar matrix is
+
+                            F0=D_delta,
+
+with diagonal blocks delta_i*J. The full polar matrix of q appends the
+two columns w,l and two zero bottom-right entries. Nonsingularity implies
+at most one delta_i is zero: rank(F0)>=2r-2.
+
+Cubic coefficients give
+
+       D_delta N_i + u_i*w + v_i*l is supported in block i.       (C2)
+
+Quartic coefficients initially read
+
+ N_i^T D_delta N_j
+ +u_i(w.N_j)+u_j(w.N_i)+v_i(l.N_j)+v_j(l.N_i)=0.
+
+For i<j, (C2) and triangular support simplify this to
+
+                  u_j(w.N_i)+v_j(l.N_i)=0.                    (H2)
+
+If all delta_i=1, Schur complementation in the nonsingular old symplectic
+matrix gives sum_i chi_i=1, where chi_i=w_i^T J l_i. For j>i,
+N_i|j=J(u_i w_j+v_i l_j), hence
+
+          w.N_i=v_i*sum_(j>i)chi_j,
+          l.N_i=u_i*sum_(j>i)chi_j.
+
+If c_j=(u_j,v_j) is nonzero, the earlier-block constraints in (C2) force
+chi_s=0 for every s<j. Thus for i<j the displayed tail sum is one, and
+(H2) says det(c_i,c_j)=0. All nonzero helper coefficient pairs are
+parallel. Write c_i=s_i*(a,b), with (a,b) one of (1,0),(0,1),(1,1),
+and set H=sum_i s_i g_i, K=aW+bL. Then U=aH, A=bH.
+
+If instead delta_z=0, the two vectors w_z,l_z on that block must be
+independent. The block-z part of (C2) forces u_i=v_i=0 for i!=z. Only
+gate z can feed a later gate or either terminal helper; all earlier
+gates are raw products. This is the exceptional-source form below.
+
+2b. All diagonal blocks present
+
+If every helper coefficient is zero, all old gates and both end gates
+are raw-affine products and the depth-zero k-product list works.
+Otherwise let m be the last nonzero source s_m=1. Put Q_i=x_i y_i and
+let K_i be the standard affine factor of Q_i associated with the block-i
+linear part of K: if that part is (a_i,b_i), set
+
+                   K_i=a_i x_i+b_i y_i+a_i b_i.
+
+When K_i is nonzero there is an affine M_i with Q_i=K_i M_i; when K_i=0
+retain Q_i separately. The earlier-block cubic constraints and (C2) give
+exactly
+
+ g_i=Q_i                                      (i<m),
+ H0=sum_(i<m,s_i=1)Q_i,
+ g_m=Q_m+K_m H0,
+ H=Q_m+(1+K_m)H0,
+ g_i=Q_i+K_i H                                (i>m),
+ h=(c+aH)W,        j=(d+bH)L,
+ K=sum_(i>=m)K_i+constant,
+ q=sum_i Q_i+cW+dL+affine.
+
+If K_m is nonconstant, query K_m. On K_m=1, H=Q_m is affine and g_m is
+in the earlier-product span. Retain all actual late gates, the earlier
+Q_i, and the two end gates: there are r+1=k-1 raw-affine products. Their
+full sum differs from q by Q_m+H*(sum_late K_i+K), which is affine on
+this branch. All prefix signals are in their affine span.
+
+On K_m=0, Q_m=g_m=0, H=H0 is in the retained earlier-product span, and
+K=sum_late K_i+constant. If K_m is identically zero, skip the first
+query; H=Q_m+H0 and retain Q_m among the earlier products. The following
+low-branch construction works in both cases.
+
+2c. Exceptional source (one missing diagonal block)
+
+Let z be the hole. Write the exceptional signal as
+
+ Z=(x_z+U0)(y_z+V0),
+
+where U0,V0 are sums of earlier raw products Q_i. Put (a,b)=(u_z,v_z)
+and K=aW+bL. Later old gates have form Q_i+K_i Z, with K_i the standard
+block factor associated with K, and the end gates are (c+aZ)W,(d+bZ)L.
+Their scalar identity is
+
+ Z*Lambda = sum_(i<z)(1+gamma_i)Q_i+affine,
+ Lambda=gamma_z+sum_(i>z)K_i+K.
+
+Comparing the x_z*y_z coefficient, exactly as in the zero-new proof,
+gives Z*Lambda=0. If Lambda=0 identically, independence of w_z,l_z forces
+a=b=0; the exceptional gate is dispensable, so reorder it after q.
+Otherwise Lambda is nonconstant and
+
+                         Z=(1+Lambda)T,
+
+where T is raw affine plus a sum of earlier Q_i. Query Lambda. On its
+one level, Z=0 and the r-1 ordinary old products plus cW,dL give k-1
+references, summing to q modulo affine and preserving every decoder.
+On its zero level, Z=T is in the earlier-product span and
+K=sum_late K_i+constant. This is the same low-branch situation as 2b,
+with the hole Q_z absent.
+
+2d. Decoder-specific low-branch reference construction
+
+In either low branch there are e earlier retained Q_i and n late ones.
+If a first query was made, e+n=r-1; otherwise e+n=r. The common helper
+H or Z is already in the earlier-product/affine span, and
+K=sum_late K_i+constant. Fix a prefix decoder. Let I be its selected
+late old gates and J the complement, and eta,theta the coefficients
+of h,j. Its remaining nonlinear-feedback coefficient is
+
+                    K_I + eta*aW + theta*bL,
+
+up to a constant, where K_I=sum_(i in I)K_i.
+
+If (a,b)=(1,0) or (0,1), apply the zero-new proof's group-compression
+and absorption identities to the terminal gate containing the helper,
+and retain the other terminal raw-affine product. A nonconstant selector
+query gives (e+n-1)+1=e+n reference products. A constant selector needs
+no query and the natural (e+n+2)-product list suffices. The target is
+the full reference XOR, not merely a member of the span.
+
+It remains to handle (a,b)=(1,1), so K=W+L.
+
+If (eta,theta)=(1,0), query S=K_I+W. On S=epsilon,
+W=K_I+epsilon and L=K_J+constant. Therefore
+
+ cW+dL = sum_(i in I) cK_i + sum_(i in J) dK_i + affine.
+
+Use the e earlier products and, for each active late factor, the product
+K_i(M_i+c) if i in I or K_i(M_i+d) if i in J; inactive late factors retain
+Q_i. The list has e+n products and its full sum is q modulo affine.
+The selected decoder uses exactly the modified I group, together with
+the earlier-product/affine span; its feedback coefficient is now constant.
+For (eta,theta)=(0,1), query K_I+L and interchange c,d in this formula.
+
+These unequal-coefficient selectors are nonconstant and independent of
+the first query. In the all-present case, <w,l>=1 implies <w,K>=1; if W
+were a combination of the blockwise K_i and the first query K_m, its
+pairing with K would be zero, a contradiction. In the one-hole case,
+the hole components of W and K=W+L are independent, whereas the first
+query has hole component K and K_I has no hole component.
+
+If eta=theta=0, query K_I; if eta=theta=1, query K_J. A constant query
+can be skipped, keeping the natural e+n+2 references. For a nonconstant
+query, compress that group's sum by one product using a pivot K_p:
+
+ sum_(i in A)Q_i
+   = sum_(i in A, active, i!=p) K_i(M_i+M_p)
+     +sum_(i in A, inactive)Q_i + epsilon*M_p.
+
+Use the identity cW+dL=(c+d)W+dK. Retain the single extra raw product
+(c+d)W and absorb dK into the late products by M_i<-M_i+d. Compress the
+queried group by the preceding identity (the d terms cancel between
+M_i+d and M_p+d; its constant remainder is affine). This uses
+e+(n-1)+1=e+n products and their full sum is q modulo affine.
+For eta=theta=0 the decoder uses the compressed queried group; for
+eta=theta=1 it uses the modified unqueried group and the retained
+(c+d)W. The query fixes the remaining feedback coefficient in each case.
+Empty groups are harmless because compression is only used for a
+nonconstant query, guaranteeing an active pivot.
+
+Thus, with a first query, the second-level budget is e+n=r-1=k-3.
+Without a first query it is e+n=r=k-2 at depth one, stronger than needed.
+Skipped selector queries give k-1 references at depth one or k at depth
+zero. Every case has the required full-sum and decoder-span properties.
+
+Conclusion and scope
+--------------------
+
+The adjacent-terminal two-one pattern is covered by the one-zero
+reordering, the old-gate rigidity argument, or the trees above. Adding
+the stripped independent padding products gives 9/8/6 leaf budgets.
+This is a written structural exclusion, not a checked Lean theorem.
+The remaining two-one pattern has at least one two-fresh-direction
+gate between its two deficient gates and is not settled here.
+
+Finite audit
+------------
+
+rank16_structure_adjacent_audit.cpp exhaustively examines all 65,536
+normalized four-gate/six-raw lambda=0 charts: two independent old raw
+pairs with every triangular old feedback choice, every paid helper U,A,
+and every old raw affine W,L, including constants. It checks every
+scalar readout containing both end gates. There are 6,144 nonsingular
+quadratic outputs: 2,496 all-present and 3,648 one-hole cases. Of the
+one-hole cases, 1,920 have the identified dispensable gate.
+
+For every other output and all sixteen prefix decoders, the program
+constructs the specified trees and checks all 146,304 leaves. The target
+equals the full reference XOR modulo affine, the decoder belongs to the
+reference/affine span, the reference budget holds, and every nonconstant
+selector has the stated affine codimension. All checks pass. The audit
+reuses only elementary truth-table linear algebra from the zero-new
+audit source; it is a finite check, not a replacement for the general
+coefficient proof and not a Lean certificate.

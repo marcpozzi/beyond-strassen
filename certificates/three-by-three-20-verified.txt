@@ -1,0 +1,6 @@
+{"path": "certificates/three-by-three-20-run1.json", "verified": true, "and_gates": 21, "multiplicative_depth": 1, "assignments": 262144, "output_bit_checks": 2359296}
+{"path": "certificates/three-by-three-20-run2.json", "verified": true, "and_gates": 21, "multiplicative_depth": 1, "assignments": 262144, "output_bit_checks": 2359296}
+{"path": "certificates/three-by-three-20-run3.json", "verified": true, "and_gates": 21, "multiplicative_depth": 1, "assignments": 262144, "output_bit_checks": 2359296}
+{"path": "certificates/three-by-three-20-run4.json", "verified": true, "and_gates": 21, "multiplicative_depth": 1, "assignments": 262144, "output_bit_checks": 2359296}
+{"path": "certificates/three-by-three-20-run5.json", "verified": true, "and_gates": 21, "multiplicative_depth": 1, "assignments": 262144, "output_bit_checks": 2359296}
+{"path": "certificates/three-by-three-20-projection.json", "verified": true, "and_gates": 21, "multiplicative_depth": 1, "assignments": 262144, "output_bit_checks": 2359296}

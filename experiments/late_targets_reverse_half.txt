@@ -1,0 +1,102 @@
+Counterexample: half-maximal reverse mass does not bound graph matching
+
+STATUS. Exact counterexample, including an actual nine-gate scalar prefix
+on sixteen independent directions. It invalidates the proposed matching
+and vertex-cover pruning rules. It is not a twelve-gate pair circuit and
+does not invalidate the existing decoderwise affine-switch exclusions.
+
+1. Actual rank16 scalar prefix with first appearance at gate9
+
+Take sixteen independent raw coordinates
+
+  a_i,b_i (i=1,...,4),        c_j,d_j (j=1,...,4).
+
+Compute these nine paid gates:
+
+  s_i=a_i*b_i                       (four source gates),
+  S=s_1+s_2+s_3+s_4                 (free XOR),
+  v_j=c_j*(d_j+S)                   (four leaf gates),
+  h=S*(c_1+c_2+c_3+c_4)             (the ninth gate).
+
+Their full XOR is the nonsingular rank16 quadratic
+
+  q=s_1+s_2+s_3+s_4+v_1+v_2+v_3+v_4+h
+   =sum_i a_i*b_i + sum_j c_j*d_j.
+
+The scalar is unavailable after eight gates, even with every raw affine
+function free. Each monomial c_j*d_j forces coefficient1 on v_j. Their
+combined cubic part S*(sum_j c_j) is nonzero and cannot be canceled by
+source products or affine functions. Gate9 is therefore necessary for
+this prefix's first scalar readout. The independent ANF audit checks exact
+affine-span nonmembership at every earlier prefix.
+
+Every leaf, including h, has paid feedback mask S=1111 on one operand and
+zero on the other. Its undirected dependency graph is K4,5. Consequently
+its maximum matching and minimum vertex cover both have size4.
+
+2. Exact reverse-expansion mass
+
+Use the readout containing all nine paid gates. The five leaf activity
+bits are identically1, because no leaf feeds another gate. The four source
+activity bits are all equal to
+
+  1 + B,
+
+where B is the parity of the five independent uniform reverse-expansion
+seed bits on the S operands. B is balanced. Therefore the number N of
+active eliminations is9 with probability1/2 and5 with probability1/2.
+The absolute unmerged mass is exactly
+
+  T=E[2^N]=(2^9+2^5)/2=272=(17/32)*2^9 > (1/2)*2^9.
+
+Thus a genuine rank16-in-nine scalar circuit can have more than half the
+maximum mass while its feedback graph has matching and vertex-cover4.
+
+Even the six-gate abstract skeleton K3,3 gives the same obstruction:
+three source bits flip together, giving normalized mass9/16>1/2 and
+matching3. More generally, m source gates and h later gates, every later
+gate using the XOR of all sources as its paid operand mask, have mass
+
+  T/2^(m+h) = (1+2^(-m))/2 > 1/2
+
+for the all-gates readout, while their graph is K_(m,h). Graph matching
+and minimum vertex cover can therefore be arbitrarily large above half.
+
+The invalid step is treating disjoint graph edges as independent penalties.
+Here the activity losses on different source gates are perfectly correlated
+because their incoming XOR coefficients agree. No phase-sign cancellation
+or special raw-input identity is needed for the formal-mass counterexample.
+
+3. Limited correct structural observation
+
+If the span of every paid feedback mask has dimension1, choose its nonzero
+generator w with support J of size m. All gates in J are raw-affine gates:
+no occurrence of w is legal before its highest source index. Gates outside
+J have constant activity bits c_i, and all bits inside J have the form
+c_i+B for the SAME random bit B. If any active later gate has nonzero
+feedback, B is balanced.
+
+Write d for the number of zero readout bits outside J and a for the number
+of one readout bits inside J. In the balanced case the exact mass ratio is
+
+  T/2^k = 2^(-d-1)*(2^(-a)+2^(-(m-a))).
+
+This identity explains the counterexample and is a sound rank-one-mask
+classification. It supplies no bound on the number of source wires, graph
+matching, or graph vertex cover. No higher feedback-rank theorem was proved
+in this bounded investigation.
+
+4. Compatibility with existing exclusions
+
+The displayed actual prefix has a common quadratic source S. Every decoder
+is Q+S*L, where Q belongs to the span of the fixed eight products a_i*b_i
+and c_j*d_j, and L is an affine function. Branching on L places the decoder
+in that same optimal product span. Thus this family is already within the
+decoderwise affine-switch class; it is not evidence for a small full pair
+circuit. Its purpose is to prevent an incorrect future mass-based pruning
+lemma from deleting legitimate scalar prefixes.
+
+Verification: python3 experiments/late_targets_reverse_half.py. The audit
+uses exact Boolean ANF, exact affine-span membership, and the independent
+integer mass recurrence. It reports the concrete first appearance, graph
+invariants, scalar rank, and mass in late_targets_reverse_half.json.

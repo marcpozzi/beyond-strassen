@@ -1,0 +1,19 @@
+{
+  "actual_prefix_pays_for_helper": true,
+  "one_gate_saved_on_each_nonlinear_fiber": true,
+  "all_original_decoders_retained": true,
+  "all_precritical_decoders_retained": true,
+  "fresh_independent_kernel_replay": true,
+  "radical_rank_geometry_formalized": false,
+  "nine_gate_classification_formalized": false,
+  "full_eighteen_gate_bound_proved": false,
+  "files": {
+    "lean/Restriction.lean": "f369e6a6ff145f53b84ef6f55643d721668402158d074cefcc4b27faf14caf3c",
+    "lean/CompatibleGlobalDualNorm.lean": "d6be54c81acdfe630c00decc504c39062a6bd9b06c12f7f9a6badba80b244728",
+    "lean/BooleanPolynomialNormalize.lean": "28d1a726c953a26407f0fdc4394b28d15a1c7e8745c36b4d25a4b8cb51e77c32",
+    "lean/NonlinearDummyFiber.lean": "81c9adece914a0754813485c96abf761f978d31a05fe669ea93e066e1735786e",
+    "lean/NonlinearDummyPrefix.lean": "37b950d7d2ff05fdd670f555afc90bea70492ae2e108ee93a848b6469d48746e",
+    "experiments/nonadjacent_decoders_prefix_replay.txt": "1cc2f946794651501ed8d41074afb1cc6245b7699edd2afd2aac2e4033dd2fef",
+    "experiments/nonadjacent_decoders_prefix_check.py": "4545f05f2a3f78cb2526b78e12aaa819c76e6e657a4da3c37f5c3b4ef2acb379"
+  }
+}

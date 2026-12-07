@@ -1,0 +1,50 @@
+Sharper fixed-prefix correlation bound
+
+The fixed-eight-prefix family is the actual one in
+CompatibleFixedPrefixLower.Free: all eight recorded raw products, the promise
+product, all B-linear functions, and even arbitrary A-only Boolean functions
+are free. No degree restriction is imposed on subsequent paid gates.
+
+The earlier uniform kernel bound was16 for each9x9 completed bilinear matrix.
+The new bound groups each matrix with the one obtained by toggling the
+promise-completion bit. Every pair has at least one kernel of size at most8,
+while both kernels still have size at most16. Therefore
+
+    kernelSize(M_t)+kernelSize(M_(t xor1)) <=24.
+
+The six-dimensional inverse witnesses are generated from the existing
+minor6 certificates. For each t, the generator selects the current matrix
+if rank>=6 and its partner otherwise. It supplies an invertible coordinate
+matrix K, its inverse D, and a projection P such that the low six output
+bits of K equal P composed with the selected M. The kernel therefore embeds
+in the8 possible high-three-bit values. Lean checks all inverse and projection
+row identities itself for all512 choices. The generator is not a proof oracle.
+
+Summing first over the nine B inputs gives a signed multiple of512 on at
+most kernelSize(M) A values. Hence every full-cube completed correlation has
+absolute value at most512*kernelSize(M), even with an arbitrary A-only offset.
+The weighted zero-product correlation is the sum of the two coherent
+completion correlations, so its absolute value is at most512*24=12288.
+Equivalently, the unnormalized promised correlation is at most6144.
+
+The exported Lean theorem is
+
+    BeyondStrassen.FirstTargetFixedPrefixSharp.free_weighted_bound_sharp
+
+for every Aff CompatibleFixedPrefixLower.Free signal. It has no extra
+mathematical premise. The internal kernel_pair_bound checks the actual
+matrices, not an assumed rank table. Both the generic Walsh bound and its
+translation to the original fixed free-signal family are proved in the file.
+
+Source: lean/FirstTargetFixedPrefixSharp.lean.
+Reproduction: python3 experiments/gates10_11_sharp_certificate.py generates
+the same source from experiments/gates10_11_sharp_template.txt and the pinned
+existing exact matrix certificate; compile using the existing Lean cache.
+The old pinned modules and certificates are unchanged.
+
+The sharper bound alone is not a universal12-gate exclusion. Its intended
+use is to bound signals obtained by adjoining two dependent nonlinear extras
+to this fixed prefix: their reverse phase mass is at most3, so any further
+three gates have weighted correlation at most8*3*12288=294912, strictly below
+the393216 needed for exact agreement on all promised inputs. The circuit
+bridge and dependent-extra bound are handled separately by the parent agent.

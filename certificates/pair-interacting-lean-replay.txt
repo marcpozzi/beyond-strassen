@@ -1,0 +1,32 @@
+Verified pinned sources for all 37 previously replayed Lean modules.
+Compiled PairInteractingFeedback
+'BeyondStrassen.Restriction.feedback_normalization' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.two_gate_readout_normal_form' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.last_two_cut' depends on axioms: [propext]
+'BeyondStrassen.Restriction.interacting_tail_normal_form' depends on axioms: [propext, Quot.sound]
+replaying PairInteractingFeedback
+Compiled pair_interacting_suffix_normalization
+'BeyondStrassen.PairInteractingSuffixNormalization.strip_constants' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.PairInteractingSuffixNormalization.operand_plane_rebase' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.PairInteractingSuffixNormalization.dependent_oracle_vectors' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.PairInteractingSuffixNormalization.diagonal_oracle_absorption' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.PairInteractingSuffixNormalization.absorb_oracle_sum' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.PairInteractingSuffixNormalization.shared_oracle_normal_form' depends on axioms: [propext, Quot.sound]
+replaying pair_interacting_suffix_normalization
+Compiled PromiseOptimalNonquadratic
+'BeyondStrassen.PromiseOptimalNonquadratic.correct_on_promise' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.PromiseOptimalNonquadratic.circuit_three' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.PromiseOptimalNonquadratic.full_rank_polar' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.PromiseOptimalNonquadratic.h_has_no_quadratic_completion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.PromiseOptimalNonquadratic.h'_has_no_quadratic_completion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.PromiseOptimalNonquadratic.scalar_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying PromiseOptimalNonquadratic
+The three-gate coherent-completion enumeration is NOT a Lean proof.
+The fixed-prefix four-gate suffix search remains UNKNOWN.
+UNPROVED: universal promise13, unrestricted pair14, matrix lower18.

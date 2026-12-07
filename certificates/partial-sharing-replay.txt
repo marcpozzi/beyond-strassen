@@ -1,0 +1,83 @@
+test_final_gate_removal_masks (test_research.BooleanModel.test_final_gate_removal_masks) ... ok
+test_polar_rank (test_research.BooleanModel.test_polar_rank) ... ok
+test_squarefree_anf (test_research.BooleanModel.test_squarefree_anf) ... ok
+test_strassen_all_inputs (test_research.BooleanModel.test_strassen_all_inputs) ... ok
+test_cegis_encodings_and_models (test_research.RecordedModels.test_cegis_encodings_and_models) ... ok
+test_actions_on_target (test_research.Symmetry.test_actions_on_target) ... ok
+test_hyperplane_and_first_gate_orbits (test_research.Symmetry.test_hyperplane_and_first_gate_orbits) ... ok
+test_constant_and_complements (test_sequential.SequentialCircuitTests.test_constant_and_complements) ... ok
+test_feedback_and_cancellation (test_sequential.SequentialCircuitTests.test_feedback_and_cancellation) ... ok
+test_reject_forward_reference (test_sequential.SequentialCircuitTests.test_reject_forward_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.360s
+
+OK
+Verified six products plus affine postprocessing on 510 affine hyperplanes (65,280 rows).
+1 envelope count 37214 individual outputs present 0 0 37158 56 0
+6 envelope count 2583 individual outputs present 2547 32 4 0 0
+17 envelope count 10041 individual outputs present 0 9975 66 0 0
+18 envelope count 10041 individual outputs present 0 9975 66 0 0
+22 envelope count 2579 individual outputs present 2541 36 2 0 0
+102 envelope count 2577 individual outputs present 2537 40 0 0 0
+fits with one exception
+covered spaces: nonzero elements=1, ranks=(1,), number=9
+covered spaces: nonzero elements=1, ranks=(2,), number=6
+covered spaces: nonzero elements=3, ranks=(1, 1, 2), number=18
+verified 122,880 input/direction incidences; every circuit used 13 ANDs
+verified 40,960 promised inputs (160 left-matrix pairs)
+Full eight-output target requires at least 14. Verified 50830 nodes: {'zero': 1, 'eliminate': 49093, 'cut': 1736}.
+L=1,2,4, full lower 14 subspaces 417199 hyperplane lower histogram 13:255
+Certificate has 50830 nodes.
+L=0, full lower 13 subspaces 417199 hyperplane lower histogram 12:255
+Certificate has 150901 nodes.
+Full eight-output target requires at least 13. Verified 150901 nodes: {'zero': 1, 'eliminate': 144129, 'cut': 6771}.
+225 mixed terminal directions; 28575 flags certified {'coupled_nil': 27711, 'lifted_nil': 432, 'invertible': 432}
+1 2 n=6 r=2 initial=0 envelopes=621 possible=0
+17 66 n=6 r=3 initial=0 envelopes=581 possible=0
+6 102 n=6 r=4 initial=0 envelopes=539 possible=0
+118 177 n=6 r=4 initial=0 envelopes=533 possible=0
+Full replay: 255 normal vectors matched, 55.6s including compilation.
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'BeyondStrassen.Matrix.strassen_correct' does not depend on any axioms
+'BeyondStrassen.Matrix.normalize_spec' does not depend on any axioms
+'BeyondStrassen.Matrix.transport_product' depends on axioms: [propext]
+'HyperplaneWitnesses.verified' depends on axioms: [propext]
+'BeyondStrassen.Restriction.firstGateRestriction' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.lastCut' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.decode' does not depend on any axioms
+'PrivateVariables.eliminate_private' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.HardPair.lower' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.MatrixLower.unrestricted_lower' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.MatrixExact.exact_multiplicative_complexity' depends on axioms: [propext, Quot.sound]
+'PrivateVariables.eliminate_section' depends on axioms: [propext, Quot.sound]
+'PrivateVariables.peel_six' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CopyTerminal.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.CopyTerminal.pureRotate' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CopyPeel.peelMixed' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CopyPure.normalize_prefix' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CopyPure.peelPure' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CopyUpper.independent_upper' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.DirectSum.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.SevenOutputs.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.ShareUpper.batch' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ShareUpper.batch_equal_products' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ShareUpper.one_bit_upper' depends on axioms: [propext, Quot.sound]
+replaying ShareUpper
+replaying SevenOutputs
+replaying DirectSum
+replaying CopyUpper
+replaying CopyPure
+replaying CopyPeel
+replaying CopyIndex
+replaying CopySplit
+replaying CopyTerminal
+replaying GuardedErasure
+replaying MatrixExact
+replaying MatrixLower
+replaying HardPair
+replaying PrivateVariables
+replaying Restriction
+replaying HyperplaneWitnesses
+replaying Strassen
+Verification passed.

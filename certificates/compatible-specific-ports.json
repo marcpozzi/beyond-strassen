@@ -1,0 +1,315 @@
+{
+  "scope": "Target raw-span necessity and exact operand-port algebra; no12gate exclusion",
+  "abstract_translation_obstruction_lean_formalized": true,
+  "raw_span_circuit_bridge_lean_formalized": false,
+  "port_model_lean_formalized": false,
+  "promise_lower13_proved": false,
+  "full_target_polar_ranks": [
+    18,
+    18,
+    18
+  ],
+  "representatives": [
+    {
+      "normal_pair": [
+        1,
+        8
+      ],
+      "completed_rank_profiles": [
+        [
+          18,
+          18,
+          18
+        ],
+        [
+          18,
+          18,
+          18
+        ],
+        [
+          18,
+          18,
+          18
+        ],
+        [
+          18,
+          18,
+          18
+        ]
+      ]
+    },
+    {
+      "normal_pair": [
+        1,
+        2
+      ],
+      "completed_rank_profiles": [
+        [
+          18,
+          18,
+          18
+        ],
+        [
+          18,
+          18,
+          18
+        ],
+        [
+          18,
+          18,
+          18
+        ],
+        [
+          18,
+          18,
+          18
+        ]
+      ]
+    },
+    {
+      "normal_pair": [
+        1,
+        512
+      ],
+      "completed_rank_profiles": [
+        [
+          18,
+          18,
+          18
+        ],
+        [
+          18,
+          16,
+          18
+        ],
+        [
+          18,
+          18,
+          18
+        ],
+        [
+          18,
+          16,
+          18
+        ]
+      ]
+    },
+    {
+      "normal_pair": [
+        1,
+        1024
+      ],
+      "completed_rank_profiles": [
+        [
+          18,
+          18,
+          18
+        ],
+        [
+          18,
+          18,
+          18
+        ],
+        [
+          16,
+          18,
+          18
+        ],
+        [
+          16,
+          18,
+          18
+        ]
+      ]
+    },
+    {
+      "normal_pair": [
+        1,
+        1536
+      ],
+      "completed_rank_profiles": [
+        [
+          18,
+          18,
+          18
+        ],
+        [
+          18,
+          16,
+          18
+        ],
+        [
+          16,
+          18,
+          18
+        ],
+        [
+          16,
+          16,
+          18
+        ]
+      ]
+    },
+    {
+      "normal_pair": [
+        278,
+        98304
+      ],
+      "completed_rank_profiles": [
+        [
+          18,
+          18,
+          18
+        ],
+        [
+          18,
+          16,
+          16
+        ],
+        [
+          16,
+          18,
+          16
+        ],
+        [
+          16,
+          16,
+          18
+        ]
+      ]
+    },
+    {
+      "normal_pair": [
+        16,
+        16384
+      ],
+      "completed_rank_profiles": [
+        [
+          18,
+          18,
+          18
+        ],
+        [
+          18,
+          18,
+          16
+        ],
+        [
+          16,
+          18,
+          16
+        ],
+        [
+          16,
+          18,
+          18
+        ]
+      ]
+    },
+    {
+      "normal_pair": [
+        18,
+        118784
+      ],
+      "completed_rank_profiles": [
+        [
+          18,
+          18,
+          18
+        ],
+        [
+          18,
+          16,
+          16
+        ],
+        [
+          18,
+          18,
+          16
+        ],
+        [
+          18,
+          16,
+          18
+        ]
+      ]
+    },
+    {
+      "normal_pair": [
+        1,
+        3584
+      ],
+      "completed_rank_profiles": [
+        [
+          18,
+          18,
+          18
+        ],
+        [
+          18,
+          18,
+          16
+        ],
+        [
+          18,
+          18,
+          16
+        ],
+        [
+          18,
+          18,
+          18
+        ]
+      ]
+    }
+  ],
+  "necessary_twelve_gate_raw_rank": 18,
+  "necessary_raw_relation_dimension": 6,
+  "possible_increment_count_triples": [
+    [
+      0,
+      6,
+      6
+    ],
+    [
+      1,
+      4,
+      7
+    ],
+    [
+      2,
+      2,
+      8
+    ],
+    [
+      3,
+      0,
+      9
+    ]
+  ],
+  "finite_port_bijection_and_walsh_checks": 48,
+  "walsh_frequencies_checked": 1504,
+  "no_relation_bent_check": {
+    "six_input_cases": 512,
+    "bent_cases": 1,
+    "promise_counterexample_raw_rank": 6,
+    "promise_counterexample_feedback_rows": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "promise_counterexample_full_walsh_magnitudes": [
+      0,
+      8,
+      16
+    ]
+  },
+  "source_sha256": {
+    "experiments/compatible_specific_ports.py": "70c47c6d56556b51e97f57446a544b9374eab556d65527e0f95a34c28670791f",
+    "experiments/compatible_specific_ports.txt": "870546950824f179744184ac2450d1d6c8cc853e27b3dee40b8a9fd71c4e416a",
+    "lean/compatible_specific_translation.lean": "9d159174f156ae9af3b75d2cdce8e79dc223cbc1ba1e30d14db5a29b211397a5"
+  }
+}

@@ -1,0 +1,216 @@
+Reverse phase expansion: exact equality and three-quarter rigidity
+
+Status: the arguments below are mathematical proofs. The accompanying C++
+program is an exhaustive finite audit through four paid gates, not a substitute
+for these proofs. These results have not yet been formalized in Lean. They do
+not prove the unrestricted 18-gate matrix lower bound or all promised 12-gate
+pair exclusions.
+
+1. Formal phase mass
+
+Fix an XOR-AND circuit with k paid wires w_0,...,w_(k-1). In each operand,
+separate the fixed XOR coefficients on earlier paid wires from all free
+inputs. Write those dependency vectors as u_i,v_i in F2^i, and let c be the
+paid-wire coefficient vector of the final affine decoder. Free inputs may
+include every Boolean function of a public variable A.
+
+The identity
+
+  (-1)^(uv) = [1 + (-1)^u + (-1)^v - (-1)^(u+v)] / 2
+
+eliminates an active paid wire in a phase expression. Each active elimination
+has four children of absolute coefficient 1/2. An inactive wire has one child
+of coefficient 1. Keep these formal leaves separate, even if their actual
+Boolean functions or signs coincide. Let T(c) be the sum of absolute leaf
+coefficients. Thus T(c) <= 2^k.
+
+Equivalently, choose independent uniform bits a_i,b_i for every i, including
+inactive steps, and recursively set
+
+  z_i = c_i + sum_(j>i) z_j (a_j u_(j,i) + b_j v_(j,i)).
+
+Let N=sum_i z_i be the number of active eliminations. Then
+
+  T(c) = E[2^N].
+
+Indeed an active path with N decisions has probability 4^-N and leaf weight
+2^-N; padding inactive choices leaves its probability unchanged. Multiplying
+its probability by 2^N gives its leaf weight.
+
+2. Maximum mass forces depth one
+
+T(c)=2^k if and only if c_i=1 for every i and all paid dependency vectors
+u_i,v_i vanish.
+
+Proof. Equality forces z_i=1 for every i on every seed assignment. Starting
+at the last gate and descending, z_i is then c_i plus a linear combination
+of independent higher seed bits. It can be identically one only if c_i=1
+and every higher operand coefficient on wire i is zero. Conversely, these
+conditions visibly make every wire active.
+
+3. Three-quarter threshold forces a single-source fan
+
+If T(c) >= (3/4) 2^k, exactly one of the following occurs:
+
+(a) T(c)=2^k and the depth-one conditions in Section 2 hold.
+
+(b) T(c)=(3/4) 2^k. There is one paid wire r such that all dependencies in the
+    whole circuit are on wire r, at least one such dependency is nonzero,
+    and the output coefficient c_i is one for every i != r. The coefficient
+    c_r can be either zero or one. Thus r feeds some later gates; no other
+    paid wire feeds an operand.
+
+Proof. If not all z_i are identically one, choose the largest index r for
+which z_r is not identically one. Every higher z_i is one. Hence z_r is an
+affine function of independent higher seed bits. If it is the constant zero,
+T <= 2^(k-1), which is below the threshold. Otherwise it is balanced, and
+pointwise N <= k-1+z_r gives
+
+  T <= E[2^(k-1+z_r)] = (3/4) 2^k.
+
+At or above the threshold equality is necessary. It forces z_i=1 for every
+seed assignment and every i != r. For i<r, the coefficient of a_r or b_r in
+z_i is z_r times the corresponding operand coefficient of gate r. Since
+z_r takes the value one and these lower seed bits are independent, those
+operand coefficients must vanish. After removing them, each z_i with i!=r
+is an affine linear function of higher seed bits; being identically one
+forces all dependencies on wire i to vanish and c_i=1. The only surviving
+dependencies are therefore on wire r. Conversely a nonempty such fan makes
+z_r balanced while every other wire remains active, giving equality.
+
+The finite audit exhausts every pair of dependency masks and every output
+mask through k=4. Results:
+
+  k   dependency skeletons   decoder cases   maximum mass   exact 3/4 mass
+  0                      1               1              1                0
+  1                      1               2              1                0
+  2                      4              16              1                6
+  3                     64             512              1               36
+  4                   4096           65536              1              162
+
+4. Universal scalar oracle consequence
+
+Give all functions of public A for free and take private B in F2^n. Suppose
+the scalar target is alpha(A).B plus any public offset, and alpha takes every
+value in F2^n. Choose one public state for each label and use the uniform
+measure on those 2^n states and all B. Every free affine decoder has
+correlation magnitude exactly 2^-n with the target: its fixed B coefficient
+matches precisely one label, and its public offset only changes that sign.
+
+If a circuit with n AND gates computes this target, expansion and triangle
+inequality give 1 <= 2^-n T <= 1. Therefore T=2^n. Section 2 proves that its
+readout uses every paid gate and no paid output occurs in any gate operand.
+This is a statement about the fixed XOR circuit skeleton; arbitrary public
+selector functions remain allowed.
+
+More generally, if alpha is injective on exactly (3/4)2^n public states,
+the same reasoning gives T >= (3/4)2^n for an n-gate circuit. Section 3 then
+proves that its skeleton is either depth one or a single-source fan.
+
+Scope matters: a promise involving both A and B does not automatically have
+this form. Neither may a rank-deficient quadratic completion be treated as
+a full n-label target without establishing the corresponding coordinates.
+
+5. Uniform suffix bound after an optimal universal scalar prefix
+
+This proof was developed jointly with the root agent. Let n=2h+1 be odd.
+Consider two targets alpha(A).B and beta(A).B, with alpha, beta, and alpha+beta
+all bijections on F2^n. Allow every public function for free. Suppose a prefix
+of n ANDs computes the first target. Section 4 makes it depth one and forces
+all gates into that readout. Write the B-linear operand parts as u_i,v_i;
+these are fixed, while their public offsets may be arbitrary.
+
+Take any subset I of prefix gates used in a potential decoder for the second
+target, and J its complement. Let W_I be the span of u_i,v_i for i in I.
+The sum of the B-quadratic polar forms over all gates is zero, since the first
+target is B-linear. Therefore I and J have the same polar form P. Put
+rank(P)=2r and U=image(P). Then
+
+  U is contained in W_I intersection W_J,
+  dim(W_I) <= |I|+r,   dim(W_J) <= |J|+r.
+
+For the dimension bound, the operand map sends B into a subspace K of the
+standard 2|I|-dimensional symplectic space. Its restricted alternating form
+has rank 2r. Thus dim(rad K)=dim K-2r <= 2|I|-dim K, proving the claim.
+
+The B-Walsh sum of the decoder error is either zero or has absolute value
+2^-r. Its nonzero support is an affine coset of U. Accounting for fixed
+linear terms, a nonzero contribution at public state A implies both
+
+  beta(A) belongs to a fixed affine coset of W_I,
+  alpha(A)+beta(A) belongs to a fixed affine coset of W_J.
+
+The shifts need not be equal; that does not affect the argument. Since both
+label maps are bijections, at most 2^min(dim W_I,dim W_J) states contribute.
+Consequently every free affine decoder after this prefix correlates with
+the second target by at most
+
+  2^(-n-r+min(dim W_I,dim W_J))
+    <= 2^(min(|I|,|J|)-n)
+    <= 2^(-h-1).
+
+The generic unrestricted correlation lower bound therefore forces at least
+h+1 further ANDs. For n=9, every optimal nine-gate first-target prefix needs
+at least five further gates, regardless of how nonlinear the suffix is.
+The conclusion is a 14-gate pair lower bound for the class whose first target
+appears after exactly nine gates. Cases with a later first target are not
+settled by this argument.
+
+6. Conditional first-nine exclusion on an A-only zero-product promise
+
+This section requires a SIMULTANEOUS coordinate split: both targets must be
+alpha(A).B and beta(A).B with alpha, beta, alpha+beta bijective, and the promise
+must be p(A)=s(A)t(A)=0 for two independent affine forms. A Lagrangian for the
+first target alone does not ensure that the second target stays B-linear.
+In particular, this argument must not be applied to every promise preserving
+only the first target's rank.
+
+Let n=9, so the public domain has N=384 states. Suppose a nine-gate prefix
+computes the first target and a further three ANDs compute the second.
+Section 3 says that the prefix is depth one or a single-source fan.
+
+If it is depth one, Section 5 with normalization N instead of 512 gives
+absolute correlation at most 2^4/384 = 1/24 for every initial suffix decoder.
+Three ANDs cannot raise that to one.
+
+For the fan case, let w_r be its central gate. If both its operands are
+public-only, w_r is free and can be removed. This gives an eight-gate circuit
+for a scalar target whose coefficient image is the union of two affine
+hyperplanes and has full affine span nine, contradicting the checked scalar
+private-variable lower bound.
+
+Otherwise one central operand has the form a(A)+u(B), with u nonzero. Set
+this operand to zero by a fixed linear change of B followed by substituting
+one B coordinate with the public value a(A). The central gate vanishes.
+Every other prefix gate becomes depth one in the remaining eight B variables,
+and every one of those eight gates appears in the first-target readout.
+The original three-gate suffix remains an unrestricted three-gate suffix.
+
+The projected coefficient maps of the second target and the sum target
+have fibres of size at most two: they are fixed rank-eight projections of
+bijections on the original 512 public states. Restricting to the 384 promised
+states cannot increase this bound. In the isotropic count of Section 5,
+replace bijectivity by this fibre bound. The number of contributing public
+states is then at most 2 * 2^min(dim W_I,dim W_J). With eight prefix gates,
+every decoder has correlation at most
+
+  2 * 2^4 / 384 = 1/12.
+
+Three arbitrary further ANDs give at most 8/12 < 1, a contradiction.
+
+Hence, under the simultaneous-coordinate hypothesis, no promised twelve-gate
+pair circuit can have its first target at gate nine. The two recorded orbit
+representatives with normals (1,8) and (1,2) already satisfy the A-only
+hypothesis in the original A/B split. Extending the statement from those
+representatives to their entire orbits additionally uses the established
+pair-preserving orbit classification. Other promise profiles are not covered
+by this proof.
+
+7. Formalization status
+
+lean/FirstTargetGlobalReverseMass.lean now formally proves mass_le and
+mass_eq_max_iff for the integer recurrence W=2^k T. It was compiled by
+Lean 4.36.0 and independently replayed by leanchecker. The only reported
+axioms are propext, Classical.choice, and Quot.sound. The circuit/phase bridge,
+the three-quarter classification, and Sections 4--6 remain written proofs;
+this file does not represent them as end-to-end Lean theorems.

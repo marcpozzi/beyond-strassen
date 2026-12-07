@@ -1,0 +1,287 @@
+First target at gate nine, raw rank seventeen: written exclusion
+
+STATUS. This is a complete written mathematical exclusion of the raw-rank17
+first-nine case, using the scalar quadratic-oracle theorem and optimal-scalar
+no-feedback rigidity already established in the project. The coordinate,
+rank, and Gaussian-sum bridges below are not yet a single Lean theorem.
+It does NOT exclude every raw-rank16 prefix, gates ten or eleven, or prove
+the overall matrix lower bound18. The argument was derived and audited
+jointly by the root and gate9_lowrank agents.
+
+SETUP. Work on V=F2^18. The three original quadratic targets f,g,f+g have
+nonsingular polar rank18. The promise is Omega={p=s*t=0}, with independent
+affine normals, so |Omega|=196608. A nine-gate prefix computes f on Omega;
+three additional unrestricted gates are alleged to compute g. Let U be
+the17-dimensional span of the original-input linear parts of the prefix
+operands, excluding coefficients on paid wires. All affine signals are free.
+
+1. Normalize the full scalar completion
+
+The section/gluing argument for deficient raw span gives a GLOBAL first
+readout f+p, modulo free affine terms, with polar rank16. Let W be its
+16-dimensional polar rowspace. Then W is contained in U. Choose coordinates
+z_1,...,z_16 spanning W, and one further raw coordinate t spanning U/W.
+After an affine correction the scalar output is a nonsingular quadratic
+q0(z), independent of t and of the last original input coordinate.
+
+The original affine output decoder may still have a t coefficient that
+cancels paid-wire contributions. We retain that possibility throughout.
+All prefix paid wires are functions of z,t only.
+
+2. Kill the earliest occurrence of the radical raw coordinate
+
+Let w be the first gate whose raw operand contains t. Its preceding paid
+wires depend only on z. After exchanging its operands if necessary, its
+first operand is t+u(z), where u is an affine decoder of the earlier wires.
+Its second operand is b*t+v(z), b in F2. Set
+
+  tau=t+u(z),     L(z)=b*u(z)+v(z)+b.
+
+Boolean idempotence gives exactly
+
+  w=tau*L.
+
+Substitute t=u(z), equivalently tau=0. The gate w vanishes and can be
+removed. The remaining eight gates form a legitimate unrestricted circuit
+on the sixteen coordinates z: replacing t by u only introduces already
+available earlier-wire coefficients in subsequent operands. The scalar
+q0(z) is unchanged because it was independent of t.
+
+This eight-gate circuit computes a nonsingular rank16 quadratic. Equality
+in the scalar correlation lower bound therefore forces its ACTUAL rewritten
+paid-wire dependency skeleton to have no feedback, and its readout to use
+every one of the eight remaining gates. Write those gates as
+
+  Q_i=a_i(z)*b_i(z),   i=1,...,8,
+  q0=Q_1+...+Q_8+affine.
+
+Their sixteen homogeneous raw ports a_i,b_i are linearly independent:
+a sum of eight rank-at-most-two polars has rank16 only if their collective
+operand span has dimension16. Thus these ports are affine coordinates.
+
+Crucially this is a statement about the rewritten skeleton, not merely a
+new cheap circuit for q0. Before w, the original gates already equal the
+corresponding Q_i. Consequently u and L lie in the affine span of the
+raw z coordinates and those EARLIER products Q_i.
+
+Unwinding the t=u substitution and the vanishing rewritten dependencies
+shows that every original later gate has ports
+
+  a_i+c_i*tau+alpha_i*w,    b_i+d_i*tau+beta_i*w,
+
+where c_i,d_i,alpha_i,beta_i are bits. All dependencies on other later
+paid gates vanish. Earlier gates remain Q_i. The original readout bits
+on later gates are all one. Earlier readout bits may differ from one
+because replacing a free t term by u changes only earlier-wire coefficients.
+This causes no gap: the rewritten q0 readout above still uses all eight Q_i.
+
+3. Scalar t-invariance leaves an affine product identity
+
+For each later gate put
+
+  A_i=c_i*b_i+d_i*a_i+c_i*d_i,
+  B_i=alpha_i*b_i+beta_i*a_i+c_i*beta_i+d_i*alpha_i
+      +alpha_i*beta_i.
+
+Direct Boolean expansion gives
+
+  w_i=Q_i+tau*(A_i+L*B_i).
+
+Let rho be the free t coefficient of the original first-output decoder,
+and gamma its coefficient on w. Subtracting its tau=0 value q0 shows
+
+  tau*(A+L*B)=0 for all independent tau,z,
+  A=rho+sum_later A_i,     B=gamma+sum_later B_i.
+
+Hence the exact global identity is
+
+  A+L*B=0.                                                   (3.1)
+
+A and B are affine and their homogeneous parts involve ONLY the independent
+ports of later gates. The quadratic part of L, if nonzero, involves ONLY
+the earlier product pairs. Its affine part may involve any z coordinate.
+
+4. A nonaffine L makes w a reorderable spare gate
+
+If L is nonaffine, the cubic part of (3.1) is
+
+  (quadratic part of L) wedge (homogeneous part of B).
+
+The two factors use disjoint sets of independent port coordinates. A
+nonzero quadratic on earlier pairs times a nonzero linear form on later
+ports cannot vanish. Thus B has no homogeneous part. If its constant were
+one, (3.1) would make nonaffine L equal affine A; therefore B=0 and A=0.
+Independence of later ports then forces
+
+  alpha_i=beta_i=c_i=d_i=0
+
+for every later gate. All eight other gates are the raw quadratic Q_i,
+and w feeds none of them. Reorder those eight gates first and w afterward.
+They compute f on Omega; w together with the original three gates is an
+arbitrary four-gate suffix. Scalar quadratic-oracle extraction makes that
+suffix four raw-affine products while preserving the first target.
+
+A resulting depth-one twelve-product pair is impossible: its coherent
+completed ranks sum to at least18+16+16=50, but twelve products contribute
+at most48. Thus the nonaffine-L case is excluded.
+
+If L is constant, w is either zero or tau, already an affine decoder of
+raw inputs and earlier wires. Removing this redundant gate likewise gives
+the earlier excluded at-most-eight-gate first-target case.
+
+5. Affine L: two exact cases
+
+Suppose L is affine and nonconstant. The product of affine L,B is affine
+only when their homogeneous parts are dependent. Equation(3.1) therefore
+has the form
+
+  B=lambda*L+mu,     A=(lambda+mu)*L,
+
+for bits lambda,mu.
+
+CASE lambda=0. Since B is constant and later ports are independent,
+alpha_i=beta_i=0: no later gate uses w. It has the form
+
+  w_i=Q_i+tau*K_i
+
+with K_i affine. Every free prefix decoder, INCLUDING arbitrary free
+original-input terms and an arbitrary coefficient on w, consequently has
+form
+
+  a=A_Q+tau*K,
+
+where A_Q belongs to the affine span of Q_1,...,Q_8 and K is affine in z.
+Terms from a free t coefficient are handled by t=tau+u, with u in that
+same quadratic span. On K=delta,
+
+  a=A_Q+delta*t+delta*u,
+
+so it belongs to the eight-product quadratic reference space plus affine
+functions. A nonconstant K gives two codimension1 leaves; a constant K
+needs no restriction. Section7 below excludes the three-gate suffix.
+
+CASE lambda=1. Put kappa=1+mu. Comparing homogeneous coefficients in
+A=kappa*L and B=L+mu gives
+
+  c_i=kappa*alpha_i,    d_i=kappa*beta_i.
+
+In this case the homogeneous part of L is supported ONLY on later ports.
+Let
+
+  zeta=tau*(L+kappa),
+  K_i=alpha_i*b_i+beta_i*a_i+alpha_i*beta_i.
+
+Then every later gate is
+
+  w_i=Q_i+zeta*K_i,
+  sum_later K_i=L+nu
+
+for a constant nu (specifically nu=mu+gamma). The K_i have disjoint
+homogeneous supports, one port pair each. K_i is zero for an inactive
+pair; for an active pair it is nonconstant and can serve as one operand
+of Q_i. For example, when alpha_i=beta_i=1,
+K_i=a_i+b_i+1 and Q_i=a_i*K_i exactly.
+
+6. The lambda=1 decoderwise decision tree
+
+Fix any free prefix decoder. If I is its selected subset of later gates,
+write K_I=sum_(i in I) K_i and let J be the complementary later subset.
+The decoder has the form
+
+  a=A_Q+tau*(rho'+eta*L)+zeta*K_I,
+
+where A_Q consists of the selected Q_i, some earlier Q_i, and affine
+functions. Contributions rho'*u from a free t term affect only earlier
+Q_i. Those earlier reference products will be retained individually.
+
+First restrict L=kappa or kappa+1.
+
+On L=kappa, zeta=0 and the coefficient of tau is constant. Therefore
+all terms of a belong to the eight-product reference space plus affine
+signals. This is a codimension1 leaf with eight reference products.
+
+On L=kappa+1, zeta=tau. Query the affine function
+
+  K_I+rho'+eta*(kappa+1).
+
+After this query the coefficient of tau is constant, so a again becomes
+quadratic. We must also compress the reference product count to compensate
+for the extra restriction.
+
+The two group sums K_I and K_J have disjoint pair supports, and
+
+  K_I+K_J=L+nu.
+
+If one group is constant, its homogeneous support is empty and it is
+zero. The other is fixed by L, so no second independent query is necessary.
+The decoder already lies in the eight-product reference space on this
+codimension1 branch.
+
+Otherwise K_I and K_J are independent affine normals. Fixing L and K_I
+fixes both group sums. For EACH group separately, orient each active
+Q_i as K_i*M_i. Choose an active pivot j and use the group constraint
+sum K_i=delta to write
+
+  sum_group Q_i
+    =sum_(i!=j, active) K_i*(M_i+M_j)
+       +sum_(i inactive) Q_i +delta*M_j.
+
+Thus the group's sum is represented by one fewer raw-affine product plus
+an affine term. Perform this for I and J. Together with all earlier Q_i
+unchanged, there are exactly six reference products remaining. Their total
+XOR is q0 modulo affine terms, and their affine span contains the selected
+sum over I, the required earlier Q_i, and u. Hence it contains the current
+decoder a. These are codimension2 leaves with six reference products.
+
+7. Uniform correlation exclusion for every decoder
+
+At a leaf of codimension d let b be its reference-product count. The
+quadratic q0=f+p is the XOR of all b products modulo affine terms, and
+the chosen decoder a is a subset XOR of these products modulo affine.
+For either completion bit epsilon, set R=g+a+epsilon*p. Complementing
+that subset represents the SAME R as
+
+  f+g+(epsilon+1)*p + complementary products + affine.
+
+One of these two completed target forms has bit zero and loses at most2d
+ranks from18. The other loses at most2 ranks from the rank-two perturbation
+p and at most2d further ranks on restriction. Therefore
+
+  34-4*d <= 2*rank(R)+2*b.                                    (7.1)
+
+In the affine-L decision trees the leaves have (d,b)=(0,8), (1,8), or
+(2,6), possibly fewer reference products. In every case (7.1), together
+with evenness of alternating rank, gives rank(R)>=8. (At d=0 it gives
+rank(R)>=10.) This holds for BOTH epsilon values.
+
+The signed Gaussian sum of a quadratic of rank at least8 on each full
+affine leaf has magnitude at most the leaf's size divided by16. The exact
+identity
+
+  2*1_Omega*chi_(g+a)=chi_(g+a)+chi_(g+a+p)
+
+then gives the same bound for its promised signed correlation, even if
+the restricted promise is affine, constant, or empty. Summing the leaf
+bounds, whose full affine domains partition V, proves
+
+  |sum_Omega (-1)^(g+a)| <= 2^18/16 = 16384
+
+for EVERY free prefix decoder a. The switch and reference products may
+vary with a; uniformity of the final numerical bound is all that the
+unrestricted suffix correlation theorem requires.
+
+Three arbitrary subsequent ANDs increase the maximum possible correlation
+by at most8. Successful computation of g would therefore imply
+
+  196608=|Omega| <= 8*16384=131072,
+
+a contradiction.
+
+CONCLUSION. Every first-nine prefix of raw rank17 is excluded. The proof
+allows arbitrary interacting prefix signals, arbitrary affine offsets,
+and an arbitrary nonlinear three-gate suffix. Its essential feature is
+that the first occurrence of the radical raw direction can be killed
+without changing the nonsingular scalar target, forcing a rigid optimal
+eight-gate circuit. Raw rank16 has no such radical raw direction and is
+NOT discharged by this argument. No unconditional eighteen-gate Lean
+endpoint is asserted.

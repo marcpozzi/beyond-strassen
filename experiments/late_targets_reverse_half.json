@@ -1,0 +1,18 @@
+{
+  "scope": "Counterexample to graph matching and vertex-cover screens, not a pair circuit",
+  "gates": 9,
+  "raw_rank": 16,
+  "scalar_polar_rank": 16,
+  "first_scalar_appearance": 9,
+  "feedback_graph": "K4,5",
+  "maximum_matching": 4,
+  "minimum_vertex_cover": 4,
+  "feedback_mask_span_rank": 1,
+  "unmerged_mass_integer": 139264,
+  "integer_mass_denominator": 512,
+  "absolute_unmerged_mass": "272",
+  "fraction_of_maximum_mass": "17/32",
+  "six_gate_K3_3_fraction_of_maximum_mass": "9/16",
+  "matching_at_most_two_above_half_conjecture": false,
+  "unconditional_matrix_lower18_proved": false
+}

@@ -1,0 +1,75 @@
+The smallest genuine nonadjacent chart: complete normalized certificates
+
+Scope. This result treats four paid gates on six raw directions with
+increments (2,1,2,1), followed by five independent padding products. It
+is not by itself a classification of every nine-gate circuit. The general
+shared-fan argument is reviewed separately in nonadjacent_decoders_audit.txt.
+No Lean endpoint is asserted here.
+
+Normalization preserving every available signal
+
+Write the first gate as g0=ab. The next one-fresh gate can be written
+(c+alpha*g0)W, where W is any Boolean function of a,b: all sixteen such
+functions are already in the affine span of 1,a,b,ab. Its difference from
+cW is alpha*ab*W, again an available old function. Replacing this wire
+by cW therefore preserves the full available affine signal family.
+
+If W is constant, this paid gate can be removed while preserving every
+signal, giving the already excluded earlier-target case after padding.
+Otherwise affine changes of a,b and complementing W reduce W to a or ab.
+Indeed AGL(2,2) acts as all permutations of the four old inputs; balanced
+nonconstant functions are affine, and a function of odd weight becomes
+a singleton indicator after complementing. A coordinate change sends
+ab to ab plus an affine function, preserving the old signal family.
+Complementing W changes cW only by the raw input c.
+
+Thus the two normalized first deficient signals are g1=ac and g1=abc.
+Absorbing raw-affine operand parts into the next two fresh coordinates
+and into the final fresh coordinate gives
+
+ g2=(d+s*g0+t*g1)(e+u*g0+v*g1),
+ g3=(f+A*g0+B*g1+C*g2)L,
+ q=g3+gamma0*g0+gamma1*g1+gamma2*g2+affine.
+
+The derivative in f forces L to be a nonconstant raw-affine form on
+(a,b,c,d,e). Its constant can be removed by adding the other available
+operand to g3, preserving the whole affine signal family. The coefficient
+of g3 in q is one because the nonsingular quadratic depends on f.
+
+This leaves exactly 2*16*8*31*8=63,488 normalized scalar candidates.
+Exact truth-table checking finds 160 nonsingular quadratic scalar cases:
+96 with g1=ac and 64 with g1=abc. Every such case has C=0. Whenever g2
+has nonlinear feedback, its two helper vectors are parallel. These last
+two observations are exhaustive finite results here, not assumed as
+general structural lemmas.
+
+Explicit reference certificates
+
+All 160 cases and all sixteen paid core decoders were checked. After
+identifying equal scalar/decoder pairs modulo raw-affine functions there
+are 1,472 distinct pairs. Every pair has an affine decision tree using
+at most four products at depth zero, three at depth one, or one at depth
+two. The certificate explicitly lists the raw-affine factors, scalar
+affine correction, and decoder subset plus affine correction on each leaf.
+The scalar is the XOR of ALL reference products; mere span membership
+is not substituted for this essential condition.
+
+The recorded certificate has 2,368 leaves:
+  768 at depth zero;
+  1,216 at depth one;
+  384 at depth two.
+
+An independently written literal replayer checks the factors and identities
+point by point, all affine codimensions, and coverage of all 2,560 core
+scalar/decoder instances. It does not reuse the search's polynomial
+factorization or leaf-selection algorithm. Five padding products can be
+retained on every leaf, with arbitrary decoder coefficients, giving the
+required 9/8/6 budgets for the original nine-gate families.
+
+Reproduce:
+  python3 experiments/nonadjacent_decoders_small.py
+  python3 experiments/nonadjacent_decoders_trees.py
+  python3 experiments/nonadjacent_decoders_replay.py
+
+The last command pins the generated certificate and replay source hashes.
+All previously pinned Lean and experiment sources were preserved.

@@ -1,0 +1,23 @@
+Fresh replay directory: /private/tmp/common-private-product-tbvo6ypr
+Compile Restriction: 0
+'BeyondStrassen.Restriction.firstGateRestriction' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.lastCut' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.decode' does not depend on any axioms
+Independent kernel replay Restriction: 0
+replaying Restriction
+Compile FirstTargetQuotient: 0
+'BeyondStrassen.FirstTargetQuotient.quadratic_descent' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetQuotient.quadratic_completion_of_section' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetQuotient.program_descend_section' depends on axioms: [Quot.sound]
+'BeyondStrassen.FirstTargetQuotient.quadratic_fiber_form' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetQuotient.quadratic_constant_completion' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetQuotient.constant_completion_of_section' depends on axioms: [propext, Quot.sound]
+Independent kernel replay FirstTargetQuotient: 0
+replaying FirstTargetQuotient
+Compile CommonPrivateProduct: 0
+'BeyondStrassen.CommonPrivateProduct.shared_not_affine' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CommonPrivateProduct.remove_common_private_product' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CommonPrivateProduct.common_private_product_positive' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CommonPrivateProduct.common_private_product_lower_bound' depends on axioms: [propext, Quot.sound]
+Independent kernel replay CommonPrivateProduct: 0
+replaying CommonPrivateProduct

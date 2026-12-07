@@ -1,0 +1,68 @@
+Independent audit: first target at ten with seventeen raw directions
+
+The written argument in nonadjacent_late_dummy_fiber.txt was independently
+audited. No mathematical gap remains identified in its stated full-cube
+case. It depends on the newly completed written nine-gate scalar result;
+that classification and its geometric bridges are not all Lean formalized.
+
+One necessary normalization was explicitly checked: a polar-radical
+direction gives a constant derivative of f, which need not be zero.
+Subtracting kappa*t is a free affine output correction and makes f
+independent of t without changing first availability or any polar rank.
+
+The radical/section argument is valid. A linear coordinate taking value
+one on the three independent radical vectors makes its zero section
+complement every radical. Each restricted polar is therefore nonsingular
+on sixteen dimensions. Writing x=z+t*e_f gives g=g0+t*ell with ell affine,
+including any constant derivative term.
+
+The earliest t-using gate can be normalized exactly: if both operands
+contain t, use (t+a)(t+b)=(t+a)(1+a+b). Its old helper u and old second
+operand v are computed before this gate. On each graph t=u+delta, the
+gate is delta*v and can be removed. Every later raw t occurrence becomes
+the already available u+delta. The two graphs partition the original
+cube uniformly. No oracle, affine-graph assumption, or distribution change
+is introduced.
+
+Both resulting nine-gate programs compute the same nonsingular f(z).
+The full-cube scalar decoder bound is 1/8: the 9/8/6 reference trees give
+residual rank at least 8/6/6, respectively; an optimal eight-gate target
+prefix followed by one additional gate has the same bound. The helper u
+remains a free decoder of each rewritten program. Adding u*ell costs one
+paid gate and multiplies the correlation bound by at most two. Averaging
+the two graphs gives the claimed original-prefix bound 1/4. One final
+unrestricted gate raises it to at most 1/2, excluding perfect computation.
+
+Specific-pair radical certificate
+
+nonadjacent_decoders_radicals.py independently constructs the actual
+18-by-18 polar matrices for masks 123,174,213 from matrix multiplication.
+All three are nonsingular, their inverses are alternating, and ALL SEVEN
+nonzero binary sums of the three inverse matrices are nonsingular. Thus,
+for every nonzero hyperplane normal n, the three vectors F_i^{-1}n lie in
+that hyperplane and no nonzero binary combination can vanish. This is a
+universal exact matrix certificate, not a sample of hyperplanes.
+The checker also verifies T^3+T+I=0 and invertibility of all nonzero
+polynomials of degree at most two in T, matching the written F8 argument.
+
+Actual-prefix Lean bridge
+
+lean/NonlinearDummyPrefix.lean imports the separately checked fiber module.
+Its main theorems are:
+* original_prefix_and_tail: the unreduced program pays for the prefix
+  before using u and v;
+* actual_prefix_fiber_transfer: an actual l-gate prefix and k-gate tail
+  yield an l+k-gate graph program, saving the intervening AND;
+* original_decoder_retained and old_decoder_retained: all original output
+  decoders and every old available signal, including u, are retained;
+* actual_prefix_correlation_transfer: a universal bound for the actual
+  reduced scalar programs implies the original two-fiber correlation bound.
+
+The scalar-program bound remains an explicit hypothesis in the last
+bridge. The module does not assert the missing rank/classification theorem
+or a complete eighteen-gate result. Fresh compilation and independent
+kernel replay of all five dependencies passed; only standard Lean axioms
+occur. Reproduce with experiments/nonadjacent_decoders_prefix_check.py.
+
+All previously pinned sources were preserved. The first-target-ten/raw16
+case and the full original promise lower bound remain outside this result.

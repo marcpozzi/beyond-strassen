@@ -1,0 +1,143 @@
+Release verification on 7 December 2026
+
+Archived file  paper/boolean-circuits-proof-bundle.zip
+SHA-256  b6521dfa58aed80fa652b21c2c0b091c51dbb8cac66a249d78a60355cf632692
+Command in a fresh extraction  python3 verify_artifact.py
+
+Artifact checksums verified.
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+[1/126] compiled and replayed BooleanPolynomialNormalize
+[2/126] compiled and replayed Restriction
+[3/126] compiled and replayed FirstTargetElevenOneFresh
+[4/126] compiled and replayed FirstTargetGlobalReverseMass
+[5/126] compiled and replayed FirstTargetNineSpectrum
+[6/126] compiled and replayed PrivateVariables
+[7/126] compiled and replayed Strassen
+[8/126] compiled and replayed PairPromiseSingleHiddenIdentity
+[9/126] compiled and replayed QuadraticScalarSurplusIdentity
+[10/126] compiled and replayed ShareLowerCert
+[11/126] compiled and replayed QuadraticPairLowerAudit
+[12/126] compiled and replayed compatible_specific_translation
+[13/126] compiled and replayed CompatibleGlobalDualNorm
+[14/126] compiled and replayed CompatibleQuadraticExtraction
+[15/126] compiled and replayed FanGroupCompression
+[16/126] compiled and replayed SharedTraceColCert
+[17/126] compiled and replayed FirstTargetElevenFresh
+[18/126] compiled and replayed LateTargetsTwoSources
+[19/126] compiled and replayed FirstTargetQuotient
+[20/126] compiled and replayed NonadjacentPeel
+[21/126] compiled and replayed PairInteractingFeedback
+[22/126] compiled and replayed QuadraticPairCounting
+[23/126] compiled and replayed Rank16ActiveTrees
+[24/126] compiled and replayed SmallQuadraticProduct
+[25/126] compiled and replayed pair_interacting_suffix_normalization
+[26/126] compiled and replayed pair_promise13_restriction_rebase
+[27/126] compiled and replayed GuardedErasure
+[28/126] compiled and replayed HardPair
+[29/126] compiled and replayed PrivateVariablesAffineSpan
+[30/126] compiled and replayed HyperplaneWitnesses
+[31/126] compiled and replayed FirstTargetFourierLattice
+[32/126] compiled and replayed FirstTargetReverseSemantics
+[33/126] compiled and replayed NonlinearDummyFiber
+[34/126] compiled and replayed CompatibleBilinearCorrelation
+[35/126] compiled and replayed CommonPrivateProduct
+[36/126] compiled and replayed AuxiliaryPairErasure
+[37/126] compiled and replayed MultiElim
+[38/126] compiled and replayed MatrixLower
+[39/126] compiled and replayed ThreeByThreeLowerCore
+[40/126] compiled and replayed PairRestrictionUpper12
+[41/126] compiled and replayed FirstTargetDependentExtras
+[42/126] compiled and replayed NonlinearDummyPrefix
+[43/126] compiled and replayed CompatibleLinearCertificates
+[44/126] compiled and replayed CopyTerminal
+[45/126] compiled and replayed MatrixExact
+[46/126] compiled and replayed RowOracleLower
+[47/126] compiled and replayed FirstTargetFullCubeLattice
+[48/126] compiled and replayed ThreeByThreeLowerModel
+[49/126] compiled and replayed ShareLower
+[50/126] compiled and replayed CopySplit
+[51/126] compiled and replayed CopyUpper
+[52/126] compiled and replayed FirstTargetQuotientTargets
+[53/126] compiled and replayed CompatibleFixedPrefixMatrices
+[54/126] compiled and replayed OptimalQuadraticPairLower
+[55/126] compiled and replayed ThreeByThreeLowerDecode
+[56/126] compiled and replayed PairInversePencil
+[57/126] compiled and replayed ThreeByThreeLowerReduction
+[58/126] compiled and replayed ThreeByThreeLowerSymmetry
+[59/126] compiled and replayed ThreeByThreeLowerElimination
+[60/126] compiled and replayed CopyIndex
+[61/126] compiled and replayed CopyPeel
+[62/126] compiled and replayed GeneralSharingUpper
+[63/126] compiled and replayed SingleEntryBatchLower
+[64/126] compiled and replayed ShareUpper
+[65/126] compiled and replayed CompatibleFixedPrefixLower
+[66/126] compiled and replayed NonsingularSpaceLower
+[67/126] compiled and replayed SharedTraceColCheck
+[68/126] compiled and replayed QuadraticPairScalars
+[69/126] compiled and replayed ThreeByThreeLower18Elimination
+[70/126] compiled and replayed ThreeByThreeUnconditional18Elimination
+[71/126] compiled and replayed CopyPure
+[72/126] compiled and replayed GeneralNMatrixLower
+[73/126] compiled and replayed ThreeByThreeLowerInterface
+[74/126] compiled and replayed ThreeByThreeUpper20
+[75/126] compiled and replayed ShareUpperAll
+[76/126] compiled and replayed ThreeByThreeLowerCertificate
+[77/126] compiled and replayed FieldMulLower
+[78/126] compiled and replayed QuadraticPairLower14
+[79/126] compiled and replayed DirectSum
+[80/126] compiled and replayed FourByFourUpper45
+[81/126] compiled and replayed SharedRowColBatchLower
+[82/126] compiled and replayed SurplusOneRigidity
+[83/126] compiled and replayed TwoByTwoBatchLower
+[84/126] compiled and replayed ThreeByThreeLower
+[85/126] compiled and replayed FirstTargetFixedPrefixSharp
+[86/126] compiled and replayed PairUpper14
+[87/126] compiled and replayed QuadraticPairUnrestricted
+[88/126] compiled and replayed SevenOutputs
+[89/126] compiled and replayed GeneralNDirectSum
+[90/126] compiled and replayed PolarOracleEngine
+[91/126] compiled and replayed SharedTraceColLower
+[92/126] compiled and replayed FullOracleBatchLower
+[93/126] compiled and replayed O05AuxCert
+[94/126] compiled and replayed O05ColCert
+[95/126] compiled and replayed O07ColCert
+[96/126] compiled and replayed SingleColOracleLower
+[97/126] compiled and replayed O05ColCheckDefs
+[98/126] compiled and replayed ThreeByThreeUnconditional18Cert
+[99/126] compiled and replayed ThreeByThreeLower18Certificate
+[100/126] compiled and replayed O05ColCheck1
+[101/126] compiled and replayed O07ColCheck
+[102/126] compiled and replayed O05AuxCheck
+[103/126] compiled and replayed O05ColCheck3
+[104/126] compiled and replayed ThreeByThreeUnconditional18
+[105/126] compiled and replayed QuadraticPairPromise
+[106/126] compiled and replayed ThreeByThreeLower18
+[107/126] compiled and replayed O07ColLower
+[108/126] compiled and replayed O05AuxLower
+[109/126] compiled and replayed BeyondAlderStrassen
+[110/126] compiled and replayed PairPromisePublicLower10
+[111/126] compiled and replayed PromiseOptimalNonquadratic
+[112/126] compiled and replayed ZeroProductCompletion
+[113/126] compiled and replayed CompatibleFixedPrefixBridge
+[114/126] compiled and replayed FirstTargetEightSaturation
+[115/126] compiled and replayed FirstTargetFixedNonlinear
+[116/126] compiled and replayed Rank16NestedOracle
+[117/126] compiled and replayed Rank16FixedCores
+[118/126] compiled and replayed O05ColCheck2
+[119/126] compiled and replayed O05ColCheck4
+[120/126] compiled and replayed O05ColLower
+[121/126] compiled and replayed Complete67Classification
+[122/126] compiled and replayed AllSBatchClassification
+[123/126] compiled and replayed GeneralNRank2DirectSum
+[124/126] compiled and replayed All22HybridExact
+[125/126] compiled and replayed OracleA67Dichotomy
+[126/126] compiled and replayed O09O05O07PartialBounds
+Lean: 126 modules, 569 axiom reports.
+Ran 83 tests in 13.208s
+
+OK
+3x3 certificate, generated Lean, recurrence and seven circuit witnesses reproduced.
+2x2 input restrictions: 510 upper witnesses and 255 normal-vector exclusions reproduced.
+Verification passed.
+
+The article was also rebuilt from the archived LaTeX source. All 12 pages matched the archived PDF pixel for pixel in a 70 dpi grayscale rendering.

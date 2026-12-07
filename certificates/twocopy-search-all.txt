@@ -1,0 +1,1 @@
+225 mixed terminal directions; 28575 flags certified {'coupled_nil': 27711, 'lifted_nil': 432, 'invertible': 432}

@@ -1,0 +1,294 @@
+{
+  "orbits": [
+    {
+      "normal": 1,
+      "size": 98,
+      "rank_A": 1,
+      "rank_B": 0,
+      "lower": 15,
+      "raw": "normal=1 lower=15 spaces=417199"
+    },
+    {
+      "normal": 10,
+      "size": 588,
+      "rank_A": 2,
+      "rank_B": 0,
+      "lower": 15,
+      "raw": "normal=10 lower=15 spaces=417199"
+    },
+    {
+      "normal": 84,
+      "size": 336,
+      "rank_A": 3,
+      "rank_B": 0,
+      "lower": 15,
+      "raw": "normal=84 lower=15 spaces=417199"
+    },
+    {
+      "normal": 513,
+      "size": 784,
+      "rank_A": 1,
+      "rank_B": 1,
+      "lower": 15,
+      "raw": "normal=513 lower=15 spaces=417199"
+    },
+    {
+      "normal": 514,
+      "size": 588,
+      "rank_A": 1,
+      "rank_B": 1,
+      "lower": 15,
+      "raw": "normal=514 lower=15 spaces=417199"
+    },
+    {
+      "normal": 520,
+      "size": 588,
+      "rank_A": 1,
+      "rank_B": 1,
+      "lower": 15,
+      "raw": "normal=520 lower=15 spaces=417199"
+    },
+    {
+      "normal": 522,
+      "size": 7056,
+      "rank_A": 2,
+      "rank_B": 1,
+      "lower": 15,
+      "raw": "normal=522 lower=15 spaces=417199"
+    },
+    {
+      "normal": 523,
+      "size": 14112,
+      "rank_A": 2,
+      "rank_B": 1,
+      "lower": 15,
+      "raw": "normal=523 lower=15 spaces=417199"
+    },
+    {
+      "normal": 528,
+      "size": 441,
+      "rank_A": 1,
+      "rank_B": 1,
+      "lower": 15,
+      "raw": "normal=528 lower=15 spaces=417199"
+    },
+    {
+      "normal": 532,
+      "size": 3528,
+      "rank_A": 2,
+      "rank_B": 1,
+      "lower": 15,
+      "raw": "normal=532 lower=15 spaces=417199"
+    },
+    {
+      "normal": 592,
+      "size": 3528,
+      "rank_A": 2,
+      "rank_B": 1,
+      "lower": 15,
+      "raw": "normal=592 lower=15 spaces=417199"
+    },
+    {
+      "normal": 596,
+      "size": 7056,
+      "rank_A": 3,
+      "rank_B": 1,
+      "lower": 15,
+      "raw": "normal=596 lower=15 spaces=417199"
+    },
+    {
+      "normal": 597,
+      "size": 9408,
+      "rank_A": 3,
+      "rank_B": 1,
+      "lower": 15,
+      "raw": "normal=597 lower=15 spaces=417199"
+    },
+    {
+      "normal": 672,
+      "size": 588,
+      "rank_A": 2,
+      "rank_B": 1,
+      "lower": 15,
+      "raw": "normal=672 lower=15 spaces=417199"
+    },
+    {
+      "normal": 5130,
+      "size": 4704,
+      "rank_A": 2,
+      "rank_B": 2,
+      "lower": 15,
+      "raw": "normal=5130 lower=15 spaces=417199"
+    },
+    {
+      "normal": 5131,
+      "size": 14112,
+      "rank_A": 2,
+      "rank_B": 2,
+      "lower": 15,
+      "raw": "normal=5131 lower=15 spaces=417199"
+    },
+    {
+      "normal": 5132,
+      "size": 14112,
+      "rank_A": 2,
+      "rank_B": 2,
+      "lower": 15,
+      "raw": "normal=5132 lower=15 spaces=417199"
+    },
+    {
+      "normal": 5139,
+      "size": 9408,
+      "rank_A": 2,
+      "rank_B": 2,
+      "lower": 15,
+      "raw": "normal=5139 lower=15 spaces=417199"
+    },
+    {
+      "normal": 5140,
+      "size": 7056,
+      "rank_A": 2,
+      "rank_B": 2,
+      "lower": 15,
+      "raw": "normal=5140 lower=15 spaces=417199"
+    },
+    {
+      "normal": 5186,
+      "size": 14112,
+      "rank_A": 2,
+      "rank_B": 2,
+      "lower": 15,
+      "raw": "normal=5186 lower=15 spaces=417199"
+    },
+    {
+      "normal": 5188,
+      "size": 1764,
+      "rank_A": 2,
+      "rank_B": 2,
+      "lower": 15,
+      "raw": "normal=5188 lower=15 spaces=417199"
+    },
+    {
+      "normal": 5189,
+      "size": 7056,
+      "rank_A": 2,
+      "rank_B": 2,
+      "lower": 15,
+      "raw": "normal=5189 lower=15 spaces=417199"
+    },
+    {
+      "normal": 5200,
+      "size": 7056,
+      "rank_A": 2,
+      "rank_B": 2,
+      "lower": 15,
+      "raw": "normal=5200 lower=15 spaces=417199"
+    },
+    {
+      "normal": 5204,
+      "size": 14112,
+      "rank_A": 3,
+      "rank_B": 2,
+      "lower": 15,
+      "raw": "normal=5204 lower=15 spaces=417199"
+    },
+    {
+      "normal": 5205,
+      "size": 28224,
+      "rank_A": 3,
+      "rank_B": 2,
+      "lower": 15,
+      "raw": "normal=5205 lower=15 spaces=417199"
+    },
+    {
+      "normal": 5206,
+      "size": 28224,
+      "rank_A": 3,
+      "rank_B": 2,
+      "lower": 15,
+      "raw": "normal=5206 lower=15 spaces=417199"
+    },
+    {
+      "normal": 5207,
+      "size": 18816,
+      "rank_A": 3,
+      "rank_B": 2,
+      "lower": 15,
+      "raw": "normal=5207 lower=15 spaces=417199"
+    },
+    {
+      "normal": 5224,
+      "size": 7056,
+      "rank_A": 2,
+      "rank_B": 2,
+      "lower": 15,
+      "raw": "normal=5224 lower=15 spaces=417199"
+    },
+    {
+      "normal": 5226,
+      "size": 9408,
+      "rank_A": 3,
+      "rank_B": 2,
+      "lower": 15,
+      "raw": "normal=5226 lower=15 spaces=417199"
+    },
+    {
+      "normal": 43092,
+      "size": 168,
+      "rank_A": 3,
+      "rank_B": 3,
+      "lower": 15,
+      "raw": "normal=43092 lower=15 spaces=417199"
+    },
+    {
+      "normal": 43093,
+      "size": 3528,
+      "rank_A": 3,
+      "rank_B": 3,
+      "lower": 15,
+      "raw": "normal=43093 lower=15 spaces=417199"
+    },
+    {
+      "normal": 43102,
+      "size": 7056,
+      "rank_A": 3,
+      "rank_B": 3,
+      "lower": 15,
+      "raw": "normal=43102 lower=15 spaces=417199"
+    },
+    {
+      "normal": 43110,
+      "size": 9408,
+      "rank_A": 3,
+      "rank_B": 3,
+      "lower": 15,
+      "raw": "normal=43110 lower=15 spaces=417199"
+    },
+    {
+      "normal": 43171,
+      "size": 4032,
+      "rank_A": 3,
+      "rank_B": 3,
+      "lower": 15,
+      "raw": "normal=43171 lower=15 spaces=417199"
+    },
+    {
+      "normal": 43173,
+      "size": 4032,
+      "rank_A": 3,
+      "rank_B": 3,
+      "lower": 15,
+      "raw": "normal=43173 lower=15 spaces=417199"
+    }
+  ],
+  "histogram": {
+    "15": 262143
+  },
+  "surviving_operand_plane": [
+    2,
+    1,
+    3
+  ],
+  "seconds": 24.558552792004775,
+  "proof_status": "exploratory, no independent certificate"
+}

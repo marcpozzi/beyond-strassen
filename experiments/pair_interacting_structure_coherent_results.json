@@ -1,0 +1,169 @@
+{
+  "scope": "coherent quadratic completion rank inequality for at most three unrestricted gates on six promised inputs",
+  "coherent_inequality": "min_epsilon_eta (rank(f+epsilon*p)+rank(g+eta*p)+rank(f+g+(epsilon xor eta)*p)) <= 4*k",
+  "proves_twelve_gate_impossibility": false,
+  "lean_proof": false,
+  "first_gate_orbit_sizes": [
+    30,
+    15,
+    560
+  ],
+  "results": [
+    {
+      "found": false,
+      "orbit": 0,
+      "second_classes": 1982,
+      "nonquadratic_second_classes": 1442,
+      "linear_systems": 505410,
+      "right_hand_sides": 1010820,
+      "solutions": 18779904,
+      "nontrivial_quadratic_returns": 17394480
+    },
+    {
+      "found": false,
+      "orbit": 1,
+      "second_classes": 1982,
+      "nonquadratic_second_classes": 1442,
+      "linear_systems": 505410,
+      "right_hand_sides": 1010820,
+      "solutions": 18779904,
+      "nontrivial_quadratic_returns": 17394480
+    },
+    {
+      "found": false,
+      "orbit": 2,
+      "second_classes": 2251,
+      "nonquadratic_second_classes": 1692,
+      "linear_systems": 574005,
+      "right_hand_sides": 1148010,
+      "solutions": 17239296,
+      "nontrivial_quadratic_returns": 15844776
+    }
+  ],
+  "controls": {
+    "strict_incoherence_control": {
+      "second_promise_normal": 24,
+      "independent_rank_sum": 12,
+      "coherent_rank_sum": 14,
+      "coherent_choices": [
+        {
+          "bits": [
+            0,
+            0,
+            0
+          ],
+          "ranks": [
+            6,
+            6,
+            6
+          ],
+          "rank_sum": 18
+        },
+        {
+          "bits": [
+            0,
+            1,
+            1
+          ],
+          "ranks": [
+            6,
+            4,
+            4
+          ],
+          "rank_sum": 14
+        },
+        {
+          "bits": [
+            1,
+            0,
+            1
+          ],
+          "ranks": [
+            4,
+            6,
+            4
+          ],
+          "rank_sum": 14
+        },
+        {
+          "bits": [
+            1,
+            1,
+            0
+          ],
+          "ranks": [
+            4,
+            4,
+            6
+          ],
+          "rank_sum": 14
+        }
+      ]
+    },
+    "three_gate_nonlinear_equality_control": {
+      "rank_sum": 12,
+      "coherent_choices": [
+        {
+          "bits": [
+            0,
+            0,
+            0
+          ],
+          "ranks": [
+            2,
+            4,
+            6
+          ],
+          "rank_sum": 12
+        },
+        {
+          "bits": [
+            0,
+            1,
+            1
+          ],
+          "ranks": [
+            2,
+            4,
+            6
+          ],
+          "rank_sum": 12
+        },
+        {
+          "bits": [
+            1,
+            0,
+            1
+          ],
+          "ranks": [
+            2,
+            4,
+            6
+          ],
+          "rank_sum": 12
+        },
+        {
+          "bits": [
+            1,
+            1,
+            0
+          ],
+          "ranks": [
+            2,
+            4,
+            6
+          ],
+          "rank_sum": 12
+        }
+      ]
+    }
+  },
+  "supporting_receipt_sha256": {
+    "pair_promise13_structure_small_results.json": "720605d94a415dcdaca5c8ff01df54fe2b750fd69787c3d90677665214242139",
+    "pair_interacting_structure_results.json": "9194516ccd7e06d4e822d96c6b7e7c6a83606bd2bc8e7e36c22ab532dd1cd3e8"
+  },
+  "source_sha256": {
+    "experiments/pair_interacting_structure_coherent_three_gate.cpp": "9370e8ff70ab98826cdbb091d9c0563638e563df123f70642d0239283d50424d",
+    "experiments/pair_interacting_structure_coherent_check.py": "f5531c5f2c1f3a9567bf42ca917faae7471bb36c5304a435f925bca3119dc157"
+  }
+}

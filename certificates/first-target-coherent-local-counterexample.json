@@ -1,0 +1,36 @@
+{
+  "scope": "Counterexample to a local coherent-correlation factor-four update only.",
+  "inputs": 6,
+  "prefix_gates": [
+    [
+      17,
+      6
+    ],
+    [
+      33,
+      31
+    ]
+  ],
+  "last_gate": [
+    57,
+    246
+  ],
+  "initial_potential": 512,
+  "before_potential": 2048,
+  "after_potential": 9216,
+  "before_maximizing_masks": [
+    255,
+    254
+  ],
+  "after_maximizing_masks": [
+    122,
+    424
+  ],
+  "includes_all_affine_shifts": true,
+  "constant_shifts_omitted_because_absolute_values_are_unchanged": true,
+  "local_factor_four_rule_refuted": true,
+  "global_inequality_refuted": false,
+  "source_sha256": {
+    "experiments/first_target_coherent_correlation_check.py": "8c80a16bc37a260ff4ab653e14ebd765a12d01373f2abb498850a6176e08052b"
+  }
+}

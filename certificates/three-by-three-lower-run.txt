@@ -1,0 +1,3 @@
+full_lower=17 orbits=496 subspaces=8283458
+hyperplane_lower=16 count=168
+hyperplane_lower=17 count=343

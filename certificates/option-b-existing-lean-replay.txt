@@ -1,0 +1,132 @@
+test_compressed_cert_replay_and_negative_controls (test_new_results.CompressedCertificateVerification.test_compressed_cert_replay_and_negative_controls) ... ok
+test_depth1_certificate_contents (test_new_results.DepthOneCertificate.test_depth1_certificate_contents) ... ok
+test_general_n2_exhaustive_7_and_batch_13 (test_new_results.NonlinearZeroDiagAndGeneralNTests.test_general_n2_exhaustive_7_and_batch_13) ... ok
+test_general_n3_21_and_n4_46_and_shared_batches (test_new_results.NonlinearZeroDiagAndGeneralNTests.test_general_n3_21_and_n4_46_and_shared_batches) ... ok
+test_zero_diag_and_192_pair_counts (test_new_results.NonlinearZeroDiagAndGeneralNTests.test_zero_diag_and_192_pair_counts) ... ok
+test_oracle_35planes_certificate_contents (test_new_results.Oracle35PlanesCertificate.test_oracle_35planes_certificate_contents) ... ok
+test_160_diagonal_product_pairs (test_new_results.SubspaceCensusAndOrbits.test_160_diagonal_product_pairs) ... ok
+test_67_subspaces_and_11_orbits (test_new_results.SubspaceCensusAndOrbits.test_67_subspaces_and_11_orbits) ... ok
+test_final_gate_removal_masks (test_research.BooleanModel.test_final_gate_removal_masks) ... ok
+test_polar_rank (test_research.BooleanModel.test_polar_rank) ... ok
+test_squarefree_anf (test_research.BooleanModel.test_squarefree_anf) ... ok
+test_strassen_all_inputs (test_research.BooleanModel.test_strassen_all_inputs) ... ok
+test_cegis_encodings_and_models (test_research.RecordedModels.test_cegis_encodings_and_models) ... ok
+test_actions_on_target (test_research.Symmetry.test_actions_on_target) ... ok
+test_hyperplane_and_first_gate_orbits (test_research.Symmetry.test_hyperplane_and_first_gate_orbits) ... ok
+test_constant_and_complements (test_sequential.SequentialCircuitTests.test_constant_and_complements) ... ok
+test_feedback_and_cancellation (test_sequential.SequentialCircuitTests.test_feedback_and_cancellation) ... ok
+test_reject_forward_reference (test_sequential.SequentialCircuitTests.test_reject_forward_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.971s
+
+OK
+Verified six products plus affine postprocessing on 510 affine hyperplanes (65,280 rows).
+1 envelope count 37214 individual outputs present 0 0 37158 56 0
+6 envelope count 2583 individual outputs present 2547 32 4 0 0
+17 envelope count 10041 individual outputs present 0 9975 66 0 0
+18 envelope count 10041 individual outputs present 0 9975 66 0 0
+22 envelope count 2579 individual outputs present 2541 36 2 0 0
+102 envelope count 2577 individual outputs present 2537 40 0 0 0
+fits with one exception
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'BeyondStrassen.Matrix.strassen_correct' does not depend on any axioms
+'BeyondStrassen.Matrix.normalize_spec' does not depend on any axioms
+'BeyondStrassen.Matrix.transport_product' depends on axioms: [propext]
+'HyperplaneWitnesses.verified' depends on axioms: [propext]
+'BeyondStrassen.Restriction.firstGateRestriction' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.lastCut' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.decode' does not depend on any axioms
+'PrivateVariables.eliminate_private' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.HardPair.lower' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.MatrixLower.unrestricted_lower' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.MatrixExact.exact_multiplicative_complexity' depends on axioms: [propext, Quot.sound]
+'PrivateVariables.eliminate_section' depends on axioms: [propext, Quot.sound]
+'PrivateVariables.peel_six' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CopyTerminal.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.CopyTerminal.pureRotate' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CopyPeel.peelMixed' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CopyPure.normalize_prefix' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CopyPure.peelPure' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CopyUpper.independent_upper' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.DirectSum.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.SevenOutputs.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.ShareUpper.batch' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ShareUpper.batch_equal_products' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ShareUpper.one_bit_upper' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.RowOracleLower.row_oracle_lower' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ShareUpperAll.off_diag_conjugate_upper' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ShareUpperAll.all_15_lines_upper' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ShareUpperAll.all_34_spaces_upper' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ShareUpperAll.census_67_subspaces' depends on axioms: [propext]
+'BeyondStrassen.ShareUpperAll.count_160_diagonal_product_pairs' depends on axioms: [propext]
+'PrivateVariables.eliminate_multi' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ShareLower.single_entry_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.ShareLower.single_entry_hyperplane_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.SingleEntryBatchLower.batch_hyperplane_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.SingleEntryBatchLower.single_entry_batch_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.SingleEntryBatchLower.all_9_single_entry_spaces_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.TwoByTwoBatchLower.theorem_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.TwoByTwoBatchLower.two_by_two_batch_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.TwoByTwoBatchLower.two_by_two_batch_upper' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.TwoByTwoBatchLower.diag_product_batch_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.TwoByTwoBatchLower.diag_product_batch_upper' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.TwoByTwoBatchLower.all_67_spaces_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.FullOracleBatchLower.zero_diag_oracle_theorem_G' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FullOracleBatchLower.zero_diag_oracle_rect_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FullOracleBatchLower.full_oracle_batch_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.FullOracleBatchLower.full_oracle_batch_upper' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FullOracleBatchLower.full_oracle_single_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FullOracleBatchLower.zero_diag_batch_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.FullOracleBatchLower.zero_diag_batch_upper' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FullOracleBatchLower.promise_192_upper' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FullOracleBatchLower.count_12_zero_diag' does not depend on any axioms
+'BeyondStrassen.FullOracleBatchLower.count_192_pairs' does not depend on any axioms
+'BeyondStrassen.GeneralSharingUpper.column_with_pregates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.GeneralSharingUpper.general_rect_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.GeneralSharingUpper.general_shared_batch_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.GeneralSharingUpper.three_by_three_upper_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.GeneralSharingUpper.three_by_three_batch_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.GeneralSharingUpper.four_by_four_upper_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.GeneralSharingUpper.four_by_four_batch_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Strassen
+replaying HyperplaneWitnesses
+replaying Restriction
+replaying PrivateVariables
+replaying HardPair
+replaying MatrixLower
+replaying MatrixExact
+replaying GuardedErasure
+replaying CopyTerminal
+replaying CopySplit
+replaying CopyIndex
+replaying CopyPeel
+replaying CopyPure
+replaying CopyUpper
+replaying DirectSum
+replaying SevenOutputs
+replaying ShareUpper
+replaying RowOracleLower
+replaying ShareUpperAll
+replaying MultiElim
+replaying ShareLowerCert
+replaying ShareLower
+replaying SingleEntryBatchLower
+replaying TwoByTwoBatchLower
+replaying FullOracleBatchLower
+replaying GeneralSharingUpper
+Verification passed.

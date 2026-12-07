@@ -1,0 +1,7 @@
+35-plane GL2xGL2 partition verified: 18+3+3+9+2=35
+O06 planes=18 rep=(a, d) syms=12 orbits=91 feasible=>=1 impossible=control degen=0 verdict=MC=6
+O03 planes=3 rep=(c, d) syms=72 orbits=29 feasible=0 impossible=29 degen=0 verdict=MC=7_unconditional
+O04 planes=3 rep=(b, d) syms=72 orbits=33 feasible=0 impossible=33 degen=0 verdict=MC=7_unconditional
+O05 planes=9 rep=(c, a+d) syms=24 orbits=61 feasible=0 impossible=61 degen=0 verdict=MC=7_unconditional
+O07 planes=2 rep=(b+c, a+b+d) syms=108 orbits=25 feasible=0 impossible=25 degen=0 verdict=MC=7_unconditional
+SUMMARY: 18/35 planes have MC=6 (O06); 17/35 planes have unconditional MC=7 (O03,O04,O05,O07).

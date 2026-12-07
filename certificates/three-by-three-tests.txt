@@ -1,0 +1,11 @@
+test_false_transport_rejected (test_three_by_three.ThreeByThreeTests.test_false_transport_rejected) ... ok
+test_inflated_bound_rejected (test_three_by_three.ThreeByThreeTests.test_inflated_bound_rejected) ... ok
+test_missing_cut_branch_rejected (test_three_by_three.ThreeByThreeTests.test_missing_cut_branch_rejected) ... ok
+test_polar_rank_matches_coefficient_rank (test_three_by_three.ThreeByThreeTests.test_polar_rank_matches_coefficient_rank) ... ok
+test_upper_all_inputs_and_corruption (test_three_by_three.ThreeByThreeTests.test_upper_all_inputs_and_corruption) ... ok
+test_valid_lower_certificate (test_three_by_three.ThreeByThreeTests.test_valid_lower_certificate) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.741s
+
+OK

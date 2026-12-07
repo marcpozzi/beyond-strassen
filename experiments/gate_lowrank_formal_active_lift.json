@@ -1,0 +1,55 @@
+{
+  "actual_four_gate_core": [
+    "w=AB",
+    "h=(A+w)(C+w)=AC(1+B)",
+    "u=(D+h)(E+h)",
+    "v=(F+h)(A+B+C+D+E+F+h)"
+  ],
+  "actual_target": "w+u+v=AB+DE+F(A+B+C+D+E+F)",
+  "core_wire_degrees": [
+    2,
+    3,
+    4,
+    4
+  ],
+  "core_quadratic_space_dimension": 2,
+  "core_rank_two_generator_dimension": 1,
+  "full_extension": "append five disjoint fresh products",
+  "full_input_dimension": 16,
+  "full_gate_count": 9,
+  "full_target_polar_rank": 16,
+  "fixed_lift_cases": [
+    {
+      "realization": "original",
+      "hyperplane_normals": [
+        5,
+        251,
+        254
+      ],
+      "restricted_degrees": [
+        4,
+        4,
+        3
+      ],
+      "quotient_polar_rank": 16
+    },
+    {
+      "realization": "one_operand_normalization",
+      "hyperplane_normals": [
+        5,
+        251,
+        254
+      ],
+      "restricted_degrees": [
+        4,
+        3,
+        4
+      ],
+      "quotient_polar_rank": 16
+    }
+  ],
+  "independent_full_inputs_checked": 65536,
+  "all_equivalent_representations_excluded": false,
+  "universal_rank16_case_excluded": false,
+  "matrix_lower18_refuted": false
+}

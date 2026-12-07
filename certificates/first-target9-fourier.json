@@ -1,0 +1,25 @@
+{
+  "statement": "A full-raw-rank k-gate port circuit with maximum Walsh magnitude at most 2^(-(k-1)) has feedback matrix rank at most two",
+  "proof_status": "Written proof; finite audits below are not the general proof and no new Lean theorem is claimed",
+  "integer_fiber_checks": 2056,
+  "exhaustive_four_gate_check": {
+    "matrices": 4096,
+    "decoder_masks_per_matrix": 5,
+    "near_flat_cases": {
+      "all_outputs": 145,
+      "one_omitted": 433
+    },
+    "near_flat_feedback_rank_histogram": {
+      "0": 5,
+      "1": 237,
+      "2": 336
+    }
+  },
+  "larger_random_check": {
+    "checked_decoder_cases": 46000,
+    "near_flat_cases": 335
+  },
+  "scope": "Applies to raw-rank18 nine-gate prefixes on rank-drop promises; does not exclude their three-gate suffixes or establish lower18",
+  "matrix_lower18_proved": false,
+  "source_sha256": "8c3e58fdcdd5012acca033d51795eddc1b0d3444e9db63c264bedc6c06e90707"
+}

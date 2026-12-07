@@ -1,0 +1,110 @@
+One hidden product can be removed from later gates on a single-product promise
+
+Scope. This proves a restricted normal form, not the unrestricted promise-13
+bound. It permits any number of parallel later AND gates and arbitrary free
+readouts, but all later operands must be affine combinations of the original
+inputs and one distinguished bottom AND. Later gates must not feed each other.
+
+Theorem. Let Omega={u*v=0} for independent linear forms u,v on F2^n. Suppose
+a circuit has a bottom gate w=a*b and later gates
+
+    G_i=(p_i+alpha_i*w)(r_i+beta_i*w),
+
+where p_i,r_i are affine input functions and alpha_i,beta_i are bits. If all
+requested output functions admit quadratic extensions from Omega, the same
+outputs on Omega have a depth-one circuit using no more AND gates.
+
+All sums below are over F2. Constants, linear terms, and changes of free
+readout coefficients cost no AND gates. Affine bottom operands can first be
+normalized to homogeneous a,b: their difference from a*b is affine and can
+be absorbed into every p_i,r_i and into the free output readouts.
+
+1. Determine the relevant coefficient space.
+
+Assume a,b independent, and set A=span(a,b), P=span(u,v). Let K consist of
+the homogeneous linear forms L for which w*L agrees with a quadratic on
+Omega. If A=P, then w is affine on Omega, so the bottom gate is already free.
+Otherwise:
+
+    K=A                 if A intersects P only in zero;
+    K=A+P               if dim(A intersect P)=1.
+
+Proof. L in A gives w*L in span(w). If L is outside A, its cubic leading
+part is the nonzero alternating 3-form a wedge b wedge L. For w*L to admit
+a quadratic extension q, the function w*L+q must vanish on Omega. In linear
+coordinates starting with u,v, its squarefree ANF has all terms divisible
+by uv and degree at most three. Consequently w*L+q=uv*H for an affine H.
+Equality of the cubic leading parts forces
+
+    span(a,b,L)=span(u,v,H).
+
+The span of the factors of a nonzero decomposable alternating 3-form is
+unique: the kernel of contraction by a vector is the common kernel of the
+three independent factors, whose annihilator is their span. Thus P must be
+contained in span(A,L). Conversely, that containment makes the two cubic
+leading parts equal for an appropriate H in span(A,L), so subtracting uv*H
+does leave a quadratic extension. This proves the displayed description of K.
+
+2. Choose one replacement for every output simultaneously.
+
+There exists a single linear d in A such that, for every L in K,
+
+    (w+d)*L belongs to Aff + span(w) on Omega.                 (1)
+
+When K=A, use d=0. Otherwise pick ell in K outside A. The construction in
+step 1 gives a quadratic extension q of w*ell depending only on the three
+linear coordinates a,b,ell. Every quadratic in those coordinates has form
+
+    q=epsilon*w+ell*d+affine,      d in span(a,b).
+
+Use that d. Every L in K has form lambda*ell+alpha*a+beta*b. The relation
+for ell, together with w*a=w*b=w and a*d,b*d in Aff+span(w), proves (1)
+for every L. The coefficient epsilon(L) is linear in L when w is nonaffine
+on Omega; uniqueness follows by reducing modulo affine functions.
+
+3. Flatten the gates.
+
+For a chosen output, expand its selected later gates. They have the form
+
+    sum G_i = sum p_i*r_i + w*L,
+
+where L is affine. Because the output and all other terms are quadratic on
+Omega, the linear part of L lies in K. Constants cause no difficulty in (1).
+Replace each later gate, once for the entire circuit, by
+
+    G'_i=(p_i+alpha_i*d)(r_i+beta_i*d).
+
+Boolean idempotency gives the exact identity
+
+    G_i+G'_i=(w+d)*(alpha_i*r_i+beta_i*p_i+alpha_i*beta_i).
+
+Summing it and applying (1), the old and new selected readouts differ only
+by an affine function and a bit times the retained bottom gate w. Adjust
+those free readouts. All new AND operands are affine input functions; the
+number of AND gates has not increased. The same d works for every output.
+
+Consequence for the present 18-variable target. A putative 12-AND promise
+circuit of this form is impossible, because the resulting depth-one circuit
+would contradict the completed-pencil half-rank sum at least 25. This does
+not exclude circuits with genuinely unrestricted later-gate feedback.
+
+Independent finite check. Run
+
+    python3 experiments/pair_promise13_countermodel_normalform.py
+
+For Omega={x0*x1=0} on six inputs, it checks all 605 nonzero first-product
+classes modulo affine functions. In every class it enumerates all 64 linear
+L, verifies K exactly, finds one common d, and checks all epsilon additivity
+identities. There are 560 classes with dim(K)=2; 30 classes with dim(K)=3
+admit d=0; the remaining 15 admit nonzero d. This verifies the small case;
+the preceding argument proves the general theorem.
+
+A distinct proposal is false. For two promises st=0 and (s+t)z=0, the
+quadratic sz vanishes identically, so its promised cost is zero. Nevertheless
+all four completions sz+c*st+d*(s+t)z have polar rank two. Thus adding only
+constant multiples of the two defining products does not capture the full
+quadratic vanishing ideal. The checker also verifies this counterexample.
+
+Lean scope. PairPromiseSingleHiddenIdentity.lean certifies the gate-swap,
+summed-swap and conditional readout identities only. It does not formalize
+the alternating-form argument, the classification of K, or promise-13.

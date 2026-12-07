@@ -1,0 +1,225 @@
+Excluding full-output nine-gate rank-drop stars
+
+Status: written mathematical proof, independently audited in the team;
+not yet an end-to-end Lean theorem. This excludes the raw-rank18,
+rank-drop-promise case when the first scalar decoder uses all nine paid
+outputs. It does not cover every omitted-output pattern, every promise,
+or every first-target position. No unconditional lower18 is claimed.
+
+The new Fourier theorem in first_target9_fourier.txt implies that such a
+prefix has a feedback graph which is a star, possibly with one edge into
+its center. We now exclude a genuine incoming-and-outgoing star, then
+exclude a three-gate suffix after an ordinary forward star.
+
+All changes of coordinates below are invertible affine changes. Thus
+quadratic polar ranks are unchanged, and affine corrections in decoders
+are free. Work with the existing pair q,g whose three nonzero pencil
+members have nondegenerate rank18 polars.
+
+1. A genuine incoming star cannot compute the first nondegenerate target
+
+Let the parent gate be w=ab. The center references only w. An affine
+change within its independent pair of raw operands puts it in the form
+
+  V=c(d+ab).
+
+For example, (r+w)(s+w)=c(s+w) with c=r+s+1, because rs=cs.
+The outgoing leaf gates have sum equal to their original independent
+pair products plus V*e, where e is a nonconstant affine linear form in
+leaf raw operands. These leaf operands are disjoint from a,b,c,d, so
+its homogeneous part is independent of those four. Since every gate
+appears in the scalar output, the output, up to an affine term, is
+
+  C=Qrest+ab+c(d+ab)(1+e).                                   (1)
+
+Here Qrest sums the raw products of all gates except parent and center.
+The five affine coordinates a,b,c,d,e are independent.
+
+Suppose C agrees with a nondegenerate quadratic q on p=0, where p is a
+product of two affine forms with independent homogeneous parts. The
+highest-degree part of C+q is the decomposable quartic a*b*c*e.
+A linear normal of a hyperplane on which this polynomial vanishes must
+be a factor of that quartic in the associated exterior algebra. Its
+factor space is span(a,b,c,e). Consequently both promise normals lie in
+that space, and p is independent of d.
+
+Differentiate C+q in direction d. The result is c(1+e)+an affine function,
+and vanishes on p=0. Every quadratic vanishing on that promise is a
+constant multiple of p. Its quadratic part is c*e, so the multiple is1
+and the promise-normal plane must be span(c,e). In particular p is
+independent of a,b.
+
+Now differentiate in both a and b. If theta is the ab coefficient of q,
+the result is
+
+  1+c+c*e+theta.
+
+Again it vanishes on p=0 and its quadratic part is c*e, so it equals p.
+An independent affine product on the two coordinates c,e has weight1
+among the four inputs. The expression above has weight1 only when
+theta=1. Thus
+
+  p=c(1+e).
+
+On this promise the V(1+e) term in (1) vanishes. Hence q agrees with the
+quadratic Qrest+ab. Quadratic gluing gives
+
+  q=Qrest+ab+delta*p.
+
+Both sides on the right are independent of d, contradicting rank18 of q.
+Therefore a star with both an incoming and an outgoing edge is impossible.
+A star with only one incoming edge can simply be viewed as a forward fan
+centered at the earlier gate.
+
+The exterior-factor fact used here follows directly by taking a putative
+normal u as one coordinate. A polynomial vanishing on u=0 has every ANF
+monomial divisible by u; its highest homogeneous part is divisible by u
+in the square-zero associated graded algebra. For a nonzero decomposable
+d-form, its linear factor space is exactly its d-dimensional support.
+
+2. Normal form for an ordinary forward star
+
+Let w=ab be its center. The other eight gates use independent raw operand
+pairs (x_i,y_i); each has output
+
+  W_i=x_i*y_i + ab*L_i,
+
+where L_i is affine linear in its own pair, or zero. Their first-target
+readout is, up to an affine decoder,
+
+  C=Qrest+ab+ab*c,   Qrest=sum_(i=1..8) x_i*y_i, c=sum_i L_i.  (2)
+
+If c is constant, all wires are quadratic and the existing quadratic-
+oracle extraction already excludes a three-gate finish. Otherwise c is
+an independent affine coordinate among the sixteen private coordinates.
+
+Put S=C+q. Its cubic part is abc. Because S vanishes on p=0, the two
+promise normals and the one remaining cubic factor span(a,b,c).
+Thus S depends only on these three coordinates. It is supported on the
+two-point excluded affine line. Since S has degree3, it is the indicator
+of exactly one of those two points; an indicator of both would be p and
+have degree2.
+
+Write q=Qrest+ab+R(a,b,c) after the free affine decoder is removed.
+Full rank of q forces the ab coefficient of R to be zero: Qrest is
+nondegenerate on the other sixteen directions, and its coupling to a,b
+through c has zero alternating Schur complement. If that coefficient
+were1, both central directions would have zero residual alternating
+pairing and q would be singular.
+
+The ab coefficient of a point indicator is zero exactly when that point
+has c=1. Consequently for some lambda,mu in F2,
+
+  q=Qrest+ab+mu*a*c+lambda*b*c+lambda*mu*c,
+  S=c(a+lambda)(b+mu).                                      (3)
+
+All displayed affine terms may be absorbed by free output corrections.
+The rank-drop condition rank(q+p)=16 says that the promise-normal plane
+projects isomorphically onto span(a,b), because the dual polar restricted
+to span(a,b,c) pairs only a,b. Every rank-drop promise whose excluded line
+contains the support point of S therefore has, after choosing its two
+factors, the form
+
+  p=(a+(lambda+eta)c+eta)(b+(mu+theta)c+theta),                (4)
+
+for eta,theta in F2. The constants in (4) matter: equating slopes with
+lambda,mu without carrying the constants would lose valid cases.
+
+3. Nonzero c-slope: eliminate one input and use the rank sum
+
+Suppose lambda+eta=1. Restrict a=eta. The center w=eta*b is now affine,
+and each of the other eight gates is a product of affine original-input
+forms. The promise becomes
+
+  p'=c(b+(mu+theta)c+theta),
+
+an independent affine-product promise on seventeen variables. The full
+readout (2) becomes a quadratic whose polar is Qrest+eta*b*c. It has
+rank16, since its principal block on the sixteen private coordinates is
+nondegenerate and an alternating form on seventeen variables has rank
+at most16. Call it Qprefix.
+
+The original first target q restricted to this hyperplane has rank16,
+as do g and q+g, because all three original polars are nondegenerate.
+Equations (2)-(4) give
+
+  Qprefix=q|_(a=eta)+p'.
+
+Assume three further unrestricted AND gates compute g on the restricted
+promise. Since all eight initially free products are now quadratic, the
+scalar quadratic-oracle extraction replaces that suffix by three affine
+products. This yields a depth-one eleven-product pair circuit.
+
+Its coherent completions have first member Qprefix, rank16, with
+completion bit1. One of the other two pencil members must have completion
+bit0 and therefore rank16; the other has rank at least14. Thus
+
+  46 <= sum of the three completed ranks <= 4*11 =44,
+
+a contradiction. If mu+theta=1 instead, restrict b=theta and repeat.
+This covers every promise in (4) with at least one nonzero c-slope.
+
+4. Zero c-slopes: three equal-size fibers and a correlation equality
+
+It remains to consider eta=lambda, theta=mu, so p=(a+lambda)(b+mu).
+The promise consists of three full fibers of the sixteen other variables
+z=(x_1,y_1,...,x_8,y_8). The center value ab is constant on each fiber.
+
+An arbitrary affine decoder F from the prefix, with arbitrary free input
+corrections, restricts on a fiber to a quadratic with private quadratic
+part
+
+  R_I=sum_(i in I) x_i*y_i,
+
+and private linear part of the form ell0+ab*M_I. Let s=|I|. The target g
+on these fibers has common private quadratic part g0 and private linear
+parts a*g_a+b*g_b plus a fixed term. Thus g+F has a common polar
+
+  H=g0+R_I
+
+on all three fibers. Since restriction to a codimension-two affine space
+can lower an alternating rank by at most four,
+
+  rank(g0)>=14,  rank(g0+Qrest)>=14.
+
+Consequently
+
+  rank(H)>=max(14-2s, 14-(16-2s))=max(14-2s,2s-2)>=6.         (5)
+
+If a three-gate suffix exists, reverse phase expansion supplies some
+initially free F with |E_Omega chi_(g+F)|>=1/8. Each fiber bias has magnitude
+at most 2^(-rank(H)/2). By (5), their equally weighted average can reach
+1/8 only if rank(H)=6, s=4, and every one of the three fiber biases has
+magnitude exactly1/8 with the same sign.
+
+A quadratic bias is nonzero only when its affine linear part belongs to
+the image D(H) of its polar map (equivalently after fixing any one affine
+part yielding nonzero bias, differences lie in D(H)). The differences of
+the linear parts at the three allowed central cells therefore give
+
+  span(g_a,g_b) modulo D(H) has dimension at most one.
+
+Indeed, those three cells are affinely independent in F2^2, and their only
+additional varying private-linear term is the scalar ab times the single
+form M_I. Solving the two difference equations expresses both g_a and g_b
+modulo D(H) as multiples of M_I.
+
+The full quadratic g+R_I extends H by the two central coordinates a,b.
+A rank-six alternating block plus two coordinates whose cross forms span
+at most one dimension modulo its image has rank at most eight. To see
+this, remove the image components by basis changes; if the remaining
+cross rank is one, it supplies one alternating pair and leaves only a
+one-dimensional central kernel, which contributes no further alternating
+rank. If the cross rank is zero, the central2x2 alternating block itself
+has rank at most two.
+
+Therefore
+
+  rank(g) <= rank(R_I)+rank(g+R_I) <= 8+8=16,
+
+contradicting rank(g)=18. This excludes the final affine-promise cases.
+
+Conclusion: in the rank-drop/raw-rank18 setting, a nine-gate prefix whose
+first-target decoder uses all nine gate outputs cannot occur in a twelve-
+gate pair circuit. The remaining omitted-output patterns require separate
+work; the foregoing does not license replacing arbitrary prefixes by fans.

@@ -1,0 +1,60 @@
+Raw-increment reduction for a surplus-one nonsingular scalar prefix
+
+Scope: a written structural reduction, not an exclusion of every nine-gate
+prefix and not a Lean theorem.
+
+Let k paid AND gates compute a nonsingular quadratic q on 2k-2 raw input
+directions, with free affine input/output corrections. Fix one operand
+representation by raw affine forms and earlier paid wires. Let d_i be the
+increase of the span of raw homogeneous operand forms at gate i. Each d_i
+is 0, 1, or 2 and the sum is 2k-2. Hence the increment pattern has either
+one zero and all remaining increments two, or two ones and all remaining
+increments two.
+
+A final gate with d_k=2 is rigid. Choose the two genuinely fresh raw
+coordinates x,y as its raw operand parts modulo the old span. All earlier
+paid signals depend only on old coordinates z. After an invertible change
+of x,y and affine output adjustment, the gate and scalar decoder are
+
+  w=(x+u(z))(y+v(z)),     q=r(z)+w+affine(z,x,y).
+
+Its coefficient in the decoder is one, because otherwise q would be
+supported in at most 2k-4 directions modulo affine terms and could not have
+polar rank 2k-2. The derivatives in x and y recover y+v(z) and x+u(z),
+modulo constants. Since q is quadratic, both derivatives are affine;
+therefore u and v are affine functions of z, despite having initially
+arbitrary old-wire expressions.
+
+Thus w is a raw-affine product. The scalar q+w=r(z)+affine is quadratic
+on the old 2k-4 directions. Its rank is exactly 2k-4: shifting x by u(z)
+and y by v(z) is now an invertible affine coordinate change, in which
+q=(x+u)(y+v)+r(z)+affine is an orthogonal rank-two summand plus r. The
+original q is nonsingular, so r is nonsingular on the old directions.
+
+Removing this last product therefore leaves a (k-1)-gate, rank-(2k-4)
+surplus-one scalar prefix with every old paid signal retained. Repeating
+this argument strips every trailing two-fresh-direction gate until the
+last raw-deficient gate. It does not allow deleting or forgetting retained
+signals used by the eventual second-output suffix.
+
+Two terminal shapes remain:
+
+* One zero increment: the critical core's last gate adds no raw direction;
+  every earlier gate introduces two independent raw directions. This is
+  the independent-first-pairs chart examined by earlier finite audits.
+
+* Two one increments: the critical core's last gate adds one raw direction
+  t. Normalize it as (t+u(z))*v(z). The scalar output's derivative in t
+  forces v(z) to be affine, but u(z) and the old scalar decoder r(z) can
+  remain nonlinear. The remaining condition is r+u*v=q(z,0), a quadratic.
+  That condition is not a no-feedback theorem.
+
+For the second shape, the whole scalar target is nonsingular on an even
+number of coordinates; q(z,0) on the old odd-dimensional raw quotient has
+polar rank two less. This follows from restriction of a nonsingular
+alternating form to a hyperplane. It does not force the one-variable
+coefficient v to belong to any already-available optimal quadratic span.
+
+The reduction may be useful for induction or a terminal-shape analysis.
+It is not a proof that either terminal shape has a bounded-depth affine
+decision tree, and does not resolve the full rank-sixteen case.

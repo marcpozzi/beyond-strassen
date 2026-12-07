@@ -1,0 +1,6 @@
+O09_POLAR_1STEP syms=2592 forms=32767 orbits=140 (left=12,right=5,mixed=123) base_dp=13 orb_hist=12:127,13:13 form_hist=12:32255,13:512
+O09_SEEDED_HP_DP full=13 hist=12:237,13:18 by_rank=(0,1)=13:18,(0,2)=12:12,(1,1)=12:81,(1,2)=12:108,(2,2)=12:36
+O07_S3_POLAR_1STEP forms=16383 orbits=19 base_unseeded=10 base_seeded=10 seeded_hp=9:54,10:9 step1_orb_hist=9:12,10:7 step1_form_hist=9:2235,10:14148
+O05_S3_POLAR_1STEP forms=16383 orbits=116 base_unseeded=10 base_seeded=11 seeded_hp=10:63 step1_orb_hist=9:37,10:79 step1_form_hist=9:5966,10:10417
+O07_S2_ORACLE_1STEP forms=1023 base_raw=7 base_oracle=6 step1_oracle_hist=5:78,6:945
+O05_S2_ORACLE_1STEP forms=1023 base_raw=7 base_oracle=6 step1_oracle_hist=5:394,6:629

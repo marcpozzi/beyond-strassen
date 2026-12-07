@@ -1,0 +1,101 @@
+Counterexample to the proposed surplus-one scalar dichotomy
+
+This refutes the following proposed structural reduction, not the matrix
+lower bound or the promise lower bound:
+
+For a nine-AND circuit computing a rank-sixteen quadratic, either
+(A) all original signals can be preserved by eight quadratic gates followed
+    by one arbitrary gate; or
+(B) one affine hyperplane makes every original signal quadratic and allows
+    all of them to be preserved using at most seven AND gates.
+
+Both alternatives fail for this circuit. Start on four independent bits
+a,b,c,d with three paid products:
+
+    w = b*d,
+    h = c*(a+w),
+    l = (b+c)*(a+d+w+1).
+
+Then, as an identity of Boolean functions,
+
+    h = a*c+b*c*d,
+    l = a*c+b*c*d+a*b+c*d+b+c,
+    f = a*b+c*d = h+l+b+c.
+
+Append six products z0*z1, z2*z3, ..., z10*z11 on twelve independent fresh
+bits. The resulting circuit has nine gates, raw-input rank sixteen, and
+computes the nonsingular quadratic
+
+    F = f + z0*z1 + z2*z3 + ... + z10*z11.
+
+1. Failure of (A)
+
+The final paid-signal space modulo raw affine functions has dimension nine.
+Its quadratic subspace is the eight-dimensional span of
+
+    w, f, z0*z1, z2*z3, ..., z10*z11.
+
+Both f and f+w have polar rank four on the a,b,c,d block. The only rank-two
+elements of this entire quadratic space are w and the six separate fresh
+products. They span dimension seven, not eight. Adding any fresh product
+to f or f+w cannot reduce rank, because the blocks are disjoint.
+
+Any replacement with at most nine gates preserving all original signals
+must have the same nine-dimensional signal space modulo affine functions.
+It cannot introduce a new independent signal outside that space.
+
+In a replacement of type (A), the final nonquadratic gate cannot occur in
+the decoder for the quadratic target F. Thus F is already available after
+the first eight gates. A rank-sixteen quadratic computed by eight gates
+attains the scalar correlation bound exactly; the maximum-equality theorem
+forces a no-feedback realization preserving all eight prefix signals.
+(This is the general saturation theorem already developed in
+FirstTargetReverseSemantics, with initial full-cube correlation 2^8.)
+Consequently those eight independent quadratic signals would have a basis
+of rank-two products in the final quadratic space, which has only seven
+independent rank-two elements. Contradiction.
+
+For the literal stronger condition that the first eight gates are raw-affine
+products, the same contradiction is immediate without saturation.
+
+2. Failure of (B)
+
+The degree-three part of h is b*c*d. An affine hyperplane L=constant can
+make h quadratic only if the homogeneous normal L lies in span(b,c,d).
+Indeed restriction kills that top-degree form exactly when L divides it
+in the square-free graded algebra; L wedge (b*c*d)=0 if and only if L lies
+in that three-dimensional span. A coefficient on any fresh variable or a
+would leave a distinct nonzero degree-four exterior monomial.
+
+There are therefore seven possible normal directions and two constants.
+For L in {b,c,b+c,d,b+d}, either constant leaves a two-dimensional paid
+signal span modulo affine functions on the old four-variable block.
+For L in {c+d,b+c+d}, either constant leaves dimension three.
+These are exact substitutions in the three displayed gate polynomials.
+
+The six fresh products remain independent because L uses only b,c,d.
+Every hyperplane making all signals quadratic therefore leaves nonlinear
+signal dimension at least 2+6=8. A seven-gate circuit supplies at most seven
+independent nonlinear signal classes, regardless of the gate degrees or
+feedback. Thus no such hyperplane can satisfy (B).
+
+3. Structural lesson
+
+This example is a forward fan with a central product and two leaves, but
+there is no separate closing gate. The two leaf coefficients of w are c
+and b+c. Their sum b lies in the central operand plane, so the nonlinear
+term w*b collapses to the quadratic w by Boolean idempotence. Cutting the
+central product makes it free but saves only one gate, not two.
+
+4. Checks and scope
+
+experiments/gate_lowrank_formal_surplus_counterexample.py reconstructs the
+gate polynomials, exhausts all 512 paid decoder masks, checks all fourteen
+possible affine hyperplanes, and independently evaluates the actual
+nine-gate circuit on all 65536 full inputs. It checks rank-sixteen target,
+raw rank sixteen, final signal dimension nine, quadratic-space dimension
+eight, rank-two-generator dimension seven, and minimum restricted signal
+dimension eight. Its JSON receipt records all fourteen hyperplane ranks.
+
+No two-output circuit is constructed. No lower bound is disproved. The
+counterexample only blocks the proposed surplus-one normalization route.

@@ -1,0 +1,143 @@
+Full-cube eleven-gate exclusion: first target at ten with seventeen raw directions
+
+STATUS. Written mathematical exclusion using the newly completed written
+nine-gate scalar classification. NonlinearDummyFiber.lean separately checks
+the exact nonlinear-fiber deletion and correlation-transfer algebra. The
+coordinate/rank and nine-scalar classification bridges are not all Lean
+formalized. This does not settle first-target-ten prefixes of raw rank16,
+nor the full original twelve-gate promise problem.
+
+THEOREM. Let f,g be quadratic functions on a seventeen-dimensional affine
+cube. Suppose f,g,f+g have polar rank16, and their three nonzero radical
+vectors e_f,e_g,e_(f+g) are linearly independent. Then no eleven-gate circuit
+can have f first available after ten gates whose raw operand span has rank17,
+and compute the pair with the remaining gate.
+
+Every hyperplane restriction of the original eighteen-variable F8 pencil
+has the required independent radical triple. Thus this excludes the stated
+case of the full-cube eleven-gate problem arising in the late-target work.
+
+1. Choose a section which preserves both other scalar ranks
+
+The radical of each polar is a line. Independence supplies a homogeneous
+linear coordinate t such that
+
+  t(e_f)=t(e_g)=t(e_(f+g))=1.
+
+Choose sixteen complementary coordinates z invariant under translation by
+e_f. Replace f by f+kappa*t if necessary, where kappa is its constant
+derivative in direction e_f. This is a free affine output correction and
+does not change any polar or first-target availability. The normalized
+first target is now literally f(z), independent of t, and is nonsingular
+on the sixteen z coordinates.
+
+Put g0(z)=g(z,0). A rank16 alternating form on seventeen dimensions stays
+rank16 when restricted to a hyperplane not containing its radical. Since
+t is nonzero on both other radicals, g0 and g0+f are nonsingular rank16.
+Moreover
+
+  g(z,t)=g0(z)+t*ell(z),
+
+where ell is affine. No assumption about its constant part is needed.
+
+2. Delete the first dummy-coordinate gate on two nonlinear graphs
+
+Because the ten-gate prefix has raw rank17, some operand uses t. Choose
+the earliest such gate. All earlier paid signals are functions of z only.
+After swapping operands, or using (t+a)(t+b)=(t+a)(1+a+b), this gate is
+
+  w=(t+u(z))*v(z),
+
+where u,v are free affine decoders of the signals available BEFORE this
+gate. They can be arbitrarily nonlinear functions of z.
+
+For delta=0,1 substitute
+
+  t=u(z)+delta.                                               (2.1)
+
+The gate becomes delta*v(z), already free. Delete it and replace every
+later occurrence of t by u+delta. This gives an actual nine-gate program
+on z, with no new oracle: u was available before the deleted gate and all
+earlier wires are unchanged. Every later gate and every original prefix
+decoder is preserved on the graph (2.1). In particular each rewritten
+program computes the same nonsingular quadratic f(z), and u is retained
+in both available signal families.
+
+The two graphs are disjoint and partition the entire seventeen-cube. Each
+contains precisely one point over each z, hence has size2^16. There is no
+distribution distortion despite u being nonlinear.
+
+3. Uniform nine-gate decoder bound on both graphs
+
+For an arbitrary nine-gate program computing a nonsingular rank16 scalar
+f on sixteen coordinates, and quadratic g0 with all three ranks16, every
+available affine decoder has absolute normalized correlation at most1/8
+with g0. Here is the exact input from the scalar classification.
+
+If f appears after eight gates, saturation makes those gates a quadratic
+prefix with a full-sum eight-product decoder. The selected/complementary
+subset calculation gives error rank at least8, hence correlation at most
+1/16. A ninth unrestricted gate can multiply the bound by at most2.
+
+If f first appears after nine gates, the written scalar classification
+supplies decoder-preserving affine pieces with full-sum reference products
+and (codimension,product count)
+
+  (d,b)=(0,9), (1,8), or (2,6).
+
+For any available decoder a, let R=g0+a on a piece. Its complementary
+reference subset represents the same R against f+g0. Therefore
+
+  32-4d <= rank(g0|piece)+rank((f+g0)|piece)
+          <= 2*rank(R)+2b.
+
+This gives rank(R)>=8 for (0,9), and rank(R)>=6 for the other two cases,
+using evenness. Each piece contributes at most its size divided by8.
+The pieces partition the full cube, so every complete decoder has the
+same global bound. First appearance before eight is impossible by the
+scalar rank lower bound. These statements also cover affine corrections.
+
+4. The nonlinear graph shift costs only one additional product
+
+On graph (2.1), the second target is
+
+  g0(z)+u(z)*ell(z)+delta*ell(z).
+
+Every original ten-prefix decoder A pulls back to a free decoder A_delta
+of its rewritten nine-gate program. Both u and ell are free there. Add
+the one auxiliary product u*ell. The unrestricted one-gate correlation
+inequality multiplies the Section3 bound by at most2. Since delta*ell is
+affine, it follows that
+
+  |sum_z (-1)^(g0+u*ell+delta*ell+A_delta)| <= 2^16/4.
+
+Sum over the two graphs. Every decoder after the original ten gates has
+correlation with g of magnitude at most2^17/4. Its single remaining AND
+gate can raise this by at most2, still leaving at most2^17/2<2^17.
+Exact computation of g requires correlation2^17. Contradiction.
+
+5. Why the original F8 hyperplane pair has independent radicals
+
+Write the ambient nonsingular forms as F and G=F*T, where the minimal
+polynomial of T is irreducible of degree3. For a nonzero hyperplane normal
+a, put e=F^(-1)a. The radical vectors of the three restrictions are
+
+  e, T^(-1)e, (1+T)^(-1)e.
+
+Each lies in the hyperplane by alternation. If a binary linear relation
+with coefficients A,B,C held among them, multiplication by T*(1+T)
+would give
+
+  [A*T^2+(A+B+C)*T+B]*e=0.
+
+Every nonzero polynomial of degree at most2 in T is invertible, because
+the minimal polynomial has degree3 and is irreducible. Thus all polynomial
+coefficients vanish, forcing A=B=C=0. This proves the radical independence
+without enumerating hyperplanes.
+
+REMAINING CASE. In the full-cube eleven-gate problem, first-target-eight
+and first-target-nine cases are already excluded by scalar saturation and
+the nine-gate classification with the stronger full-cube rank bounds.
+The present theorem removes first-target-ten/raw17. First-target-ten/raw16
+remains. The original promise problem also has additional cases; no full
+pair13, pair14, or matrix18 conclusion is asserted here.

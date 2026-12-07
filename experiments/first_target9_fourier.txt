@@ -1,0 +1,196 @@
+Nine-gate first-target rigidity on rank-drop promises
+
+Status: new rigorous necessary conditions, not a completed twelve-gate
+exclusion. The integer energy/finite-sum part is checked in Lean in
+FirstTargetNineSpectrum.lean. Fourier-coordinate translations and the
+feedback classification below are written mathematical proofs, audited by
+exact finite computations. No claim of an unconditional lower18 is made.
+
+1. The Fourier lattice of an unrestricted circuit
+
+Let C:F2^n->F2 be computed with k paid AND gates from affine input signals,
+with arbitrary feedback and a final affine decoder. Repeatedly use
+
+  2 chi_(b+uv) = chi_b + chi_(b+u) + chi_(b+v) - chi_(b+u+v).
+
+This expresses chi_C as a linear combination of affine characters with
+coefficients in 2^(-k) Z. Consequently
+
+  2^k * Walsh(C)(beta) is an integer for every beta.            (1)
+
+Walsh is normalized by 2^(-n). This uses no raw-rank, degree, or feedback
+restriction. Constants and an affine final decoder only translate/sign the
+Fourier coefficients, so do not alter the assertion.
+
+2. A rank-drop promise forces near-flat spectrum
+
+Let n=2k, q a nondegenerate quadratic, and p=u*v for independent linear
+forms. Suppose rank(q+p)=2k-2 and C=q on Omega={p=0}. Affine promise forms
+can first be translated to make u,v linear; affine target corrections do
+not affect the argument. Suppose (1) holds.
+
+For every frequency coset beta+span(u,v), let
+
+  c_i = 2^k Walsh(C)(beta+i),
+  q_i = 2^k Walsh(q)(beta+i),  i=0,u,v,u+v.
+
+The q_i are +/-1. Since chi_C-chi_q is supported on u=v=1, its four Fourier
+coefficients have signs r=(1,-1,-1,1). Thus c_i=q_i+s*r_i for an integer s.
+The rank-drop condition is equivalent to B_(q-dual)(u,v)=1. Hence the product
+of the four q_i is -1. Multiplying c_i and q_i by r_i preserves this product.
+After reordering and, if necessary, a simultaneous sign flip, the four
+coefficients therefore have the form
+
+  (s+1,s+1,s+1,s-1), with s an integer.
+
+Their squared norm is
+
+  E(s)=3(s+1)^2+(s-1)^2 = 4+4*s*(s+1) >=4.                    (2)
+
+Equality holds exactly for s=0 or s=-1. Parseval says the total squared
+norm of all c_i is 2^(2k). There are 2^(2k-2) cosets, so their minimum
+energies already sum to that total. Equality therefore holds in EVERY
+coset. The possible patterns, up to the signs/reordering above, are
+
+  (1,1,1,-1) or (0,0,0,-2).
+
+In particular every Walsh coefficient of C belongs to
+
+  {0, +/-2^(-k), +/-2^(-(k-1))}.                              (3)
+
+This applies to ANY nine-gate prefix for the actual rank18 target on a
+promise whose quadratic completion has rank16, regardless of whether its
+raw operand span has dimension16,17,or18. The statement alone is not a
+classification of the circuit's internal wires.
+
+FirstTargetNineSpectrum.integer_spectrum_rigidity formally proves the
+integer energy and finite-Parseval-sum implication. The module deliberately
+does not assert the still-unformalized Fourier-coordinate/circuit bridge.
+
+3. Equivalent fourth-fiber statement
+
+In suitable linear coordinates, after subtracting an affine term,
+q(u,v,z)=u*v+q0(z), with q0 nondegenerate on2k-2 variables. The agreement
+condition makes C equal q0 on the three allowed (u,v) fibers. Write H(z)
+for its unrestricted fourth fiber C(1,1,z).
+
+For a z-frequency alpha, let a=2^(k-1)*Walsh(q0)(alpha), so a=+/-1, and
+T=2^(k-1)*Walsh(H)(alpha). The four scaled coefficients 2^k*Walsh(C) are
+
+  (3a+T)/2 at uv-frequency00, and +/- (T-a)/2 at the other three.
+
+Integrality makes T an odd integer. Parseval for H says the mean of T^2
+is1, so every T is+/-1. Therefore H itself is bent on2k-2 variables.
+For k=9, every nine-gate extension on a rank-drop promise has a bent
+sixteen-variable fourth fiber. This can include nonquadratic bent fibers;
+no quadraticity of intermediate wires or fourth fiber is claimed.
+
+4. Full raw rank turns the spectrum bound into rank(N)<=2
+
+Now suppose the raw operand forms of the k-gate circuit are independent,
+so n=2k. Use raw input coordinates to write the actual operand ports as
+
+  t = x + N D(t) + c,  D_i(t)=t_(2i)*t_(2i+1).
+
+The two rows of N belonging to gate i use only columns j<i. Write the
+final decoder as affine(x)+gamma*D(t). At Fourier frequency a, shifted
+by the affine decoder, the Gauss product formula gives either zero or
+
+  +/-2^(-wt(b)), where b=gamma+aN.                            (4)
+
+The term is nonzero exactly when every active port pair a_i != (0,0)
+has b_i=1. Equation (3) therefore implies
+
+  wt(gamma+aN)>=k-1 for every such admissible a.               (5)
+
+Taking a=0 gives wt(gamma)>=k-1. There are just two cases.
+
+4a. The decoder uses every gate output: gamma=all ones.
+
+Activate a single port of gate i. It is admissible because all feedback
+is to earlier gates. Its row of N can have weight at most one, or it
+would turn off at least two b bits. Activate both ports of the same gate:
+the XOR of the two rows must also have weight at most one. Thus the two
+rows are zero or the SAME unit vector e_j. Each gate has at most one
+feedback source.
+
+Consider two feedback edges j->i and l->m with four distinct endpoints.
+Activate the corresponding ports at i,m. This turns off j,l while keeping
+i,m on, so the Gauss term is nonzero and has weight k-2, contradicting (5).
+Thus every pair of feedback edges intersects. A pairwise-intersecting
+simple graph is a star or a triangle. A triangle is impossible: its latest
+vertex would have two distinct feedback sources. Hence all feedback edges
+share one center. At most one edge enters that center; any other edges
+leave it. Only the center and possibly its one predecessor appear as
+feedback sources, proving rank(N)<=2.
+
+Conversely this star condition ensures (5): to turn off both possible
+sources one must activate the center while turning its b bit off, which
+makes the Gauss term zero. Thus the star characterization in this all-
+outputs case is exact, not just necessary.
+
+4b. The decoder omits exactly one gate output w.
+
+Here gamma has its unique zero at w. Single-gate frequency tests show:
+
+* Every row belonging to a gate i<w is zero. Any nonzero such row would
+  turn off another bit while leaving w off.
+* For i>w, every nonzero vector in the span of its two rows is e_w or
+  e_w+e_j for a single j<i, j!=w. Indeed, a valid single-gate test must
+  either leave all bits unchanged or turn on w and turn off at most one
+  other bit. Two distinct nonzero vectors of this allowed form have an
+  XOR outside the allowed set. The two rows are therefore dependent.
+
+Assign each nonzero later gate a parent label j; label -1 denotes e_w.
+For two later gates i,m with distinct parent labels p,q, activate both.
+The e_w contributions cancel and w remains off. The term turns off at
+least one more bit. It can avoid violating (5) only by becoming zero,
+which requires p=m or q=i.
+
+There are at most two distinct parent labels. To see this, order three
+hypothetical labels p<q<r and choose targets i,j,l respectively. Since
+j>q>p, the pair (i,j) forces i=q. The pair (i,l) similarly forces i=r,
+a contradiction. If two labels p<q occur, every gate with label p must
+be gate q itself. In particular q>w.
+
+If some later parent j>w occurs, activate that gate alone. This turns
+w on and leaves a hole at j>w. At w, any nonzero choice of either row
+would turn off an additional bit below w, so (5) forces BOTH rows of w
+to vanish.
+
+If exactly one later parent j<w occurs, activate one gate with that
+parent. At w the allowed row-span vectors are 0,e_j,e_j+e_l. Their span
+can have dimension at most one, by the same XOR argument. If the only
+parent label is -1, the allowed row-span vectors at w have weight at most
+one, again giving dimension at most one. If no later gate has feedback,
+only the two rows of gate w can be nonzero, so their rank is at most two.
+
+Consequently: two distinct later labels contribute row-rank at most two
+and force the rows at w to vanish; one later label contributes at most
+one, and w contributes at most one; no later label leaves just two rows.
+In every case rank(N)<=2.
+
+5. Exact application and outstanding gap
+
+For a nine-gate first-target prefix on18 inputs with a rank-drop promise:
+
+* Raw rank16 or17: the prior section/gluing argument forces its complete
+  output to be the global quadratic q+p. Its intermediate signals remain
+  unrestricted; a quadratic output is not a quadratic-wire theorem.
+* Raw rank18: the whole feedback matrix has rank at most two, with the
+  explicit structures above. This is a new restriction on arbitrary
+  interacting prefixes, including the omitted-output case.
+
+The remaining three gates may still exploit the nonquadratic prefix
+signals. No argument here rules that out. Rank-preserving promises are
+also not covered by the new near-flat bound: their dual sign patterns
+have even parity, and the local minimum-energy argument changes.
+
+Finite audit:
+  python3 experiments/first_target9_fourier.py
+
+It exhausts all4096 strictly triangular feedback matrices for k=4 and
+all five relevant output masks. All578 near-flat cases satisfy the
+classification/rank bound. It additionally checks46000 decoder cases
+for random k=5,6,9 matrices. These are audits of the written general
+proof, not a finite proof of the eighteen-variable circuit exclusion.

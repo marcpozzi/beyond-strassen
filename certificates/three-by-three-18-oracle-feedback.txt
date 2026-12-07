@@ -1,0 +1,5 @@
+positive_control_2x3=64 positive_control_3x3=512
+prefixes=18600 scalar_universal=42 enough_states=18 final_candidates=51408 universal_four_gate=0
+valid_states_hist=8:24,32:12,64:6,
+maximum_coverage=32 coverage_hist=0:20508,1:4224,2:2496,4:6216,6:1344,7:4224,8:9192,9:192,10:192,12:48,14:864,15:240,16:1626,32:42,
+complete=1 seconds=0.102377

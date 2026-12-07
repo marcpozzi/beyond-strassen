@@ -1,0 +1,79 @@
+# Unconditional 18 <= MC_AND(<3,3,3>) <= 21 Pure-Kernel Replay Receipt
+lean_version: Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+modules_verified: 23
+
+## Exported Theorem Axioms
+'BeyondStrassen.OptimalQuadraticPairLower.optimal_scalar_saturation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.OptimalQuadraticPairLower.gauss_sum_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.OptimalQuadraticPairLower.nonsingular_pair_lower_r_plus_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.OptimalQuadraticPairLower.pair_123_174_lower11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.ThreeByThreeUnconditional18.three_by_three_lower18_of_pair11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.ThreeByThreeUnconditional18.three_by_three_unconditional_lower18_bits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.ThreeByThreeUnconditional18.three_by_three_unconditional_lower18' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.ThreeByThreeUnconditional18.three_by_three_unconditional_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+## leanchecker -v Replay Log
+replaying Restriction
+replaying PrivateVariables
+replaying Strassen
+replaying GuardedErasure
+replaying HardPair
+replaying CompatibleGlobalDualNorm
+replaying ThreeByThreeLowerCore
+replaying MatrixLower
+replaying ThreeByThreeLowerModel
+replaying CopyTerminal
+replaying MatrixExact
+replaying ThreeByThreeLowerReduction
+replaying ThreeByThreeLowerDecode
+replaying ThreeByThreeLowerElimination
+replaying ThreeByThreeLowerSymmetry
+replaying CopyUpper
+replaying OptimalQuadraticPairLower
+replaying ThreeByThreeLowerCertificate
+replaying GeneralSharingUpper
+replaying ThreeByThreeUnconditional18Elimination
+replaying ThreeByThreeLowerInterface
+replaying ThreeByThreeUnconditional18Cert
+replaying ThreeByThreeUnconditional18
+
+## SHA-256 Source & Certificate Checksums
+f369e6a6ff145f53b84ef6f55643d721668402158d074cefcc4b27faf14caf3c  lean/Restriction.lean
+d5af101a0d781f5018320d3136a983141c471be2eedf342bf1633bad4f8b2181  lean/PrivateVariables.lean
+e65208f311f699594f5ea089a785fae2450b64c927f1069fa7170e8e8cb9ed04  lean/Strassen.lean
+70581a23315658efa4a2e3966bc8d34461290e7c14824faf8f0f4f0677633785  lean/GuardedErasure.lean
+4c27632d4482088ad7ddc69f666c3b80643f471db6956f6081a37626e132a35a  lean/HardPair.lean
+d6be54c81acdfe630c00decc504c39062a6bd9b06c12f7f9a6badba80b244728  lean/CompatibleGlobalDualNorm.lean
+9dc39f01f1d5c9cdf1c363db416f4ccea6034999875d032289821625790215cd  lean/ThreeByThreeLowerCore.lean
+fff7056870cf733f92e9ff8b680027f65fcc73af1824be872af2233b991e88e6  lean/MatrixLower.lean
+6eeff49706c5d9a574ed4a6cfd79495a8e5ab761efe2296ec7e78f94edb34259  lean/ThreeByThreeLowerModel.lean
+5242b0d4c3e532e2858fc7ee54c127a6f0fc8185d7c247a1e9be76e2bce18482  lean/CopyTerminal.lean
+a0281183a4f787deffdb92323e597959fe1534cb3240af4be7958f68b2a5e2c3  lean/MatrixExact.lean
+3db37a57175fa7fb229993fe26c2a32130b7bcd332b5261a6f985c9baf26f11d  lean/ThreeByThreeLowerReduction.lean
+bcf6013ad848c728265d20b4b4ccc10795e9af82b292fdad674582d306c391b9  lean/ThreeByThreeLowerDecode.lean
+96df5dcf3ba5e582cf803c0a3dcd72ec48b2b61c0eaf82d988a6a887ae3b3bc2  lean/ThreeByThreeLowerElimination.lean
+ce52fffd7a4c15d015180aa00e5af8db0a899b16b5e123af02fefa2ed526303b  lean/ThreeByThreeLowerSymmetry.lean
+58bb564875ab8454f36006b27f7d16c18cda35cb677c133b7e75fd3a5d9ef44e  lean/CopyUpper.lean
+a436b9f2187cf5de70dbbb4b3a09c417523ea9d89fb6cf3681365494a8e26e0a  lean/OptimalQuadraticPairLower.lean
+0cec9684efcd06ee7c562ba3af21102c680b5e7a742571d396bad3a027a840b5  lean/ThreeByThreeLowerCertificate.lean
+372830446124dae7641b33aa41114fdb86c0ea1beb83e8cf729b6d42d4a8b313  lean/GeneralSharingUpper.lean
+b4e2c7efec33deb1874c655b84edb5208acea73fa6563ff926719f7146c94f60  lean/ThreeByThreeUnconditional18Elimination.lean
+60ffbff7294243d33271c10b95a68644003fcce979ee01d7cdecef1afc809e5e  lean/ThreeByThreeLowerInterface.lean
+66986c25cf504fb03b82d9c5fe2a4b559c246c6a8493ec52b5896186467c3990  lean/ThreeByThreeUnconditional18Cert.lean
+e7066a45e2fe7a2cd3236e31d8dabd31b964aebd08463e02d6c2c860e3aae627  lean/ThreeByThreeUnconditional18.lean
+fea8e30c0920c1ecd8171a50061f75df8145a49d00dc55e6a8c4845ed786cd8e  certificates/three-by-three-unconditional18-cert.json
+fb499780f3d52fa88f3acdb81a20182a83724849216aa0c3ff21ef25a027bc09  experiments/three_by_three_unconditional18_cert.py

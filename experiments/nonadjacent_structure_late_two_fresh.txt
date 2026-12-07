@@ -1,0 +1,199 @@
+First target ten, raw rank sixteen: the last-two-fresh subcase
+============================================================
+
+Status: written branch exclusion, independently discussed and checked by
+the root agent. Not an end-to-end Lean theorem. This treats an eleven-
+gate full-cube circuit for the actual seventeen-variable hyperplane pair,
+when its first target is at gate ten, that prefix has raw rank sixteen,
+and gate ten introduces TWO raw directions. Last increments zero and
+one remain outside this proof.
+
+1. Setup and a useful affine section
+-----------------------------------
+
+Let F,G be the two alternating polar forms on the seventeen-dimensional
+hyperplane of the actual eighteen-variable F8 pair. All three nonzero
+pencil forms have rank sixteen, and their radical vectors e_F,e_G,e_H
+are independent. A raw-rank-sixteen prefix computing the first target
+f is supported exactly on its radical quotient: the unused direction is
+e_F. Choose a last fresh coordinate t with all prefix signals independent
+of t. The final gate and second output normalize as
+
+              w=(t+u(z))*ell(z),
+              g(t,z)=t*ell(z)+g0(z),
+              g0=r+u*ell,
+
+where u,r are available from the ten-gate prefix and ell is raw affine.
+The affineness of ell follows by differentiating the full-cube quadratic
+output in t. Its homogeneous part is nonzero because e_F is not the
+radical of G.
+
+Choose the t=0 section to avoid all three radical lines: there is a
+linear covector taking value one on each of the three independent
+radical vectors. On that section f,g0,f+g0 are all nonsingular quadratic
+forms on sixteen variables. Changing the section changes u only by a
+free raw-affine correction.
+
+2. Two fresh directions make both end products raw affine
+---------------------------------------------------------
+
+Suppose gate ten adds two raw directions x,y to the old fourteen-
+direction prefix. Since its coefficient in f is one, write its product
+as (x+U)(y+V). The derivatives of f in x,y force U,V raw affine. Shift
+x,y by those affine functions. Gate ten is now Q=xy and
+
+                  f=f_old(z)+Q+affine,
+
+with f_old nonsingular on the old fourteen directions and available
+from the first nine paid gates.
+
+Write the final available multiplier and readout as
+
+ u=u_old(z)+a*x+b*y+alpha*Q,
+ r=r_old(z)+beta*Q+affine(x,y,z).
+
+Here old raw-affine terms can be included in u_old,r_old. If alpha=1,
+the xy coefficient of g0 contains the old-variable part of ell. No
+other term can contribute an xy times old-variable monomial, so that
+old homogeneous part must vanish. Then ell*Q is a constant multiple
+of Q in the Boolean ring; remove alpha*Q from u and compensate by
+changing beta in r. This preserves the second output and changes its
+last paid signal only by a free earlier Q signal.
+
+We may therefore take alpha=0. If ell avoids x,y, then in one of g0 or
+f+g0 the Q coefficient is zero. The two polar rows corresponding to
+x,y in that form are both scalar multiples of the homogeneous ell.
+They are dependent, contradicting nonsingularity of the chosen section.
+Thus ell uses x or y. Differentiating g0 in such a direction forces
+u_old to be affine, since all remaining derivative terms are affine.
+
+Consequently the last gate can be taken to be a raw-affine product P.
+After possibly replacing the second target by its sum with f, the full
+seventeen-variable outputs have the form
+
+                 F=F_old+Q,        G=G_old+P,
+
+where both old quadratics are computed by the first nine gates and
+depend on the same fourteen raw directions. Their polar ranks are both
+fourteen: F_old has that rank by the scalar split, and
+rank(G)<=rank(G_old)+2 forces rank(G_old)>=14.
+
+3. The actual F8 geometry forces a common private product
+--------------------------------------------------------
+
+Let E be the common three-dimensional radical of the two old forms on
+the seventeen-dimensional ambient space (the annihilator of all fourteen
+old raw directions). It contains e_F and e_G. The end products restrict
+to rank-two forms on E, with respective radicals e_F,e_G. Choose v in E
+outside span(e_F,e_G); then
+
+                  F(e_G,v)=G(e_F,v)=1.
+
+The rank-two repairs are uniquely
+
+ Q=F(e_G,-) wedge F(v,-),
+ P=G(e_F,-) wedge G(v,-).
+
+Now use the actual field structure. The original eighteen-dimensional
+space is a six-dimensional symplectic space over F8, with alternating
+F8-valued pairing < , > and
+
+           F(x,y)=Tr(<x,y>),
+           G(x,y)=Tr(alpha*<x,y>),
+
+for a generator alpha of F8. The hyperplane is
+U={x:Tr(<e,x>)=0}; its radical vectors are e_F=e and e_G=alpha^-1 e.
+Replacing the target basis by another two nonzero pencil forms only
+changes the field generator and this normalization.
+
+Since F(e_G,v)=1, the F8 pairing <e,v> is nonzero. Hence
+
+                    H=span_F8(e,v)
+
+is a nondegenerate F8 hyperbolic plane. Its F8 orthogonal complement C
+has dimension four over F8, hence twelve over F2, lies in U, and
+
+                    U=(H intersect U) direct_sum C.
+
+The two rank-two repair products Q,P are supported on H: all their
+normals arise from e,v or their field multiples, so vanish on C. On C,
+the old forms therefore remain the original F8 pair, with all three
+nonzero components nonsingular of rank twelve.
+
+The local space H intersect U has dimension five. Both old forms there
+have kernel exactly E and rank two. On the two-dimensional quotient by
+E there is only one nonzero alternating F2 form. Thus the two old local
+forms coincide. Choosing a symplectic basis for that quotient gives
+
+          f_old=F_regular(x)+ab+affine,
+          g_old=G_regular(x)+ab+affine,
+
+where a,b are two private coordinates and x consists of the twelve
+regular coordinates. The common private block is nondegenerate, not
+an isotropic two-dimensional weak radical. Affine corrections are free.
+
+4. A common private product requires one additional gate
+--------------------------------------------------------
+
+For any functions A(x),B(x), a circuit computing A(x)+ab and B(x)+ab
+can be converted into one computing A,B with at least one fewer paid
+gate. Take the earliest paid gate whose raw inputs use a or b. Every
+earlier paid signal depends only on x. Choose a private variable with
+nonzero coefficient in one of that gate's operands, say a. Set b=0 and
+solve that operand as a=U(x), where U is a free affine combination of
+old raw inputs and the earlier paid signals. The gate becomes zero.
+
+Substitute this expression into all later raw inputs. The replacement
+uses only earlier available signals, so the resulting XOR-AND program
+is valid with that gate deleted. Both target functions become A,B,
+because ab=0. If the chosen variable was b, reverse their roles.
+
+Thus nine gates for (F_regular+ab,G_regular+ab) would give eight gates
+for the regular twelve-variable pair.
+
+5. The regular twelve-variable pair requires at least nine gates
+----------------------------------------------------------------
+
+All three nonzero regular components have rank twelve. In any eight-
+gate circuit, one component is available by gate seven: if two first
+appear at gate eight, their sum is available earlier. An individual
+rank-twelve quadratic needs at least six paid gates.
+
+If the first component occurs at six, scalar optimal rigidity gives
+six independent raw-affine reference products. Complementary rank sum
+twenty-four makes every decoder error have rank at least six, hence
+normalized correlation at most 1/8. Two further gates amplify by at
+most four, still below one.
+
+If the first component occurs at seven, it is a nonsingular quadratic
+on all twelve raw directions with one surplus gate. The newly proved
+general scalar classification gives full-XOR reference leaves with
+budgets (depth,products)=(0,7),(1,6),(2,4), or an earlier-target reorder.
+On each leaf,
+
+              24-4*depth <= 2*rank(error)+2*products.
+
+Evenness forces error rank at least four in every case, so normalized
+correlation is at most 1/4. The single remaining gate amplifies by at
+most two, again below one. Therefore eight gates cannot compute the
+regular pair.
+
+The private-product deletion now contradicts the nine-gate old prefix.
+This excludes the original last-prefix-increment-two branch.
+
+6. Finite geometry audit and remaining scope
+-------------------------------------------
+
+nonadjacent_structure_late_private_probe.py independently checks the
+rank geometry on one actual hyperplane, for every unordered target pair.
+For each pair it enumerates all 8,192 eligible E subspaces. Every case
+has old rank profile (14,14,12), and restriction of old F to the weak
+radical has rank two. There are no isotropic weak-radical cases. The
+F8 argument above supplies the general proof beyond that finite probe.
+
+The zero- and one-fresh branches are outside this particular argument.
+They are subsequently covered, together with this branch, by the uniform
+proof in nonadjacent_structure_late_isotropic_erasure.txt. This note
+does not itself establish the full eleven-gate pair exclusion or matrix
+lower bound18, and its geometric/circuit bridge is not formalized end
+to end.

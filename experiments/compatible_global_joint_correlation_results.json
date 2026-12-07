@@ -1,0 +1,936 @@
+{
+  "conjecture": "beta(f)*beta(g)*beta(f+g) >= 2^(-2*k)",
+  "conjecture_proved": false,
+  "lean_formalized": false,
+  "full_cube_only": true,
+  "sampled_cases": [
+    {
+      "found": false,
+      "n": 6,
+      "k": 3,
+      "seed": 31,
+      "fixed_prefix": 0,
+      "iteration": 300000,
+      "checked": 293331,
+      "rejected_redundant": 6669,
+      "threshold": 4096,
+      "best_product": 4096,
+      "walsh_maxima": [
+        16,
+        16,
+        16
+      ],
+      "outputs": [
+        3,
+        5
+      ],
+      "gates": [
+        [
+          19,
+          24
+        ],
+        [
+          18,
+          14
+        ],
+        [
+          52,
+          48
+        ]
+      ]
+    },
+    {
+      "found": false,
+      "n": 6,
+      "k": 4,
+      "seed": 37,
+      "fixed_prefix": 0,
+      "iteration": 300000,
+      "checked": 294130,
+      "rejected_redundant": 5870,
+      "threshold": 1024,
+      "best_product": 1024,
+      "walsh_maxima": [
+        16,
+        8,
+        8
+      ],
+      "outputs": [
+        3,
+        13
+      ],
+      "gates": [
+        [
+          49,
+          61
+        ],
+        [
+          56,
+          60
+        ],
+        [
+          210,
+          54
+        ],
+        [
+          57,
+          52
+        ]
+      ]
+    },
+    {
+      "found": false,
+      "n": 8,
+      "k": 5,
+      "seed": 43,
+      "fixed_prefix": 0,
+      "iteration": 100000,
+      "checked": 99440,
+      "rejected_redundant": 560,
+      "threshold": 16384,
+      "best_product": 16384,
+      "walsh_maxima": [
+        32,
+        16,
+        32
+      ],
+      "outputs": [
+        11,
+        23
+      ],
+      "gates": [
+        [
+          167,
+          145
+        ],
+        [
+          159,
+          164
+        ],
+        [
+          188,
+          66
+        ],
+        [
+          253,
+          1777
+        ],
+        [
+          248,
+          101
+        ]
+      ]
+    },
+    {
+      "found": false,
+      "n": 8,
+      "k": 4,
+      "seed": 47,
+      "fixed_prefix": 0,
+      "iteration": 100000,
+      "checked": 99522,
+      "rejected_redundant": 478,
+      "threshold": 65536,
+      "best_product": 65536,
+      "walsh_maxima": [
+        64,
+        32,
+        32
+      ],
+      "outputs": [
+        6,
+        11
+      ],
+      "gates": [
+        [
+          173,
+          239
+        ],
+        [
+          193,
+          144
+        ],
+        [
+          836,
+          158
+        ],
+        [
+          1539,
+          1741
+        ]
+      ]
+    },
+    {
+      "found": false,
+      "n": 10,
+      "k": 6,
+      "seed": 53,
+      "fixed_prefix": 0,
+      "iteration": 10000,
+      "checked": 9989,
+      "rejected_redundant": 11,
+      "threshold": 262144,
+      "best_product": 262144,
+      "walsh_maxima": [
+        64,
+        64,
+        64
+      ],
+      "outputs": [
+        23,
+        43
+      ],
+      "gates": [
+        [
+          563,
+          972
+        ],
+        [
+          687,
+          920
+        ],
+        [
+          854,
+          420
+        ],
+        [
+          440,
+          422
+        ],
+        [
+          849,
+          221
+        ],
+        [
+          17720,
+          6322
+        ]
+      ]
+    },
+    {
+      "found": false,
+      "n": 10,
+      "k": 7,
+      "seed": 59,
+      "fixed_prefix": 0,
+      "iteration": 10000,
+      "checked": 9989,
+      "rejected_redundant": 11,
+      "threshold": 65536,
+      "best_product": 65536,
+      "walsh_maxima": [
+        64,
+        32,
+        32
+      ],
+      "outputs": [
+        43,
+        87
+      ],
+      "gates": [
+        [
+          162,
+          1019
+        ],
+        [
+          499,
+          32
+        ],
+        [
+          742,
+          952
+        ],
+        [
+          913,
+          958
+        ],
+        [
+          9947,
+          9964
+        ],
+        [
+          833,
+          277
+        ],
+        [
+          959,
+          409
+        ]
+      ]
+    },
+    {
+      "found": false,
+      "n": 10,
+      "k": 6,
+      "seed": 61,
+      "fixed_prefix": 5,
+      "iteration": 10000,
+      "checked": 10000,
+      "rejected_redundant": 0,
+      "threshold": 262144,
+      "best_product": 262144,
+      "walsh_maxima": [
+        64,
+        64,
+        64
+      ],
+      "outputs": [
+        23,
+        43
+      ],
+      "gates": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          16,
+          32
+        ],
+        [
+          64,
+          128
+        ],
+        [
+          256,
+          512
+        ],
+        [
+          678,
+          5416
+        ]
+      ]
+    },
+    {
+      "found": false,
+      "n": 10,
+      "k": 7,
+      "seed": 67,
+      "fixed_prefix": 5,
+      "iteration": 30000,
+      "checked": 29999,
+      "rejected_redundant": 1,
+      "threshold": 65536,
+      "best_product": 65536,
+      "walsh_maxima": [
+        32,
+        64,
+        32
+      ],
+      "outputs": [
+        31,
+        101
+      ],
+      "gates": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          16,
+          32
+        ],
+        [
+          64,
+          128
+        ],
+        [
+          256,
+          512
+        ],
+        [
+          9431,
+          951
+        ],
+        [
+          1021,
+          717
+        ]
+      ]
+    }
+  ],
+  "sampled_independent_circuits": 846400,
+  "exhaustive_canonical_prefix_cases": [
+    {
+      "found": false,
+      "n": 6,
+      "prefix": 3,
+      "planes": 43435,
+      "readout_pairs": 173740,
+      "pair_product_threshold": 128,
+      "best_lower_product": 128,
+      "best_partial_maxima": [
+        8,
+        16
+      ],
+      "best_operands": [
+        1,
+        12
+      ],
+      "best_prefix_readout": 2
+    },
+    {
+      "found": false,
+      "n": 8,
+      "prefix": 4,
+      "planes": 2794155,
+      "readout_pairs": 22353240,
+      "pair_product_threshold": 1024,
+      "best_lower_product": 1024,
+      "best_partial_maxima": [
+        64,
+        16
+      ],
+      "best_operands": [
+        1,
+        12
+      ],
+      "best_prefix_readout": 5
+    }
+  ],
+  "independently_verified_equality_witnesses": [
+    {
+      "n": 6,
+      "k": 3,
+      "outputs": [
+        3,
+        5,
+        6
+      ],
+      "maxima": [
+        16,
+        16,
+        16
+      ],
+      "degrees": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "n": 6,
+      "k": 4,
+      "outputs": [
+        3,
+        13,
+        14
+      ],
+      "maxima": [
+        16,
+        8,
+        8
+      ],
+      "degrees": [
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "n": 8,
+      "k": 5,
+      "outputs": [
+        11,
+        23,
+        28
+      ],
+      "maxima": [
+        32,
+        16,
+        32
+      ],
+      "degrees": [
+        3,
+        2,
+        3
+      ]
+    },
+    {
+      "n": 8,
+      "k": 4,
+      "outputs": [
+        6,
+        11,
+        13
+      ],
+      "maxima": [
+        64,
+        32,
+        32
+      ],
+      "degrees": [
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "n": 10,
+      "k": 6,
+      "outputs": [
+        23,
+        43,
+        60
+      ],
+      "maxima": [
+        64,
+        64,
+        64
+      ],
+      "degrees": [
+        2,
+        4,
+        4
+      ]
+    },
+    {
+      "n": 10,
+      "k": 7,
+      "outputs": [
+        43,
+        87,
+        124
+      ],
+      "maxima": [
+        64,
+        32,
+        32
+      ],
+      "degrees": [
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "n": 10,
+      "k": 6,
+      "outputs": [
+        23,
+        43,
+        60
+      ],
+      "maxima": [
+        64,
+        64,
+        64
+      ],
+      "degrees": [
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "n": 10,
+      "k": 7,
+      "outputs": [
+        31,
+        101,
+        122
+      ],
+      "maxima": [
+        32,
+        64,
+        32
+      ],
+      "degrees": [
+        2,
+        3,
+        3
+      ]
+    }
+  ],
+  "independent_gaussian_formula_controls": 80,
+  "local_update_counterexample": {
+    "scope": "counterexample to a local factor-four update rule, not the global circuit conjecture",
+    "n": 10,
+    "old_maxima": [
+      320,
+      320,
+      320
+    ],
+    "new_maxima": [
+      32,
+      320,
+      672
+    ],
+    "old_product": 32768000,
+    "new_product": 6881280,
+    "first_zero_subset": [
+      2,
+      4,
+      6,
+      15,
+      17,
+      18,
+      22,
+      24,
+      32,
+      37,
+      38,
+      51,
+      59,
+      61,
+      62,
+      64,
+      65,
+      66,
+      68,
+      70,
+      79,
+      80,
+      81,
+      86,
+      96,
+      100,
+      102,
+      104,
+      105,
+      106,
+      123,
+      130,
+      132,
+      133,
+      143,
+      162,
+      164,
+      166,
+      170,
+      189,
+      203,
+      215,
+      219,
+      220,
+      221,
+      222,
+      238,
+      245,
+      248,
+      249,
+      255,
+      260,
+      273,
+      278,
+      293,
+      294,
+      296,
+      297,
+      298,
+      303,
+      307,
+      315,
+      322,
+      325,
+      328,
+      342,
+      344,
+      353,
+      354,
+      361,
+      362,
+      375,
+      379,
+      380,
+      382,
+      388,
+      401,
+      404,
+      405,
+      406,
+      410,
+      417,
+      418,
+      422,
+      425,
+      443,
+      446,
+      455,
+      478,
+      491,
+      497,
+      500,
+      505,
+      512,
+      513,
+      514,
+      516,
+      520,
+      522,
+      530,
+      532,
+      534,
+      538,
+      545,
+      546,
+      548,
+      549,
+      550,
+      553,
+      563,
+      574,
+      582,
+      596,
+      598,
+      607,
+      613,
+      635,
+      638,
+      641,
+      645,
+      649,
+      666,
+      672,
+      673,
+      674,
+      677,
+      681,
+      695,
+      707,
+      711,
+      747,
+      748,
+      749,
+      750,
+      752,
+      757,
+      760,
+      761,
+      775,
+      780,
+      782,
+      798,
+      807,
+      814,
+      824,
+      826,
+      831,
+      843,
+      844,
+      851,
+      867,
+      876,
+      886,
+      909,
+      910,
+      915,
+      923,
+      940,
+      941,
+      942,
+      948,
+      952,
+      962,
+      965,
+      968,
+      970,
+      976,
+      986,
+      991,
+      996,
+      997,
+      1002,
+      1007,
+      1011,
+      1019,
+      1021
+    ],
+    "second_zero_subset": [
+      0,
+      1,
+      5,
+      8,
+      16,
+      20,
+      33,
+      34,
+      36,
+      41,
+      42,
+      47,
+      69,
+      73,
+      74,
+      84,
+      85,
+      88,
+      95,
+      98,
+      101,
+      111,
+      119,
+      128,
+      129,
+      134,
+      145,
+      149,
+      150,
+      153,
+      154,
+      160,
+      165,
+      175,
+      188,
+      190,
+      204,
+      206,
+      211,
+      237,
+      240,
+      242,
+      246,
+      250,
+      256,
+      258,
+      265,
+      266,
+      274,
+      277,
+      280,
+      281,
+      282,
+      288,
+      316,
+      317,
+      318,
+      320,
+      321,
+      324,
+      326,
+      335,
+      337,
+      340,
+      345,
+      346,
+      352,
+      356,
+      360,
+      367,
+      381,
+      386,
+      389,
+      390,
+      393,
+      394,
+      399,
+      400,
+      402,
+      408,
+      424,
+      435,
+      461,
+      462,
+      477,
+      483,
+      487,
+      492,
+      493,
+      494,
+      496,
+      502,
+      504,
+      521,
+      528,
+      529,
+      533,
+      537,
+      552,
+      554,
+      584,
+      597,
+      600,
+      602,
+      609,
+      610,
+      614,
+      617,
+      618,
+      623,
+      627,
+      640,
+      644,
+      656,
+      660,
+      661,
+      662,
+      665,
+      676,
+      678,
+      680,
+      687,
+      699,
+      700,
+      701,
+      702,
+      715,
+      718,
+      731,
+      733,
+      739,
+      743,
+      753,
+      754,
+      771,
+      779,
+      781,
+      787,
+      795,
+      796,
+      803,
+      811,
+      813,
+      817,
+      818,
+      820,
+      822,
+      839,
+      845,
+      859,
+      860,
+      871,
+      875,
+      880,
+      881,
+      888,
+      899,
+      903,
+      907,
+      908,
+      919,
+      925,
+      926,
+      935,
+      945,
+      954,
+      959,
+      961,
+      966,
+      975,
+      978,
+      985,
+      992,
+      993,
+      1001,
+      1015
+    ],
+    "new_gate_semantically_independent": true,
+    "global_conjecture_refuted": false
+  },
+  "source_sha256": {
+    "experiments/compatible_global_joint_correlation_check.py": "0ce2c8e6f7d399115d89a34f935310c38bb127d7e6d71f2a10ecc532cdca4fea",
+    "experiments/compatible_global_joint_correlation.cpp": "e293e5071cd8806cd9f65e6bb2d7ae2f056d4f1aa7f4a8227b38c4180876fc88",
+    "experiments/compatible_global_joint_correlation_prefix.cpp": "2fffc5befe4951a0eca6a28779d1b819fe93be594aa6fb33fc5fb8aef37dc93a"
+  },
+  "notes_sha256": {
+    "experiments/compatible_global_joint_correlation.txt": "ef368513ec9e6126ff20e8c53bf305f06448b570f4c2958a4e2ed993a2d1dd47"
+  }
+}

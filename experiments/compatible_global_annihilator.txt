@@ -1,0 +1,96 @@
+High-rank quadratic annihilator rigidity
+
+Scope. The following is a complete written algebraic argument, accompanied
+by exact finite linear-algebra checks. It is not yet formalized in Lean.
+It does not prove the compatible-completion inequality or lower18.
+
+1. Full-cube lemma
+
+Let Q,R be Boolean functions of degree at most two. If the alternating
+polar form of Q has rank at least six and Q*R=0 everywhere, then
+
+    R=0 or R=1+Q.
+
+Proof. Pass to linear coordinates putting the homogeneous quadratic part
+of Q in symplectic form omega=a1*b1+...+ar*br, with r>=3; the remaining
+coordinates are radical coordinates. The quartic part of Q*R is the
+exterior product omega wedge rho, where rho is the quadratic part of R.
+
+Its kernel on two-forms is precisely span(omega). To see this directly,
+take a coefficient rho_ij whose two indices are not one symplectic pair.
+Choose a symplectic pair disjoint from both indices, which is possible
+because r>=3. The coefficient on those four indices in omega wedge rho
+is exactly rho_ij: the chosen pair is the only whole symplectic pair
+among those four indices. Thus every such off-pair coefficient is zero.
+For the surviving pair coefficients c_i, the coefficient on the union
+of pairs i,j is c_i+c_j. Hence all c_i agree, so rho=alpha*omega.
+
+Consequently R=alpha*Q+ell for an affine ell. Boolean idempotence gives
+Q*R=alpha*Q+Q*ell. Its cubic part is omega wedge ell_linear. This map on
+one-forms is injective when r>=2: for any coordinate occurring in ell,
+choose a disjoint symplectic pair; the corresponding cubic coefficient
+is that coordinate's coefficient. Thus ell is constant c. Now
+0=(alpha+c)*Q; Q is nonconstant, so c=alpha, proving the statement.
+
+2. One-product promise lemma
+
+Let s,t be independent affine forms and Omega={s*t=0}. Let Q,R be
+quadratic functions, with polar rank(Q)>=8. If Q*R vanishes on Omega,
+then there are bits alpha,epsilon such that
+
+    R=alpha*(1+Q)+epsilon*s*t.
+
+Equivalently, on Omega, R is either zero or 1+Q.
+
+Proof. Translate a common zero of s,t to the origin, making both linear.
+Translation does not change polar ranks. Restrict to s=0 and to t=0.
+Restriction to a codimension-one subspace drops an alternating rank by
+at most two, so Q has rank at least six on each hyperplane. The full-cube
+lemma gives R=alpha_s*(1+Q) on s=0 and R=alpha_t*(1+Q) on t=0.
+
+On their intersection Q has rank at least four, so it is nonconstant.
+Hence 1+Q is not identically zero there, and alpha_s=alpha_t=alpha.
+The quadratic R+alpha*(1+Q) vanishes on both hyperplanes. Its squarefree
+ANF in coordinates beginning with s,t must be divisible by both s and t.
+Degree at most two therefore makes it exactly epsilon*s*t.
+
+The rank-eight threshold is sharp as a uniform even-rank threshold. On
+s*t=0, take
+
+    Q=(s+1)*x+(a+1)*y+t*z,       R=s*a.
+
+Then Q*R=0 on Omega, but R is neither zero nor 1+Q there. Q has rank six:
+its cross matrix between (s,a,t) and (x,y,z) is the identity. The audit
+checks the identities and the two exclusions directly.
+
+3. Consequence for a final product
+
+Suppose on Omega a gate multiplies two quadratic functions F,G, and its
+product Q=F*G has a quadratic extension of polar rank at least eight.
+Then Q*(F+Q)=0 on Omega. Applying the promise lemma to the quadratic
+annihilator F+Q gives F=Q or F=1 on Omega. The same holds for G. Thus
+one of the two operands already equals Q on Omega: the gate output was
+already free before the gate and the gate is redundant.
+
+This is a semantic assertion about the gate's operand functions. It
+allows arbitrary original circuit syntax. Conversely, a nonredundant
+gate with a high-rank quadratic output must use a genuinely nonquadratic
+operand. The result does not imply that all earlier gates are quadratic.
+
+Important limit. In a proposed12-gate circuit the final gate need not
+itself equal a target: the target may be that wire plus a nonlinear
+prefix decoder. The lemma therefore does not by itself exclude the
+last gate or establish the requested lower bound.
+
+4. Independent checks
+
+Run python3 experiments/compatible_global_annihilator.py.
+
+The checker treats all quadratic R simultaneously by evaluating the
+linear multiplication map R -> Q*R. On full cubes of dimensions6 through
+12 and quadratic ranks6 through12, it verifies that the kernel on the
+quadratic coefficient space has dimension one. On the promised domains
+at ranks at least eight, the kernel has dimension two, precisely the
+span of 1+Q and s*t. Random affine shifts and independent affine promise
+normals are included. These finite checks support the written proof;
+they are not its replacement and are not Lean verification.

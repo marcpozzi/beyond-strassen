@@ -1,0 +1,29 @@
+test_compressed_cert_replay_and_negative_controls (test_new_results.CompressedCertificateVerification.test_compressed_cert_replay_and_negative_controls) ... ok
+test_depth1_certificate_contents (test_new_results.DepthOneCertificate.test_depth1_certificate_contents) ... ok
+test_general_n2_exhaustive_7_and_batch_13 (test_new_results.NonlinearZeroDiagAndGeneralNTests.test_general_n2_exhaustive_7_and_batch_13) ... ok
+test_general_n3_21_and_n4_46_and_shared_batches (test_new_results.NonlinearZeroDiagAndGeneralNTests.test_general_n3_21_and_n4_46_and_shared_batches) ... ok
+test_zero_diag_and_192_pair_counts (test_new_results.NonlinearZeroDiagAndGeneralNTests.test_zero_diag_and_192_pair_counts) ... ok
+test_oracle_35planes_certificate_contents (test_new_results.Oracle35PlanesCertificate.test_oracle_35planes_certificate_contents) ... ok
+test_160_diagonal_product_pairs (test_new_results.SubspaceCensusAndOrbits.test_160_diagonal_product_pairs) ... ok
+test_67_subspaces_and_11_orbits (test_new_results.SubspaceCensusAndOrbits.test_67_subspaces_and_11_orbits) ... ok
+test_final_gate_removal_masks (test_research.BooleanModel.test_final_gate_removal_masks) ... ok
+test_polar_rank (test_research.BooleanModel.test_polar_rank) ... ok
+test_squarefree_anf (test_research.BooleanModel.test_squarefree_anf) ... ok
+test_strassen_all_inputs (test_research.BooleanModel.test_strassen_all_inputs) ... ok
+test_cegis_encodings_and_models (test_research.RecordedModels.test_cegis_encodings_and_models) ... ok
+test_actions_on_target (test_research.Symmetry.test_actions_on_target) ... ok
+test_hyperplane_and_first_gate_orbits (test_research.Symmetry.test_hyperplane_and_first_gate_orbits) ... ok
+test_constant_and_complements (test_sequential.SequentialCircuitTests.test_constant_and_complements) ... ok
+test_feedback_and_cancellation (test_sequential.SequentialCircuitTests.test_feedback_and_cancellation) ... ok
+test_reject_forward_reference (test_sequential.SequentialCircuitTests.test_reject_forward_reference) ... ok
+test_false_transport_rejected (test_three_by_three.ThreeByThreeTests.test_false_transport_rejected) ... ok
+test_inflated_bound_rejected (test_three_by_three.ThreeByThreeTests.test_inflated_bound_rejected) ... ok
+test_missing_cut_branch_rejected (test_three_by_three.ThreeByThreeTests.test_missing_cut_branch_rejected) ... ok
+test_polar_rank_matches_coefficient_rank (test_three_by_three.ThreeByThreeTests.test_polar_rank_matches_coefficient_rank) ... ok
+test_upper_all_inputs_and_corruption (test_three_by_three.ThreeByThreeTests.test_upper_all_inputs_and_corruption) ... ok
+test_valid_lower_certificate (test_three_by_three.ThreeByThreeTests.test_valid_lower_certificate) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 4.463s
+
+OK

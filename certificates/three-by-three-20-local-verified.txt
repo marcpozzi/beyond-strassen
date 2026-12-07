@@ -1,0 +1,14 @@
+{"removed": [0, 1, 2], "independently_verified_counts": [0, 0, 0]}
+{"removed": [3, 4, 5], "independently_verified_counts": [0, 0, 0]}
+{"removed": [3, 6, 7], "independently_verified_counts": [0, 0, 0]}
+{"removed": [4, 6, 8], "independently_verified_counts": [0, 0, 0]}
+{"removed": [5, 7, 8], "independently_verified_counts": [0, 0, 0]}
+{"removed": [9, 10, 11], "independently_verified_counts": [0, 0, 0]}
+{"removed": [9, 12, 13], "independently_verified_counts": [0, 0, 0]}
+{"removed": [10, 12, 14], "independently_verified_counts": [0, 0, 0]}
+{"removed": [11, 13, 14], "independently_verified_counts": [0, 0, 0]}
+{"removed": [15, 16, 17], "independently_verified_counts": [0, 0, 0]}
+{"removed": [15, 18, 19], "independently_verified_counts": [0, 0, 0]}
+{"removed": [16, 18, 20], "independently_verified_counts": [0, 0, 0]}
+{"removed": [17, 19, 20], "independently_verified_counts": [0, 0, 0]}
+{"verified": true, "envelopes": 13, "forms_per_envelope": 1048576, "nonzero_coset_forms": 10223616, "no_depth_one_three_to_two_seed_replacement": true}

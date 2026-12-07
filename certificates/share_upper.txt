@@ -1,0 +1,5 @@
+covered spaces: nonzero elements=1, ranks=(1,), number=9
+covered spaces: nonzero elements=1, ranks=(2,), number=6
+covered spaces: nonzero elements=3, ranks=(1, 1, 2), number=18
+verified 122,880 input/direction incidences; every circuit used 13 ANDs
+verified 40,960 promised inputs (160 left-matrix pairs)

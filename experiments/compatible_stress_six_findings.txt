@@ -1,0 +1,100 @@
+Compatible quadratic completions through four gates on six inputs
+
+Scope: an exact finite verification plus elementary coordinate reductions.
+This is not Lean-formalized. It is not an arbitrary-input four-gate theorem,
+and it excludes no twelve-gate circuit on the18-input target by itself.
+
+Statement. Suppose affine promise operands with independent homogeneous
+linear parts define p=st, and an
+unrestricted k-AND circuit computes quadratic f,g on {p=0}. For at most six
+input variables and k<=4,
+
+ min_(e,d) [rank(f+e*p)+rank(g+d*p)+rank(f+g+(e+d)*p)] <= 4*k.
+
+The case k<=3 is the earlier coherent check. Padding unused variables handles
+dimensions below six. Translate a common zero of s,t to make both homogeneous;
+quadratic polars and costs are unchanged.
+
+1. Any four-gate violation has a very special pencil
+
+All polar ranks on six variables are at most six and are even. If any of the
+six forms f,f+p,g,g+p,f+g,f+g+p had rank at most four, choose its completion
+bit and any compatible values for the other two: their total rank is at most
+4+6+6=16. Therefore a violation of the bound16 forces all six ranks to be six.
+
+Normalize the nonsingular polar of f to F=[[0,I3],[I3,0]] by symplectic
+Gaussian elimination. The second polar G is one of the32768 alternating
+six-by-six binary matrices. The promise polar is u*v^T+v*u^T for one of the
+651 binary two-planes. The finite checker enumerates every G and every plane.
+
+Exactly5760 G have G and F+G nonsingular. Each has exactly63 planes for which
+F+p,G+p,F+G+p also stay nonsingular. For all362880 such cases the checker
+constructs an explicit invertible matrix R whose first two rows are u,v.
+The transformed F and G have zero top-left and bottom-right3-by3 blocks.
+Their cross blocks, and the sum of those cross blocks, are invertible.
+
+For clarity, the construction uses K=(F^{-1}G)^T. Exhaustive matrix arithmetic
+checks that its minimal polynomial divides one of the two irreducible cubics.
+The promise plane lies in L=span(u,Ku,K^2u). Choose a third basis vector in L
+and a vector c outside L; the remaining rows are c,Kc,K^2c. The checker does
+not rely on these assertions alone: it explicitly checks the inverse of R,
+both transformed polar matrices, and all required zero blocks and ranks.
+
+Thus, up to free affine terms and invertible input changes, every putative
+violation is the bilinear pair A dot B, (T*A) dot B, where T and T+I are
+invertible3-by3 matrices, and the promise excludes two of the eight public
+A values. There are48 such T. Free affine output terms and normalizations
+may shift the second coefficient by a constant; all eight shifts are kept.
+
+2. Stronger oracle exclusion on any six public values
+
+Give the circuit EVERY function of A for free. This can only lower its cost.
+At each A value, normalize every paid wire to be zero at B=0. A fixed gate
+has either one or two independent B/previous-wire coefficient vectors.
+In the one-vector case its normalized output is0 or u. In the two-vector
+case it is uv,uv+u,uv+v,or uv+u+v. The choices may depend arbitrarily on A.
+The binary coefficient vectors themselves are fixed across all A values.
+
+GL(3,2) on the B inputs puts the first nonpublic gate into a line or plane
+representative. Every later coefficient line and plane is enumerated. The
+last-output cut leaves one nonzero target combination decoded by the first
+three gates. Row operations on the two target outputs absorb its readout
+from the second decoder. Because all nonzero target combinations are
+nonsingular, the first output coefficient still ranges over six distinct
+A values. Thus prefixes missing more than two coefficient values can be
+discarded; the new checker retains all258 remaining prefixes.
+
+For each of736848 final skeleton/readout combinations, the checker forms the
+set of coefficient pairs attainable by arbitrary public selectors. It tests
+whether at least six points of any graph (A,T*A+c) are covered, for all48 T
+and all8 shifts c. Testing six covered points simultaneously covers all28
+six-element subsets of F2^3, including every affine first-product promise.
+No candidate covers six points of any required graph.
+
+The C++ implementation and independent Python implementation use different
+truth-table conventions (eight points versus seven nonzero B points) and
+agree on all counts and the negative result. Existing five-gate positive
+controls cover every two-row3-column coefficient matrix, and hence every
+required six-point graph. No six-point search result is inferred from the
+older eight-point oracle receipt: that older scope was insufficient.
+
+Consequently the special pair from step1 cannot have four gates even in the
+stronger oracle model. This proves the stated six-input four-gate inequality
+with the finite-verification boundary made explicit above.
+
+3. Reproduction and limitations
+
+  c++ -O3 -std=c++17 experiments/compatible_stress_oracle_six.cpp -o /private/tmp/compatible-stress-oracle-six
+  /private/tmp/compatible-stress-oracle-six --complete
+  python3 experiments/compatible_stress_oracle_six_check.py
+  python3 experiments/compatible_stress_six_check.py
+
+Receipts are certificates/compatible-stress-oracle-six.json and
+certificates/compatible-stress-six-complete.json. Earlier pinned files are
+unchanged. The raw-input-span reduction for four gates can require eight
+variables, so this new result does not settle every four-gate circuit.
+Nor is block additivity available for the eighteen-variable target.
+
+Separate eight-input stress sweeps in compatible_stress_four.py examine
+every fourth gate after selected nonlinear three-gate prefixes. Those are
+limited prefix tests, not an exhaustive four-gate verification.

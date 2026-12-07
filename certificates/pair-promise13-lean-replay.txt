@@ -1,0 +1,30 @@
+Verified pinned sources for 32 previously replayed Lean modules.
+Compiled PrivateVariablesAffineSpan
+'PrivateVariables.fullAffineSpan_of_surjective' depends on axioms: [propext]
+'PrivateVariables.chart_fullAffineSpan' depends on axioms: [propext]
+'PrivateVariables.fullAffineSpan_union_hyperplanes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateVariables.eliminate_private_of_fullAffineSpan' depends on axioms: [propext, Quot.sound]
+replaying PrivateVariablesAffineSpan
+Compiled ZeroProductCompletion
+'BeyondStrassen.Restriction.programLift' does not depend on any axioms
+'BeyondStrassen.Restriction.zeroProduct_program_iff' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.zeroProduct_rebase' does not depend on any axioms
+replaying ZeroProductCompletion
+Compiled pair_promise13_restriction_rebase
+'BeyondStrassen.PairPromise13RestrictionRebase.all_six_product_presentations' depends on axioms: [propext, Quot.sound]
+replaying pair_promise13_restriction_rebase
+Compiled PairPromiseSingleHiddenIdentity
+'BeyondStrassen.PairPromiseSingleHiddenIdentity.gate_swap' does not depend on any axioms
+'BeyondStrassen.PairPromiseSingleHiddenIdentity.sum_swap' does not depend on any axioms
+'BeyondStrassen.PairPromiseSingleHiddenIdentity.readout_replace' does not depend on any axioms
+replaying PairPromiseSingleHiddenIdentity
+Compiled PairPromisePublicLower10
+'BeyondStrassen.PairPromisePublicLower10.coefficient_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.PairPromisePublicLower10.shifted_target' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.PairPromisePublicLower10.scalar_lower9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.PairPromisePublicLower10.pair_promise_lower10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying PairPromisePublicLower10
+Verified: unrestricted pair lower10 for the two A-only representatives.
+UNPROVED: universal unrestricted promise13, full pair lower14, matrix lower18.

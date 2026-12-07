@@ -1,0 +1,66 @@
+A shorter exclusion for every nine-gate forward fan
+
+Status: written mathematical proof. This replaces the lengthy suffix
+argument in first_target9_star_suffix.txt and also covers the fan in the
+rank-preserving-promise analysis. It does not classify arbitrary circuits.
+No new unconditional eighteen-gate lower bound is asserted.
+
+Suppose the first nine-gate prefix is a forward fan with independent raw
+operand forms. Its center is w=ab; every other paid wire is a raw affine
+product plus w times an affine form in that gate's raw operand pair.
+The first target decoder uses every noncentral gate and may include or
+omit the center. If there is any actual feedback, its scalar readout is
+
+  C=Q+ab*c,
+
+where Q is quadratic and c has a nonzero homogeneous part independent of
+a,b. Independence follows because the noncentral raw operand pairs are
+independent and every feedback leaf contributes a nonzero linear form
+supported on its own pair.
+
+Let q be the required quadratic first target and p=u*v the promise
+product, with independent affine operands. The polynomial C+q vanishes
+on each of the two promise hyperplanes. Its highest homogeneous part is
+the decomposable cubic a*b*c. Therefore the two-dimensional plane P of
+homogeneous promise normals lies in D=span(a,b,c), a three-dimensional
+space. This is the elementary highest-degree factor argument documented
+in first_target9_star_suffix.txt.
+
+The two-dimensional central-operand plane A=span(a,b) also lies in D.
+Thus P intersects A nontrivially. Choose a nonzero linear normal ell in
+the intersection. There is an affine hyperplane H with normal ell lying
+entirely inside the promise: the three possible nonzero directions of P
+are represented by u=0, v=0, and u+v=1, respectively.
+
+On H, the affine forms a,b have one nontrivial affine linear relation.
+Their product ab is therefore affine: if one is constant this is immediate;
+if a+b is constant, ab is either a or zero. The center costs no AND gate
+on H, and every other prefix gate becomes a product of affine inputs.
+Consequently the restricted prefix has eight depth-one products.
+
+Now suppose there were only three further gates computing the second
+independent target g. On the full seventeen-dimensional affine cube H,
+the initially free space consists entirely of quadratics. Scalar
+quadratic-oracle extraction replaces the unrestricted three-gate suffix
+by at most three affine products. This yields a depth-one eleven-product
+circuit for q|H and g|H.
+
+Every nonzero member q,g,q+g of the original pencil has a nondegenerate
+rank18 polar. Restriction to any affine hyperplane gives rank16 for each.
+For two depth-one output decoders, every product contributes its rank-at-
+most-two polar to exactly two of the three nonzero output combinations.
+Therefore the eleven products would imply
+
+  16+16+16 <= 4*11,
+
+that is48<=44, a contradiction.
+
+If there was no actual feedback, the nine-gate prefix was already
+quadratic. Scalar extraction on the original promise gives a depth-one
+12 circuit, excluded by the coherent rank sum18+16+16>4*12.
+
+This proof needs neither a common bilinear split of the two targets nor
+a distinction between rank-drop and rank-preserving promises. It also
+handles an omitted central output, since that only changes the quadratic
+part Q of the readout. The raw-rank18/forward-fan hypotheses are essential;
+the argument does not imply a normal form for raw-rank16/17 prefixes.

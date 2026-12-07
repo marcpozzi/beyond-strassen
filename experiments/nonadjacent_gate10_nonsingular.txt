@@ -1,0 +1,43 @@
+First target at gate ten with a nonsingular global quadratic readout
+
+STATUS. Written exclusion using the new surplus-one scalar classification.
+This is not a Lean theorem and is not the general gate-ten case.
+
+Assume a twelve-gate circuit on the original eighteen-variable promise
+Omega={p=0} first makes one pencil target f available at gate ten. Suppose
+that particular global Boolean readout is quadratic with polar rank18.
+Quadratic promise gluing makes it q=f+epsilon*p. Its paid prefix must use
+all eighteen raw directions, since the scalar polar is nonsingular.
+
+The dimension-uniform structural proof applies with k=10 and 2k-2=18.
+It gives, for each retained decoder, full-XOR reference trees with budgets
+  (d,b)=(0,10), (1,9), or (2,7),
+or reorders the first scalar to an optimal nine-gate quadratic prefix.
+The structure theorem follows from the one-zero and the completed shared-
+fan two-one analysis; it does not depend on the number nine itself.
+
+For a decoder a on a leaf, consider R=g+a+eta*p, eta=0,1. The selected and
+complementary reference sums compare R with g+eta*p and
+f+g+(eta+epsilon)*p. Each completed target has polar rank at least16.
+After codimension d restriction,
+
+  32-4d <= 2 rank(R)+2b.
+
+The bound32, rather than34, is necessary here: if epsilon=0 and eta=1,
+both compared targets are completed, and neither need retain rank18.
+For the three budgets the right inequality gives rank(R)>=6, using
+evenness. Thus both Walsh terms of the promise indicator have magnitude
+at most the full leaf size divided by8. Every promised decoder correlation
+is at most2^18/8=32768. Two suffix gates multiply this by at most4, giving
+131072<|Omega|=196608. The circuit cannot compute the second target.
+
+In the reordered early branch, the nine optimal scalar gates are quadratic
+with a full-sum nine-product decoder. The same bound gives residual rank
+at least8 and promised decoder correlation at most16384. Three remaining
+gates give131072 again. No intermediate signal is silently discarded.
+
+SCOPE. This rules out the gate-ten case with a GLOBAL quadratic readout of
+rank18. It does not cover a quadratic rank16 completion with additional raw
+directions, or a genuinely nonquadratic global readout agreeing with f only
+on the promise. Those cases remain open. It also does not settle gate eleven
+or the unconditional eighteen-gate matrix lower bound.

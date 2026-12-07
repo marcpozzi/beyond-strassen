@@ -1,0 +1,125 @@
+{
+  "n": 6,
+  "polar_rows": {
+    "f1": [
+      8,
+      16,
+      32,
+      1,
+      2,
+      4
+    ],
+    "f2": [
+      32,
+      40,
+      16,
+      2,
+      4,
+      3
+    ],
+    "f1_plus_f2": [
+      40,
+      56,
+      48,
+      3,
+      6,
+      7
+    ],
+    "g": [
+      8,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "r1": [
+      0,
+      16,
+      32,
+      0,
+      2,
+      4
+    ],
+    "r2": [
+      40,
+      40,
+      16,
+      3,
+      4,
+      3
+    ]
+  },
+  "polar_ranks": {
+    "f1": 6,
+    "f2": 6,
+    "f1_plus_f2": 6,
+    "g": 2,
+    "r1": 4,
+    "r2": 4
+  },
+  "dual_domain_bases": {
+    "f1": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "f2": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "f1_plus_f2": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "g": [
+      1,
+      8
+    ],
+    "r1": [
+      2,
+      4,
+      16,
+      32
+    ],
+    "r2": [
+      3,
+      4,
+      16,
+      40
+    ]
+  },
+  "shared_support_intersection_r1": [
+    0
+  ],
+  "shared_support_intersection_r2": [
+    0
+  ],
+  "joint_remainder_support_rank": 6,
+  "shared_support_contained_in_joint_remainders": true,
+  "nonconstant_derivative_directions": {
+    "f1": 63,
+    "f2": 63
+  },
+  "one_level_pair_lower_bound": 5,
+  "one_level_pair_upper_bound": 5,
+  "OCR_floor_3n_over_4": 4,
+  "disputed_step": "Disjointness of D(g) from each remainder separately does not imply disjointness from their joint span; no private input direction preserves either full-rank original output.",
+  "unrestricted_quadraticization_refuted": false,
+  "source_url": "https://www.academia.edu/122036468/The_multiplicative_complexity_of_quadratic_boolean_forms",
+  "source_sha256": "30d7c0bcb315353e59af89d8bc39765e12fddad46f4a69685cd3e2a0bb9c237f",
+  "lean_audit_source": "lean/QuadraticPairLowerAudit.lean",
+  "lean_audit_sha256": "acefdd0d27b7a5ac7737be812983b6d0d7d0044c6eb23c095d55284f9694b3be",
+  "lean_audit_scope": "n6 pencil nondegeneracy, five-product identity, polar kernel counts, exact polar support images, separate-vs-joint support counterexample, no nonzero private directions; not unrestricted pair complexity"
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "Bounded selected-factor test; not exhaustive over all factor quadruples",
+  "conjecture": "uv+fh quadratic implies rank<=4 modulo Aff+span(u,v,f,h) and the promise product",
+  "result": {
+    "found": false,
+    "n": 8,
+    "selected_triples": 240,
+    "solvable_triples": 26,
+    "unsolvable_triples": 214,
+    "kernel_sampled_triples": 2,
+    "eligible_solutions_checked": 9080,
+    "seconds": 0.10582613945007324,
+    "max_rank_of_a_found_two_product_residual": 4
+  },
+  "twelve_gate_bound_proved": false,
+  "source_sha256": {
+    "experiments/compatible_stress_two_products.py": "da8e1da93cdf85a7c7d725e316048a4d06de666ffd20044ccd84a5cec446ec8b",
+    "experiments/compatible_stress_four.py": "452db68403af7a3c37e9b5fef06f64f3140359b66f799baeca24105d197679ff"
+  }
+}

@@ -1,0 +1,1 @@
+Verified six products plus affine postprocessing on 510 affine hyperplanes (65,280 rows).

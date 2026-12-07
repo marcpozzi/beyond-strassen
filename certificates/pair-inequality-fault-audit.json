@@ -1,0 +1,53 @@
+{
+  "claim_tested": "half polar rank <= count of output-sensitive gate faults at input zero",
+  "status": "counterexample to this candidate invariant only",
+  "target_pair_inequality_refuted": false,
+  "lean_proof": false,
+  "input_count": 5,
+  "gate_operand_masks": [
+    [
+      24,
+      5
+    ],
+    [
+      37,
+      28
+    ],
+    [
+      2,
+      14
+    ],
+    [
+      190,
+      85
+    ],
+    [
+      442,
+      477
+    ]
+  ],
+  "output_gate_mask": 28,
+  "truth_rows_checked": 32,
+  "anf_monomial_masks": [
+    2,
+    6,
+    8,
+    9,
+    12,
+    16,
+    17,
+    20
+  ],
+  "polar_rows": [
+    24,
+    4,
+    26,
+    5,
+    5
+  ],
+  "polar_rank": 4,
+  "sensitive_gate_indices": [
+    4
+  ],
+  "source_sha256": "9da6e970cb1d89701b300f4de5f90be716c09e3f5ccd49e4b24a5e1c5bcc4a00"
+}

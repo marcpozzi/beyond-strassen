@@ -1,0 +1,18 @@
+{
+  "independent_literal_certificate_replay": true,
+  "normalized_charts": 160,
+  "paid_decoder_instances": 2560,
+  "explicit_reference_leaves": 2368,
+  "all_full_xor_identities": true,
+  "all_decoder_subset_identities": true,
+  "all_padded_9_8_6_budgets": true,
+  "complete_raw16_classification": false,
+  "matrix_lower18_proved": false,
+  "files": {
+    "experiments/nonadjacent_decoders_replay.py": "f082986b2b267f2a8ac16a902e70a351c6fb64819b334a3454aaaf62f6d43d2f",
+    "experiments/nonadjacent_decoders_trees.json": "da4c3d6ed1e8f41a3bdf092c4d1a24bddba4827811dfb3116714a332bb39d1fd",
+    "experiments/nonadjacent_decoders_small.py": "f0865e990ca9ad6e9499f2537f438bec3444951a4917e55f851173a09920dcf4",
+    "experiments/nonadjacent_decoders_small.json": "c0e0471010b6a97a322828f0d49ad5b1028c2662364e1e6ed8542e9a3213bec9",
+    "experiments/nonadjacent_decoders_trees.py": "74c30d05f8952799dc80bf1e50fbf996467be196cb99abe2813467c991340701"
+  }
+}

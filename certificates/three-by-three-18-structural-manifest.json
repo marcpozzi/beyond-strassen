@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-05",
+  "unconditional_lean_lower17_complete": true,
+  "unrestricted_lower18_proved": false,
+  "unrestricted_bounds": [
+    17,
+    21
+  ],
+  "quadratic_intermediate_lower_bound": 18,
+  "quadratic_intermediate_bound_evidence": "written structural/coding proof with independently verified finite certificates; not Lean",
+  "hypothetical_17_must_have_degree_ge_3_within_first_gates": 13,
+  "sufficient_unrestricted_target": {
+    "outputs": "five output masks [12,53,66,151,259]",
+    "required_lower_bound": 14,
+    "currently_certified_lower_bound": 13
+  },
+  "unrestricted_full_oracle_matrix_vector_costs": {
+    "2x3": 5,
+    "3x3": 6
+  },
+  "oracle_evidence": "independent exhaustive C++/Python checks plus audited completeness and projection arguments; not Lean",
+  "column_additivity_proved": false,
+  "scalar_promise_result": "exact minimum half-polar-rank of q and q+st on st=0; audited general proof, not Lean",
+  "root_replays": "final rigidity certificate, independent suffix geometry, both oracle implementations and exact histograms, both scalar-promise implementations and exact counts",
+  "deliberate_corruptions_rejected": [
+    "inflated bound",
+    "missing cut branch",
+    "invalid symmetry operation"
+  ],
+  "files": {
+    "experiments/three_by_three_certificate.py": "df7596c3666958514458deb1c47428a990dfbc4d12efdd00493c2036160c1e9c",
+    "certificates/three-by-three-lower.json": "d0a6a4f2d0e42643b598c8053e2b26d319a5e3d24ca278f8167682c3472e9513",
+    "experiments/three_by_three_18_rigidity.py": "5ba2580bda7e91b3bdba39ad52af62c6edb7930ae35d5f0acca21232d8ede6c9",
+    "experiments/three_by_three_18_rigidity.md": "de7a2c9c643af88978f00f89378ae8c5e24a97bccad69f5d01517113dba400ee",
+    "certificates/three-by-three-18-rigidity-proof.json": "c960fa0c8508a9f4d3963796ff6a766478e6646d8746aba183f5c06a84b65d5d",
+    "certificates/three-by-three-18-rigidity.json": "26d3861df5a97290e3e77626da8bf29aed7fbe1475ffb10a5696e069b96bc533",
+    "experiments/three_by_three_18_mrd_check.py": "9669cb4414875c367e772ff38fc43cbb76c39663ab9b8e82d57dc30f7d66d3d6",
+    "certificates/three-by-three-18-mrd-independent.json": "bc88f659633efdfbf9576f50bf3e19d49bd9ab0d66fe06521ef4aee5a3cd4b59",
+    "experiments/three_by_three_18_oracle_feedback.cpp": "3156141c82ac8c99306d204dd8d11f1fc248ecbe9d135b9b150d510f0524d04a",
+    "experiments/three_by_three_18_oracle_feedback_check.py": "f591d59cc763d2b60326030cf19afc602863e742a0f18c3827b58b9c323f8750",
+    "experiments/three_by_three_18_oracle_feedback.md": "2af91f9b62bb52b05a690a2fa59b5a7f8824080ed5a3d3e687443ddabb88cfde",
+    "certificates/three-by-three-18-oracle-feedback.txt": "785bf510b6bfdbbcc4d74dca67916052ea1842fac0a6713a1e706613ecaef28b",
+    "certificates/three-by-three-18-oracle-feedback-independent.json": "5bd8601beda4086823ac55b66aa773fb8d5448884cedae94085f43cce42a7c41",
+    "experiments/three_by_three_18_promise_check.py": "ebb9f2ab26ecce8e2b6d869bfd436ec568365d40c0cf90045cc0674e7f18065d",
+    "experiments/three_by_three_18_promise_rank.cpp": "8ed958e12680ebfb75b9aa3e6b6f18794ff35e9bee333caf9d2254266a72dbf5",
+    "experiments/three_by_three_18_promise_lemma.md": "9affa2d72a39d3a557ed1eb0d61bd85f0a63892d03470aba136aabaf8e8a60b2",
+    "experiments/three_by_three_18_promise_receipt.json": "71f2749570ba3eac981bce6901f4a9ba8277a22182c77e1ec46d72e22f15d915",
+    "certificates/three-by-three-18-promise-cpp.txt": "9ff5f2687d2e70dc3600716b6d6bde203c66f27958d11021c51aca1252b43b97",
+    "certificates/three-by-three-18-corruption-checks.txt": "0c64ea878beed387c0b78e9e01ca17c9ce09d23434befafd060b1d3ed0f90437",
+    "paper/three-by-three-followup.md": "a1cd6e0197b8683d3987ee1e55b43296ef82340e0800a6e514156dddca392468",
+    "paper/three-by-three-option-b.md": "2c415b2eaafc62018aedd1c5e255ca8f424fdab1e73f511a8fb60b4c7598e68e",
+    "certificates/three-by-three-lean-complete-manifest.json": "68e3ad3f6886b4aab6429c877299b15a463df69418ab06cd5ae84920008d1ac2"
+  }
+}

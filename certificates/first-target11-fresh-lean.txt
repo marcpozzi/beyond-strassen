@@ -1,0 +1,9 @@
+Command: /Users/marcospozzi/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean -o /private/tmp/bs17-build/FirstTargetElevenFresh.olean FirstTargetElevenFresh.lean
+'BeyondStrassen.FirstTargetElevenFresh.affine_operands_of_affine_fiber_differences' depends on axioms: [propext,
+ Quot.sound]
+'BeyondStrassen.FirstTargetElevenFresh.affine_operands_of_matched_fibers' depends on axioms: [propext, Quot.sound]
+Exit: 0
+
+Command: /Users/marcospozzi/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker -v FirstTargetElevenFresh
+replaying FirstTargetElevenFresh
+Exit: 0

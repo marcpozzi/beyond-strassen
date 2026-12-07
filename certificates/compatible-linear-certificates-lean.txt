@@ -1,0 +1,29 @@
+CompatibleLinearCertificates.lean:20:12: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [matApply_xor, matApply_zero, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CompatibleLinearCertificates.lean:20:29: warning: This simp argument is unused:
+  matApply_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, matApply_xor, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CompatibleLinearCertificates.lean:38:36: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mask_xor, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'BeyondStrassen.CompatibleLinearCertificates.matApply_map' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleLinearCertificates.matApply_mask' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleLinearCertificates.kernelSize_le_of_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying CompatibleLinearCertificates
+Lean source SHA256: 2b70dbe66ac2844bccfd2cbdbfbd89a8390e24171b64a103306ffef3e6598d9d
+Actual512matrix inverse certificates are supplied separately.

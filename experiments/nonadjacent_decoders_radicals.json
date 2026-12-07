@@ -1,0 +1,219 @@
+{
+  "target_masks": [
+    123,
+    174,
+    213
+  ],
+  "ambient_ranks": [
+    18,
+    18,
+    18
+  ],
+  "inverse_forms_alternating": true,
+  "all_nonzero_inverse_sums": [
+    {
+      "mask": 1,
+      "rows": [
+        3072,
+        24576,
+        196608,
+        2048,
+        16384,
+        131072,
+        1536,
+        12288,
+        98304,
+        64,
+        65,
+        9,
+        128,
+        130,
+        18,
+        256,
+        260,
+        36
+      ],
+      "rank": 18
+    },
+    {
+      "mask": 2,
+      "rows": [
+        2560,
+        20480,
+        163840,
+        512,
+        4096,
+        32768,
+        3584,
+        28672,
+        229376,
+        73,
+        64,
+        65,
+        146,
+        128,
+        130,
+        292,
+        256,
+        260
+      ],
+      "rank": 18
+    },
+    {
+      "mask": 3,
+      "rows": [
+        1536,
+        12288,
+        98304,
+        2560,
+        20480,
+        163840,
+        2048,
+        16384,
+        131072,
+        9,
+        1,
+        72,
+        18,
+        2,
+        144,
+        36,
+        4,
+        288
+      ],
+      "rank": 18
+    },
+    {
+      "mask": 4,
+      "rows": [
+        2048,
+        16384,
+        131072,
+        3584,
+        28672,
+        229376,
+        2560,
+        20480,
+        163840,
+        72,
+        8,
+        73,
+        144,
+        16,
+        146,
+        288,
+        32,
+        292
+      ],
+      "rank": 18
+    },
+    {
+      "mask": 5,
+      "rows": [
+        1024,
+        8192,
+        65536,
+        1536,
+        12288,
+        98304,
+        3072,
+        24576,
+        196608,
+        8,
+        73,
+        64,
+        16,
+        146,
+        128,
+        32,
+        292,
+        256
+      ],
+      "rank": 18
+    },
+    {
+      "mask": 6,
+      "rows": [
+        512,
+        4096,
+        32768,
+        3072,
+        24576,
+        196608,
+        1024,
+        8192,
+        65536,
+        1,
+        72,
+        8,
+        2,
+        144,
+        16,
+        4,
+        288,
+        32
+      ],
+      "rank": 18
+    },
+    {
+      "mask": 7,
+      "rows": [
+        3584,
+        28672,
+        229376,
+        1024,
+        8192,
+        65536,
+        512,
+        4096,
+        32768,
+        65,
+        9,
+        1,
+        130,
+        18,
+        2,
+        260,
+        36,
+        4
+      ],
+      "rank": 18
+    }
+  ],
+  "operator_polynomial": "T^3+T+I=0",
+  "degree_at_most_two_polynomial_ranks": [
+    {
+      "mask": 1,
+      "rank": 18
+    },
+    {
+      "mask": 2,
+      "rank": 18
+    },
+    {
+      "mask": 3,
+      "rank": 18
+    },
+    {
+      "mask": 4,
+      "rank": 18
+    },
+    {
+      "mask": 5,
+      "rank": 18
+    },
+    {
+      "mask": 6,
+      "rank": 18
+    },
+    {
+      "mask": 7,
+      "rank": 18
+    }
+  ],
+  "conclusion": "For every nonzero hyperplane normal n, the vectors F_i^{-1}n lie in the hyperplane and are linearly independent; no nonzero binary combination can vanish because its coefficient matrix is invertible.",
+  "universal_radical_independence_exact_matrix_certificate": true,
+  "lean_geometry_proof": false,
+  "matrix_lower18_proved": false,
+  "source_sha256": "98c99bd189c15f2ba253db4fda685d1724b123f8132577c1779bd2b54f74b13f"
+}

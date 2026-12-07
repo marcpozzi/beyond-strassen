@@ -1,0 +1,15 @@
+{
+  "exact_core_programs_lean_checked": true,
+  "all_decoder_preservation_lean_checked": true,
+  "scalar_full_sum_identities_lean_checked": true,
+  "independent_kernel_replay": true,
+  "full_family_correlation_endpoint_lean_checked": false,
+  "complete_raw_rank16_exclusion": false,
+  "matrix_lower18_proved": false,
+  "files": {
+    "lean/Restriction.lean": "f369e6a6ff145f53b84ef6f55643d721668402158d074cefcc4b27faf14caf3c",
+    "lean/Rank16ActiveTrees.lean": "bd4b08ca6ab874aa35bb11482088d38d2c2271515489cb744e9b57d8067e29f8",
+    "experiments/rank16_decoders_lean_replay.txt": "e052d6f64681d86384511630965ac3ea475a6da86c09cce26a6bb4a9237473de",
+    "experiments/rank16_decoders_lean_check.py": "65b4cd8b277f83051c906833b7f41128d8a04414f758e52943885e38986785bc"
+  }
+}

@@ -1,0 +1,209 @@
+Gate-nine rank-sixteen progress and later-target exclusions
+Date: 2026-12-05
+
+STATUS
+
+The unrestricted eighteen-gate lower bound is NOT proved. The checked
+unconditional matrix bounds remain 17 <= MC <= 21. The nonadjacent two-one
+raw-increment pattern at gate nine and unrestricted first targets at
+gates ten and eleven remain open. Some new exclusions are written proofs;
+the separately named Lean endpoints have been compiled and independently
+kernel-replayed. These levels of evidence are not interchangeable.
+
+1. The entire one-zero raw-increment pattern now has a written exclusion
+
+Nine AND gates using sixteen independent raw input directions have only
+two possible increment patterns: one gate adds no direction and all eight
+others add two, or two gates add one direction and the other seven add two.
+Trailing gates adding two directions can be separated as ordinary quadratic
+products without forgetting any of the other signals.
+
+For a terminal zero-increment gate, write the earlier independent raw pairs
+as x=t+N*D(t), where t are the actual ports and D lists their products.
+The scalar's quadratic, cubic, and quartic coefficients give identities
+(Q), (C), and (H) in rank16_structure_zero_new.txt. They force either:
+
+* all scalar diagonal blocks present, with all feedback through one common
+  sum of previous products; or
+* one missing diagonal block, with a single exceptional source and an
+  affine annihilator.
+
+For every chosen decoder, the resulting circuit has an affine decision
+tree with leaf budgets (codimension, reference products) equal to (0,9),
+at most (1,8), or at most (2,6), including all padding products. On every
+leaf the first scalar is the XOR OF ALL reference products modulo affine
+terms, and the chosen decoder is in their affine span. Mere membership
+of both scalars in the span would not suffice; this stronger requirement
+was explicitly checked during review.
+
+The existing complementary-rank argument gives residual rank at least
+eight on each leaf, hence promised correlation at most 16384. Three
+arbitrary suffix ANDs give at most 131072, below the required 196608.
+This excludes the whole one-zero pattern, as a written proof.
+
+The coefficient identities, both circuit forms, and all reference-tree
+formulas were independently reviewed. Two independent small-chart audits
+also checked their algebra and full-XOR property. One audit examined
+8,519,680 normalized four-gate circuits, 27,280 nonsingular quadratic
+outputs, and 378,160 constructed decoder leaves. The other used a different
+normalization/enumeration and checked 27,168 nonsingular quadratic cases
+and 374,208 leaves. These finite audits support the general written proof;
+they are not themselves exhaustive proofs for all sixteen-direction cases.
+
+Main proof: rank16_structure_zero_new.txt.
+Independent review: rank16_decoders_zero_new_audit.txt.
+The general classification and its rank/correlation bridge are not in Lean.
+
+2. Two previously obstructive examples are excluded, with actual Lean endpoints
+
+The active cubic and quartic four-gate cores are defined in
+lean/Rank16ActiveTrees.lean. Both are actual unrestricted programs, not
+formal products with independent placeholders. Their exact scalar outputs,
+affine-branch identities, and preservation of every decoder (including
+arbitrary padding) are Lean checked.
+
+Their branch trees use three core reference products after one affine
+query, or one core reference after two queries. Adding five independent
+padding products gives the same (1,8)/(2,6) correlation exclusion.
+
+A separate formal route handles the concrete original eight-product
+prefix. Rank16NestedOracle.lean proves that if u and v are affine decoders
+of a free family B, then the entire family
+
+              A + (u*v)*L,       A,L in Aff(B),
+
+has every affine-decoder correlation bounded by three times B's bound.
+Arbitrarily many different L are supplied simultaneously. This is stronger
+than checking a single additional nonlinear wire.
+
+For the actual original prefix and q174 on the original eighteen-input
+zero-product promise, this gives the theorem
+
+  original_nested_suffix_lower_four.
+
+Rank16FixedCores.lean instantiates both difficult cores in that actual
+prefix, proves that their outputs plus the five padding products equal
+the old eight-product scalar, and proves
+
+  original_core1_suffix_lower_four
+  original_core2_suffix_lower_four.
+
+These endpoints have no unproved rank, correlation, or lower-bound
+hypothesis. They concern these explicit cores; they do not classify every
+rank-sixteen prefix or every promise. Even granting all eight old products
+in addition to each core's signals still requires four more gates.
+
+3. All adjacent two-one cases are also excluded in writing
+
+After stripping trailing two-direction gates, suppose the two one-direction
+gates are adjacent. The earlier gates have independent fresh pairs. Write
+the two terminal products as (c+U)W and (d+A+alpha*h)L. The scalar derivative
+forces L to be raw affine.
+
+If L involves c, either swap the last two gates to reach the solved one-zero
+case, or the scalar identity forces an optimal nonsingular scalar among
+the old gates. Old-gate rigidity and a single affine split then suffice.
+
+If L does not involve c, nonsingularity forces alpha=0 and W,L to be
+independent raw affine functions. Port coefficient comparison again gives
+either one common feedback sum or one exceptional source. The new trees
+handle both terminal products: depending on the decoder, absorb them into
+two groups of reference products, or retain one product and compress a
+group. The full-XOR and decoder-preservation properties hold with the same
+9/8/6 budgets.
+
+The complete proof is rank16_structure_adjacent_two_one.txt. It passed two
+independent algebra/tree reviews. The finite audit checked 65,536 normalized
+four-gate charts, 6,144 nonsingular scalar outputs, and 146,304 constructed
+decoder leaves. This is a written exclusion, not a Lean classification.
+An independently implemented second checker reproduced exactly the same
+6,144 nonsingular cases and 146,304 passing decoder leaves.
+
+Consequently, the remaining rank-sixteen gate-nine case specifically has
+at least one two-direction gate between the two one-direction gates.
+
+A separate short argument also excludes the smallest core:
+
+Every three-gate core on four raw directions computing a nonsingular
+quadratic, padded by six independent products, is excluded. Query a raw
+operand of gate one. That gate becomes affine, gate two becomes quadratic,
+and the scalar identity makes gate three quadratic as well. The remaining
+core has three affine directions. Its quadratic gate-two value h and
+q+h each need at most one affine product, so two reference products sum
+to q and preserve every decoder simultaneously. Six padding products give
+(1,8). An earlier scalar appearance uses the established early-target case.
+
+The general geometric argument is written in late_targets_three_gate_core.txt.
+SmallQuadraticProduct.lean checks the exact one-product factorization for
+a quadratic in three affine directions, with arbitrary affine offset.
+This small-core proof is subsumed by the two structural exclusions above,
+but supplies a simpler independent route and its own checked algebra.
+
+4. A broader later-target class is excluded in writing
+
+No complete twelve-gate depth-two circuit computes the pair if its sources
+are raw quadratic products with jointly independent operand directions,
+and every later gate uses only raw affine functions and those sources.
+There may be any number of sources and arbitrary interactions between
+sources within a later gate.
+
+If the outputs are globally quadratic, source independence permits removing
+feedback without adding gates. Otherwise, the highest cubic or quartic
+part and the promise force a promise normal into at most two source planes.
+A compatible codimension-two promised slice makes two source gates free.
+The remaining source directions stay independent, so the restricted circuit
+normalizes to at most ten raw-affine products. The three target ranks on
+that slice are at least fourteen, contradicting 42 <= 40.
+
+Full proof: late_targets_independent_sources.txt. The two-source proof
+late_targets_two_sources.txt also covers intersecting source planes.
+The finite exterior-algebra audit checks small spaces and quartic graphs.
+LateTargetsTwoSources.lean checks the exact two-source decoder expansion
+and source affineness on all nonzero operand-plane fibers. It does not
+formalize the exterior-algebra or rank proof of the whole exclusion.
+Nested feedback, dependent collections of more than two source planes,
+and unrestricted gate-ten/gate-eleven circuits remain outside this result.
+
+5. Useful limits and the remaining obstacle
+
+The fixed-prefix sharp promised correlation bound 6144 cannot be extended
+to every optimal eight-product reference decomposition. The explicit actual-
+pair construction in rank16_structure_reference_probe.json has residual
+ranks (10,10) and exact promised correlation 8192 at affine mask 4118.
+Thus a proposed universal sharpening of the fixed certificate is false.
+This is not a counterexample to the desired lower bound.
+
+A different proposed shortcut, bounding the feedback graph's matching size
+from a reverse-phase mass above one half, also fails. The explicit genuine
+nine-gate, rank-sixteen prefix in late_targets_reverse_half.txt has graph
+K4,5 and relative reverse mass 17/32. Shared XOR feedback makes all four
+source activity bits flip together, so separate edges do not yield
+independent penalties. This family is already covered by the affine-switch
+exclusion; the counterexample only rules out that proposed pruning rule.
+
+For the remaining nonadjacent two-one pattern, the terminal gate is (T+u)*v with v
+raw affine. Restricting v deletes a gate and gives a smaller surplus-one
+problem, but loses too much in the current codimension/product budget.
+There is an additional exact cancellation identity: integrate the fresh
+coordinate T in the second-target correlation. The promise is unchanged,
+and the sum becomes twice a sum on an extra affine derivative condition,
+independent of the v condition. This is recorded carefully in
+late_targets_two_one_integration.txt. A sufficient uniform correlation
+bound after this recursion has not been proved.
+
+6. Verification and scope
+
+Run: python3 experiments/rank16_progress_lean_check.py
+
+Five new modules are freshly compiled and independently replayed, together
+with eight supporting modules. All 61 previously pinned Lean source files
+are checked unchanged. The remaining unchanged imports use the existing
+checked dependency cache. Printed axiom dependencies are limited to
+propext, Classical.choice, and Quot.sound; no proof placeholder or extra
+axiom is used. The receipt and hash manifest are
+certificates/rank16-progress-lean-replay.txt and
+certificates/rank16-progress-manifest.json.
+
+The full eighteen-gate endpoint must remain unclaimed until the nonadjacent
+two-one cases, unrestricted later targets, and all missing formal bridges
+are proved. A conditional wrapper is not a completion of that work.

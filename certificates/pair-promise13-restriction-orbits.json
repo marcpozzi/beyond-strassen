@@ -1,0 +1,775 @@
+{
+  "scope": "Nine affine first-product orbits; exact depth-one promised costs only. No unrestricted lower13.",
+  "dual_E_line": [
+    0,
+    1,
+    8,
+    9,
+    64,
+    65,
+    72,
+    73
+  ],
+  "plane_orbit_counts": {
+    "E_dependent": 262143,
+    "E_independent_h0": 1431300780,
+    "E_independent_each_h_nonzero": 1431650304
+  },
+  "affine_GL2_rebasings_checked": 6,
+  "cases": [
+    {
+      "orbit": "E-dependent",
+      "normal_pair": [
+        1,
+        8
+      ],
+      "rank_drop_flags": 0,
+      "depth_one_lower": 14,
+      "depth_one_upper": 14,
+      "upper_source": "full14 restricted",
+      "coherent_completion_half_rank_profiles": [
+        [
+          9,
+          9,
+          9
+        ],
+        [
+          9,
+          9,
+          9
+        ],
+        [
+          9,
+          9,
+          9
+        ],
+        [
+          9,
+          9,
+          9
+        ]
+      ],
+      "minimum_half_rank_sum": 27
+    },
+    {
+      "orbit": "E-independent-isotropic",
+      "normal_pair": [
+        1,
+        2
+      ],
+      "rank_drop_flags": 0,
+      "depth_one_lower": 14,
+      "depth_one_upper": 14,
+      "upper_source": "full14 restricted",
+      "coherent_completion_half_rank_profiles": [
+        [
+          9,
+          9,
+          9
+        ],
+        [
+          9,
+          9,
+          9
+        ],
+        [
+          9,
+          9,
+          9
+        ],
+        [
+          9,
+          9,
+          9
+        ]
+      ],
+      "minimum_half_rank_sum": 27
+    },
+    {
+      "orbit": "E-independent-h-nonzero",
+      "canonical_normal_pair": [
+        1,
+        512
+      ],
+      "normal_pair": [
+        1,
+        512
+      ],
+      "rank_drop_flags": 2,
+      "depth_one_lower": 13,
+      "depth_one_upper": 13,
+      "gates": [
+        [
+          229,
+          4096
+        ],
+        [
+          144,
+          11776
+        ],
+        [
+          260,
+          98304
+        ],
+        [
+          153,
+          134656
+        ],
+        [
+          8,
+          2560
+        ],
+        [
+          103,
+          5632
+        ],
+        [
+          2,
+          17920
+        ],
+        [
+          36,
+          67072
+        ],
+        [
+          157,
+          131072
+        ],
+        [
+          245,
+          5120
+        ],
+        [
+          18,
+          24576
+        ],
+        [
+          292,
+          32768
+        ],
+        [
+          189,
+          132096
+        ]
+      ],
+      "outputs": [
+        8176,
+        7695
+      ],
+      "upper_source": "explicit rank4+5+4 completion",
+      "search_trials": 6,
+      "promise_assignments": 196608,
+      "coherent_completion_half_rank_profiles": [
+        [
+          9,
+          9,
+          9
+        ],
+        [
+          9,
+          8,
+          9
+        ],
+        [
+          9,
+          9,
+          9
+        ],
+        [
+          9,
+          8,
+          9
+        ]
+      ],
+      "minimum_half_rank_sum": 26
+    },
+    {
+      "orbit": "E-independent-h-nonzero",
+      "canonical_normal_pair": [
+        1,
+        1024
+      ],
+      "normal_pair": [
+        1,
+        1024
+      ],
+      "rank_drop_flags": 1,
+      "depth_one_lower": 13,
+      "depth_one_upper": 13,
+      "gates": [
+        [
+          316,
+          15360
+        ],
+        [
+          359,
+          36352
+        ],
+        [
+          473,
+          89088
+        ],
+        [
+          119,
+          154624
+        ],
+        [
+          500,
+          2048
+        ],
+        [
+          428,
+          26112
+        ],
+        [
+          99,
+          37888
+        ],
+        [
+          249,
+          66048
+        ],
+        [
+          115,
+          136704
+        ],
+        [
+          302,
+          8704
+        ],
+        [
+          67,
+          49152
+        ],
+        [
+          509,
+          84992
+        ],
+        [
+          87,
+          131072
+        ]
+      ],
+      "outputs": [
+        7695,
+        8176
+      ],
+      "upper_source": "explicit rank4+5+4 completion",
+      "search_trials": 5,
+      "promise_assignments": 196608,
+      "coherent_completion_half_rank_profiles": [
+        [
+          9,
+          9,
+          9
+        ],
+        [
+          9,
+          9,
+          9
+        ],
+        [
+          8,
+          9,
+          9
+        ],
+        [
+          8,
+          9,
+          9
+        ]
+      ],
+      "minimum_half_rank_sum": 26
+    },
+    {
+      "orbit": "E-independent-h-nonzero",
+      "canonical_normal_pair": [
+        1,
+        1536
+      ],
+      "normal_pair": [
+        1,
+        1536
+      ],
+      "rank_drop_flags": 3,
+      "depth_one_lower": 13,
+      "depth_one_upper": 13,
+      "gates": [
+        [
+          278,
+          98304
+        ],
+        [
+          16,
+          16384
+        ],
+        [
+          32,
+          143360
+        ],
+        [
+          64,
+          512
+        ],
+        [
+          18,
+          118784
+        ],
+        [
+          36,
+          196608
+        ],
+        [
+          72,
+          1024
+        ],
+        [
+          176,
+          12288
+        ],
+        [
+          306,
+          110592
+        ],
+        [
+          8,
+          3584
+        ],
+        [
+          128,
+          4096
+        ],
+        [
+          256,
+          45056
+        ],
+        [
+          1,
+          3072
+        ]
+      ],
+      "outputs": [
+        3855,
+        8176
+      ],
+      "upper_source": "delete a vanishing gate from full14",
+      "search_trials": 0,
+      "promise_assignments": 196608,
+      "coherent_completion_half_rank_profiles": [
+        [
+          9,
+          9,
+          9
+        ],
+        [
+          9,
+          8,
+          9
+        ],
+        [
+          8,
+          9,
+          9
+        ],
+        [
+          8,
+          8,
+          9
+        ]
+      ],
+      "minimum_half_rank_sum": 25
+    },
+    {
+      "orbit": "E-independent-h-nonzero",
+      "canonical_normal_pair": [
+        1,
+        2048
+      ],
+      "normal_pair": [
+        278,
+        98304
+      ],
+      "rank_drop_flags": 7,
+      "depth_one_lower": 13,
+      "depth_one_upper": 13,
+      "gates": [
+        [
+          16,
+          16384
+        ],
+        [
+          32,
+          143360
+        ],
+        [
+          64,
+          512
+        ],
+        [
+          18,
+          118784
+        ],
+        [
+          36,
+          196608
+        ],
+        [
+          72,
+          1024
+        ],
+        [
+          176,
+          12288
+        ],
+        [
+          306,
+          110592
+        ],
+        [
+          8,
+          3584
+        ],
+        [
+          128,
+          4096
+        ],
+        [
+          256,
+          45056
+        ],
+        [
+          1,
+          1536
+        ],
+        [
+          1,
+          3072
+        ]
+      ],
+      "outputs": [
+        3975,
+        6136
+      ],
+      "upper_source": "delete a vanishing gate from full14",
+      "search_trials": 0,
+      "promise_assignments": 196608,
+      "coherent_completion_half_rank_profiles": [
+        [
+          9,
+          9,
+          9
+        ],
+        [
+          9,
+          8,
+          8
+        ],
+        [
+          8,
+          9,
+          8
+        ],
+        [
+          8,
+          8,
+          9
+        ]
+      ],
+      "minimum_half_rank_sum": 25
+    },
+    {
+      "orbit": "E-independent-h-nonzero",
+      "canonical_normal_pair": [
+        1,
+        2560
+      ],
+      "normal_pair": [
+        16,
+        16384
+      ],
+      "rank_drop_flags": 5,
+      "depth_one_lower": 13,
+      "depth_one_upper": 13,
+      "gates": [
+        [
+          278,
+          98304
+        ],
+        [
+          32,
+          143360
+        ],
+        [
+          64,
+          512
+        ],
+        [
+          18,
+          118784
+        ],
+        [
+          36,
+          196608
+        ],
+        [
+          72,
+          1024
+        ],
+        [
+          176,
+          12288
+        ],
+        [
+          306,
+          110592
+        ],
+        [
+          8,
+          3584
+        ],
+        [
+          128,
+          4096
+        ],
+        [
+          256,
+          45056
+        ],
+        [
+          1,
+          1536
+        ],
+        [
+          1,
+          3072
+        ]
+      ],
+      "outputs": [
+        3975,
+        6136
+      ],
+      "upper_source": "delete a vanishing gate from full14",
+      "search_trials": 0,
+      "promise_assignments": 196608,
+      "coherent_completion_half_rank_profiles": [
+        [
+          9,
+          9,
+          9
+        ],
+        [
+          9,
+          9,
+          8
+        ],
+        [
+          8,
+          9,
+          8
+        ],
+        [
+          8,
+          9,
+          9
+        ]
+      ],
+      "minimum_half_rank_sum": 25
+    },
+    {
+      "orbit": "E-independent-h-nonzero",
+      "canonical_normal_pair": [
+        1,
+        3072
+      ],
+      "normal_pair": [
+        18,
+        118784
+      ],
+      "rank_drop_flags": 6,
+      "depth_one_lower": 13,
+      "depth_one_upper": 13,
+      "gates": [
+        [
+          278,
+          98304
+        ],
+        [
+          16,
+          16384
+        ],
+        [
+          32,
+          143360
+        ],
+        [
+          64,
+          512
+        ],
+        [
+          36,
+          196608
+        ],
+        [
+          72,
+          1024
+        ],
+        [
+          176,
+          12288
+        ],
+        [
+          306,
+          110592
+        ],
+        [
+          8,
+          3584
+        ],
+        [
+          128,
+          4096
+        ],
+        [
+          256,
+          45056
+        ],
+        [
+          1,
+          1536
+        ],
+        [
+          1,
+          3072
+        ]
+      ],
+      "outputs": [
+        3983,
+        6128
+      ],
+      "upper_source": "delete a vanishing gate from full14",
+      "search_trials": 0,
+      "promise_assignments": 196608,
+      "coherent_completion_half_rank_profiles": [
+        [
+          9,
+          9,
+          9
+        ],
+        [
+          9,
+          8,
+          8
+        ],
+        [
+          9,
+          9,
+          8
+        ],
+        [
+          9,
+          8,
+          9
+        ]
+      ],
+      "minimum_half_rank_sum": 25
+    },
+    {
+      "orbit": "E-independent-h-nonzero",
+      "canonical_normal_pair": [
+        1,
+        3584
+      ],
+      "normal_pair": [
+        1,
+        3584
+      ],
+      "rank_drop_flags": 4,
+      "depth_one_lower": 13,
+      "depth_one_upper": 13,
+      "gates": [
+        [
+          246,
+          17408
+        ],
+        [
+          285,
+          45056
+        ],
+        [
+          461,
+          77824
+        ],
+        [
+          82,
+          144896
+        ],
+        [
+          8,
+          2048
+        ],
+        [
+          228,
+          22016
+        ],
+        [
+          317,
+          32768
+        ],
+        [
+          201,
+          66048
+        ],
+        [
+          118,
+          135680
+        ],
+        [
+          18,
+          8704
+        ],
+        [
+          25,
+          49152
+        ],
+        [
+          237,
+          82944
+        ],
+        [
+          86,
+          131072
+        ]
+      ],
+      "outputs": [
+        8176,
+        511
+      ],
+      "upper_source": "explicit rank4+5+4 completion",
+      "search_trials": 5,
+      "promise_assignments": 196608,
+      "coherent_completion_half_rank_profiles": [
+        [
+          9,
+          9,
+          9
+        ],
+        [
+          9,
+          9,
+          8
+        ],
+        [
+          9,
+          9,
+          8
+        ],
+        [
+          9,
+          9,
+          9
+        ]
+      ],
+      "minimum_half_rank_sum": 26
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "scope": "One active rank-six four-gate scalar circuit; all256 constant port offsets checked independently. No universal affine-tree assertion.",
+  "raw_ports": [
+    1,
+    2,
+    0,
+    4,
+    8,
+    16,
+    13,
+    32
+  ],
+  "feedback": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "output_mask": 13,
+  "gate_anf_monomial_masks": [
+    [
+      3
+    ],
+    [
+      7
+    ],
+    [
+      15,
+      24
+    ],
+    [
+      15,
+      33,
+      36,
+      40
+    ]
+  ],
+  "target_anf_monomial_masks": [
+    3,
+    24,
+    33,
+    36,
+    40
+  ],
+  "target_rank": 6,
+  "gate_independence_mod_affine": 4,
+  "higher_degree_image_rank": 2,
+  "port_offsets_giving_affine_output_difference": [
+    0,
+    2,
+    9,
+    11,
+    17,
+    19,
+    24,
+    26,
+    32,
+    34,
+    41,
+    43,
+    49,
+    51,
+    56,
+    58,
+    65,
+    67,
+    72,
+    74,
+    80,
+    82,
+    89,
+    91,
+    97,
+    99,
+    104,
+    106,
+    112,
+    114,
+    121,
+    123,
+    128,
+    130,
+    137,
+    139,
+    145,
+    147,
+    152,
+    154,
+    160,
+    162,
+    169,
+    171,
+    177,
+    179,
+    184,
+    186,
+    193,
+    195,
+    200,
+    202,
+    208,
+    210,
+    217,
+    219,
+    225,
+    227,
+    232,
+    234,
+    240,
+    242,
+    249,
+    251
+  ],
+  "all_valid_offsets_are_ordinary_input_translations": true,
+  "raw_rank_seven_quadratic_port_lift_exists": false,
+  "proposed_c_then_d_leaf_profile": [
+    2,
+    2,
+    2
+  ],
+  "padded_five_products_leaf_profile": [
+    12,
+    2,
+    12
+  ],
+  "proposed_c_then_d_six_reference_leaf_possible": false,
+  "all_affine_tree_criterion_refuted": false,
+  "source_sha256": "b8a5f951d4e63a8d629a069a6e3da5b073b6ac5f7d7db78ae0cd6154e521714f"
+}

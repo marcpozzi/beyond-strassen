@@ -1,0 +1,1571 @@
+{
+  "total_orbits": 496,
+  "root_orbit": 0,
+  "root_bounds": {
+    "baseline_no_pair_floor": 17,
+    "unconditional18_pair11": 18,
+    "surplus1_proven_floors": 18,
+    "dim2_tight_cap_14": 18,
+    "dim2_all_bilinear_ub": 18,
+    "dim3_all_gap_plus1": 19,
+    "dim3_all_bilinear_ub": 21
+  },
+  "proven_floors": {
+    "19": 8,
+    "100": 10,
+    "191": 12
+  },
+  "dim2_audit": {
+    "total": 14,
+    "tight_count_under_u18": 11,
+    "tight_count_under_proven": 11,
+    "open_orbits": [
+      19,
+      100,
+      191
+    ],
+    "orbits": [
+      {
+        "orbit": 7,
+        "basis": [
+          128,
+          256
+        ],
+        "active_vars": 9,
+        "rank_spectrum": [
+          3,
+          0,
+          0
+        ],
+        "bound_baseline": 6,
+        "bound_u18": 6,
+        "bound_proven": 6,
+        "bilinear_ub": 6,
+        "tight_under_u18": true,
+        "tight_under_proven": true
+      },
+      {
+        "orbit": 11,
+        "basis": [
+          160,
+          256
+        ],
+        "active_vars": 12,
+        "rank_spectrum": [
+          1,
+          2,
+          0
+        ],
+        "bound_baseline": 9,
+        "bound_u18": 9,
+        "bound_proven": 9,
+        "bilinear_ub": 9,
+        "tight_under_u18": true,
+        "tight_under_proven": true
+      },
+      {
+        "orbit": 13,
+        "basis": [
+          32,
+          128
+        ],
+        "active_vars": 12,
+        "rank_spectrum": [
+          2,
+          1,
+          0
+        ],
+        "bound_baseline": 6,
+        "bound_u18": 6,
+        "bound_proven": 6,
+        "bilinear_ub": 6,
+        "tight_under_u18": true,
+        "tight_under_proven": true
+      },
+      {
+        "orbit": 15,
+        "basis": [
+          96,
+          128
+        ],
+        "active_vars": 15,
+        "rank_spectrum": [
+          1,
+          2,
+          0
+        ],
+        "bound_baseline": 9,
+        "bound_u18": 9,
+        "bound_proven": 9,
+        "bilinear_ub": 9,
+        "tight_under_u18": true,
+        "tight_under_proven": true
+      },
+      {
+        "orbit": 19,
+        "basis": [
+          176,
+          272
+        ],
+        "active_vars": 12,
+        "rank_spectrum": [
+          0,
+          3,
+          0
+        ],
+        "bound_baseline": 7,
+        "bound_u18": 7,
+        "bound_proven": 8,
+        "bilinear_ub": 9,
+        "tight_under_u18": false,
+        "tight_under_proven": false
+      },
+      {
+        "orbit": 23,
+        "basis": [
+          80,
+          160
+        ],
+        "active_vars": 15,
+        "rank_spectrum": [
+          0,
+          3,
+          0
+        ],
+        "bound_baseline": 9,
+        "bound_u18": 9,
+        "bound_proven": 9,
+        "bilinear_ub": 9,
+        "tight_under_u18": true,
+        "tight_under_proven": true
+      },
+      {
+        "orbit": 37,
+        "basis": [
+          68,
+          160
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          3,
+          0
+        ],
+        "bound_baseline": 12,
+        "bound_u18": 12,
+        "bound_proven": 12,
+        "bilinear_ub": 12,
+        "tight_under_u18": true,
+        "tight_under_proven": true
+      },
+      {
+        "orbit": 43,
+        "basis": [
+          84,
+          256
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          1,
+          0,
+          2
+        ],
+        "bound_baseline": 12,
+        "bound_u18": 12,
+        "bound_proven": 12,
+        "bilinear_ub": 12,
+        "tight_under_u18": true,
+        "tight_under_proven": true
+      },
+      {
+        "orbit": 46,
+        "basis": [
+          20,
+          64
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          1,
+          1,
+          1
+        ],
+        "bound_baseline": 9,
+        "bound_u18": 9,
+        "bound_proven": 9,
+        "bilinear_ub": 9,
+        "tight_under_u18": true,
+        "tight_under_proven": true
+      },
+      {
+        "orbit": 49,
+        "basis": [
+          84,
+          160
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          1,
+          2
+        ],
+        "bound_baseline": 12,
+        "bound_u18": 12,
+        "bound_proven": 12,
+        "bilinear_ub": 12,
+        "tight_under_u18": true,
+        "tight_under_proven": true
+      },
+      {
+        "orbit": 53,
+        "basis": [
+          20,
+          96
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          2,
+          1
+        ],
+        "bound_baseline": 12,
+        "bound_u18": 12,
+        "bound_proven": 12,
+        "bilinear_ub": 12,
+        "tight_under_u18": true,
+        "tight_under_proven": true
+      },
+      {
+        "orbit": 64,
+        "basis": [
+          20,
+          68
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          3,
+          0
+        ],
+        "bound_baseline": 9,
+        "bound_u18": 9,
+        "bound_proven": 9,
+        "bilinear_ub": 9,
+        "tight_under_u18": true,
+        "tight_under_proven": true
+      },
+      {
+        "orbit": 100,
+        "basis": [
+          92,
+          140
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          1,
+          2
+        ],
+        "bound_baseline": 9,
+        "bound_u18": 9,
+        "bound_proven": 10,
+        "bilinear_ub": 12,
+        "tight_under_u18": false,
+        "tight_under_proven": false
+      },
+      {
+        "orbit": 191,
+        "basis": [
+          94,
+          266
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          0,
+          3
+        ],
+        "bound_baseline": 10,
+        "bound_u18": 11,
+        "bound_proven": 12,
+        "bilinear_ub": 15,
+        "tight_under_u18": false,
+        "tight_under_proven": false
+      }
+    ]
+  },
+  "propagation_over_u18": {
+    "total_lifted_orbits": 26,
+    "by_dim": {
+      "2": 3,
+      "3": 6,
+      "4": 15,
+      "5": 2
+    },
+    "lifted_orbits": [
+      {
+        "orbit": 19,
+        "dim": 2,
+        "basis": [
+          176,
+          272
+        ],
+        "bound_u18": 7,
+        "bound_proven": 8,
+        "delta": 1,
+        "rule_proven": "floor(8)"
+      },
+      {
+        "orbit": 100,
+        "dim": 2,
+        "basis": [
+          92,
+          140
+        ],
+        "bound_u18": 9,
+        "bound_proven": 10,
+        "delta": 1,
+        "rule_proven": "floor(10)"
+      },
+      {
+        "orbit": 191,
+        "dim": 2,
+        "basis": [
+          94,
+          266
+        ],
+        "bound_u18": 11,
+        "bound_proven": 12,
+        "delta": 1,
+        "rule_proven": "floor(12)"
+      },
+      {
+        "orbit": 28,
+        "dim": 3,
+        "basis": [
+          64,
+          176,
+          272
+        ],
+        "bound_u18": 10,
+        "bound_proven": 11,
+        "delta": 1,
+        "rule_proven": "elim(hp=0,c=19,g=3)"
+      },
+      {
+        "orbit": 76,
+        "dim": 3,
+        "basis": [
+          68,
+          176,
+          272
+        ],
+        "bound_u18": 13,
+        "bound_proven": 14,
+        "delta": 1,
+        "rule_proven": "elim(hp=0,c=19,g=6)"
+      },
+      {
+        "orbit": 131,
+        "dim": 3,
+        "basis": [
+          4,
+          88,
+          136
+        ],
+        "bound_u18": 10,
+        "bound_proven": 11,
+        "delta": 1,
+        "rule_proven": "elim(hp=0,c=19,g=3)"
+      },
+      {
+        "orbit": 199,
+        "dim": 3,
+        "basis": [
+          94,
+          160,
+          266
+        ],
+        "bound_u18": 12,
+        "bound_proven": 13,
+        "delta": 1,
+        "rule_proven": "cut"
+      },
+      {
+        "orbit": 209,
+        "dim": 3,
+        "basis": [
+          10,
+          224,
+          276
+        ],
+        "bound_u18": 12,
+        "bound_proven": 13,
+        "delta": 1,
+        "rule_proven": "cut"
+      },
+      {
+        "orbit": 419,
+        "dim": 3,
+        "basis": [
+          95,
+          161,
+          267
+        ],
+        "bound_u18": 12,
+        "bound_proven": 13,
+        "delta": 1,
+        "rule_proven": "cut"
+      },
+      {
+        "orbit": 93,
+        "dim": 4,
+        "basis": [
+          4,
+          64,
+          176,
+          272
+        ],
+        "bound_u18": 13,
+        "bound_proven": 14,
+        "delta": 1,
+        "rule_proven": "elim(hp=0,c=28,g=3)"
+      },
+      {
+        "orbit": 125,
+        "dim": 4,
+        "basis": [
+          12,
+          64,
+          176,
+          272
+        ],
+        "bound_u18": 13,
+        "bound_proven": 14,
+        "delta": 1,
+        "rule_proven": "elim(hp=0,c=28,g=3)"
+      },
+      {
+        "orbit": 130,
+        "dim": 4,
+        "basis": [
+          4,
+          88,
+          136,
+          256
+        ],
+        "bound_u18": 13,
+        "bound_proven": 14,
+        "delta": 1,
+        "rule_proven": "elim(hp=0,c=28,g=3)"
+      },
+      {
+        "orbit": 141,
+        "dim": 4,
+        "basis": [
+          4,
+          88,
+          136,
+          264
+        ],
+        "bound_u18": 13,
+        "bound_proven": 14,
+        "delta": 1,
+        "rule_proven": "elim(hp=0,c=28,g=3)"
+      },
+      {
+        "orbit": 147,
+        "dim": 4,
+        "basis": [
+          28,
+          68,
+          136,
+          264
+        ],
+        "bound_u18": 13,
+        "bound_proven": 14,
+        "delta": 1,
+        "rule_proven": "elim(hp=2,c=28,g=3)"
+      },
+      {
+        "orbit": 269,
+        "dim": 4,
+        "basis": [
+          10,
+          68,
+          176,
+          272
+        ],
+        "bound_u18": 13,
+        "bound_proven": 14,
+        "delta": 1,
+        "rule_proven": "elim(hp=0,c=76,g=0)"
+      },
+      {
+        "orbit": 271,
+        "dim": 4,
+        "basis": [
+          10,
+          68,
+          160,
+          304
+        ],
+        "bound_u18": 13,
+        "bound_proven": 14,
+        "delta": 1,
+        "rule_proven": "elim(hp=0,c=76,g=0)"
+      },
+      {
+        "orbit": 272,
+        "dim": 4,
+        "basis": [
+          58,
+          68,
+          154,
+          266
+        ],
+        "bound_u18": 13,
+        "bound_proven": 14,
+        "delta": 1,
+        "rule_proven": "elim(hp=1,c=76,g=0)"
+      },
+      {
+        "orbit": 273,
+        "dim": 4,
+        "basis": [
+          10,
+          116,
+          160,
+          304
+        ],
+        "bound_u18": 13,
+        "bound_proven": 14,
+        "delta": 1,
+        "rule_proven": "cut"
+      },
+      {
+        "orbit": 326,
+        "dim": 4,
+        "basis": [
+          8,
+          98,
+          134,
+          258
+        ],
+        "bound_u18": 13,
+        "bound_proven": 14,
+        "delta": 1,
+        "rule_proven": "elim(hp=0,c=76,g=0)"
+      },
+      {
+        "orbit": 327,
+        "dim": 4,
+        "basis": [
+          10,
+          98,
+          134,
+          258
+        ],
+        "bound_u18": 13,
+        "bound_proven": 14,
+        "delta": 1,
+        "rule_proven": "elim(hp=0,c=76,g=0)"
+      },
+      {
+        "orbit": 330,
+        "dim": 4,
+        "basis": [
+          12,
+          96,
+          134,
+          258
+        ],
+        "bound_u18": 13,
+        "bound_proven": 14,
+        "delta": 1,
+        "rule_proven": "elim(hp=0,c=76,g=0)"
+      },
+      {
+        "orbit": 331,
+        "dim": 4,
+        "basis": [
+          12,
+          98,
+          134,
+          258
+        ],
+        "bound_u18": 13,
+        "bound_proven": 14,
+        "delta": 1,
+        "rule_proven": "elim(hp=0,c=76,g=0)"
+      },
+      {
+        "orbit": 334,
+        "dim": 4,
+        "basis": [
+          8,
+          100,
+          134,
+          258
+        ],
+        "bound_u18": 13,
+        "bound_proven": 14,
+        "delta": 1,
+        "rule_proven": "elim(hp=0,c=76,g=0)"
+      },
+      {
+        "orbit": 335,
+        "dim": 4,
+        "basis": [
+          10,
+          100,
+          134,
+          258
+        ],
+        "bound_u18": 13,
+        "bound_proven": 14,
+        "delta": 1,
+        "rule_proven": "elim(hp=0,c=76,g=0)"
+      },
+      {
+        "orbit": 363,
+        "dim": 5,
+        "basis": [
+          8,
+          38,
+          68,
+          134,
+          258
+        ],
+        "bound_u18": 13,
+        "bound_proven": 14,
+        "delta": 1,
+        "rule_proven": "elim(hp=0,c=93,g=0)"
+      },
+      {
+        "orbit": 434,
+        "dim": 5,
+        "basis": [
+          1,
+          32,
+          84,
+          128,
+          266
+        ],
+        "bound_u18": 13,
+        "bound_proven": 14,
+        "delta": 1,
+        "rule_proven": "elim(hp=2,c=326,g=0)"
+      }
+    ]
+  },
+  "dim3_audit": {
+    "total": 68,
+    "tight_count_under_dim2_ub": 41,
+    "gap_count_under_dim2_ub": 27,
+    "single_orbit_lifts_for_19": [
+      31,
+      169,
+      170,
+      173,
+      199,
+      200,
+      210,
+      232,
+      419
+    ],
+    "minimal_pair_lifts_over_dim2_ub": [
+      [
+        31,
+        169
+      ],
+      [
+        31,
+        170
+      ],
+      [
+        31,
+        173
+      ],
+      [
+        31,
+        199
+      ],
+      [
+        31,
+        200
+      ],
+      [
+        31,
+        210
+      ],
+      [
+        31,
+        232
+      ],
+      [
+        31,
+        419
+      ],
+      [
+        169,
+        170
+      ],
+      [
+        169,
+        173
+      ],
+      [
+        169,
+        199
+      ],
+      [
+        169,
+        200
+      ],
+      [
+        169,
+        210
+      ],
+      [
+        169,
+        232
+      ],
+      [
+        169,
+        419
+      ],
+      [
+        170,
+        173
+      ],
+      [
+        170,
+        199
+      ],
+      [
+        170,
+        200
+      ],
+      [
+        170,
+        210
+      ],
+      [
+        170,
+        232
+      ],
+      [
+        170,
+        419
+      ],
+      [
+        173,
+        199
+      ],
+      [
+        173,
+        200
+      ],
+      [
+        173,
+        210
+      ],
+      [
+        173,
+        232
+      ],
+      [
+        173,
+        419
+      ],
+      [
+        199,
+        200
+      ],
+      [
+        199,
+        210
+      ],
+      [
+        199,
+        232
+      ],
+      [
+        199,
+        419
+      ],
+      [
+        200,
+        210
+      ],
+      [
+        200,
+        232
+      ],
+      [
+        200,
+        419
+      ],
+      [
+        210,
+        232
+      ],
+      [
+        210,
+        419
+      ],
+      [
+        232,
+        419
+      ]
+    ],
+    "minimal_pair_lifts_over_proven": [
+      [
+        31,
+        169
+      ],
+      [
+        31,
+        170
+      ],
+      [
+        31,
+        173
+      ],
+      [
+        31,
+        199
+      ],
+      [
+        31,
+        200
+      ],
+      [
+        31,
+        210
+      ],
+      [
+        31,
+        232
+      ],
+      [
+        31,
+        419
+      ],
+      [
+        169,
+        170
+      ],
+      [
+        169,
+        173
+      ],
+      [
+        169,
+        199
+      ],
+      [
+        169,
+        200
+      ],
+      [
+        169,
+        210
+      ],
+      [
+        169,
+        232
+      ],
+      [
+        169,
+        419
+      ],
+      [
+        170,
+        173
+      ],
+      [
+        170,
+        199
+      ],
+      [
+        170,
+        200
+      ],
+      [
+        170,
+        210
+      ],
+      [
+        170,
+        419
+      ],
+      [
+        173,
+        199
+      ],
+      [
+        173,
+        200
+      ],
+      [
+        173,
+        210
+      ],
+      [
+        173,
+        232
+      ],
+      [
+        173,
+        419
+      ],
+      [
+        199,
+        200
+      ],
+      [
+        199,
+        210
+      ],
+      [
+        199,
+        232
+      ],
+      [
+        199,
+        419
+      ],
+      [
+        200,
+        210
+      ],
+      [
+        200,
+        232
+      ],
+      [
+        200,
+        419
+      ],
+      [
+        210,
+        232
+      ],
+      [
+        210,
+        419
+      ],
+      [
+        232,
+        419
+      ]
+    ],
+    "gap_orbits": [
+      {
+        "orbit": 31,
+        "basis": [
+          88,
+          160,
+          264
+        ],
+        "active_vars": 15,
+        "rank_spectrum": [
+          0,
+          7,
+          0
+        ],
+        "bound_proven": 10,
+        "bound_dim2_ub": 10,
+        "bilinear_ub": 15,
+        "gap": 5,
+        "lifts_dim8_at_ub": [
+          1,
+          414,
+          493
+        ]
+      },
+      {
+        "orbit": 50,
+        "basis": [
+          32,
+          84,
+          128
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          2,
+          1,
+          4
+        ],
+        "bound_proven": 12,
+        "bound_dim2_ub": 12,
+        "bilinear_ub": 15,
+        "gap": 3,
+        "lifts_dim8_at_ub": []
+      },
+      {
+        "orbit": 54,
+        "basis": [
+          20,
+          96,
+          128
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          1,
+          4,
+          2
+        ],
+        "bound_proven": 12,
+        "bound_dim2_ub": 12,
+        "bilinear_ub": 15,
+        "gap": 3,
+        "lifts_dim8_at_ub": []
+      },
+      {
+        "orbit": 85,
+        "basis": [
+          16,
+          96,
+          132
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          1,
+          5,
+          1
+        ],
+        "bound_proven": 12,
+        "bound_dim2_ub": 12,
+        "bilinear_ub": 15,
+        "gap": 3,
+        "lifts_dim8_at_ub": []
+      },
+      {
+        "orbit": 86,
+        "basis": [
+          96,
+          132,
+          272
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          6,
+          1
+        ],
+        "bound_proven": 12,
+        "bound_dim2_ub": 12,
+        "bilinear_ub": 15,
+        "gap": 3,
+        "lifts_dim8_at_ub": []
+      },
+      {
+        "orbit": 99,
+        "basis": [
+          92,
+          140,
+          256
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          1,
+          2,
+          4
+        ],
+        "bound_proven": 12,
+        "bound_dim2_ub": 12,
+        "bilinear_ub": 15,
+        "gap": 3,
+        "lifts_dim8_at_ub": []
+      },
+      {
+        "orbit": 105,
+        "basis": [
+          64,
+          140,
+          272
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          1,
+          3,
+          3
+        ],
+        "bound_proven": 12,
+        "bound_dim2_ub": 12,
+        "bilinear_ub": 15,
+        "gap": 3,
+        "lifts_dim8_at_ub": []
+      },
+      {
+        "orbit": 111,
+        "basis": [
+          12,
+          80,
+          160
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          5,
+          2
+        ],
+        "bound_proven": 12,
+        "bound_dim2_ub": 12,
+        "bilinear_ub": 15,
+        "gap": 3,
+        "lifts_dim8_at_ub": []
+      },
+      {
+        "orbit": 116,
+        "basis": [
+          96,
+          140,
+          272
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          4,
+          3
+        ],
+        "bound_proven": 12,
+        "bound_dim2_ub": 12,
+        "bilinear_ub": 15,
+        "gap": 3,
+        "lifts_dim8_at_ub": []
+      },
+      {
+        "orbit": 136,
+        "basis": [
+          12,
+          132,
+          340
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          6,
+          1
+        ],
+        "bound_proven": 12,
+        "bound_dim2_ub": 12,
+        "bilinear_ub": 15,
+        "gap": 3,
+        "lifts_dim8_at_ub": []
+      },
+      {
+        "orbit": 168,
+        "basis": [
+          10,
+          68,
+          160
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          7,
+          0
+        ],
+        "bound_proven": 13,
+        "bound_dim2_ub": 13,
+        "bilinear_ub": 15,
+        "gap": 2,
+        "lifts_dim8_at_ub": []
+      },
+      {
+        "orbit": 169,
+        "basis": [
+          68,
+          160,
+          266
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          3,
+          4
+        ],
+        "bound_proven": 13,
+        "bound_dim2_ub": 13,
+        "bilinear_ub": 18,
+        "gap": 5,
+        "lifts_dim8_at_ub": [
+          1,
+          414,
+          493
+        ]
+      },
+      {
+        "orbit": 170,
+        "basis": [
+          10,
+          160,
+          324
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          5,
+          2
+        ],
+        "bound_proven": 13,
+        "bound_dim2_ub": 13,
+        "bilinear_ub": 15,
+        "gap": 2,
+        "lifts_dim8_at_ub": [
+          1,
+          414,
+          493
+        ]
+      },
+      {
+        "orbit": 173,
+        "basis": [
+          110,
+          160,
+          266
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          3,
+          4
+        ],
+        "bound_proven": 12,
+        "bound_dim2_ub": 13,
+        "bilinear_ub": 18,
+        "gap": 5,
+        "lifts_dim8_at_ub": [
+          1,
+          414,
+          493
+        ]
+      },
+      {
+        "orbit": 174,
+        "basis": [
+          10,
+          100,
+          416
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          5,
+          2
+        ],
+        "bound_proven": 12,
+        "bound_dim2_ub": 12,
+        "bilinear_ub": 15,
+        "gap": 3,
+        "lifts_dim8_at_ub": []
+      },
+      {
+        "orbit": 180,
+        "basis": [
+          10,
+          100,
+          132
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          4,
+          3
+        ],
+        "bound_proven": 12,
+        "bound_dim2_ub": 13,
+        "bilinear_ub": 15,
+        "gap": 2,
+        "lifts_dim8_at_ub": []
+      },
+      {
+        "orbit": 181,
+        "basis": [
+          100,
+          132,
+          266
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          6,
+          1
+        ],
+        "bound_proven": 12,
+        "bound_dim2_ub": 12,
+        "bilinear_ub": 15,
+        "gap": 3,
+        "lifts_dim8_at_ub": []
+      },
+      {
+        "orbit": 195,
+        "basis": [
+          20,
+          202,
+          266
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          1,
+          3,
+          3
+        ],
+        "bound_proven": 12,
+        "bound_dim2_ub": 12,
+        "bilinear_ub": 15,
+        "gap": 3,
+        "lifts_dim8_at_ub": []
+      },
+      {
+        "orbit": 199,
+        "basis": [
+          94,
+          160,
+          266
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          1,
+          6
+        ],
+        "bound_proven": 13,
+        "bound_dim2_ub": 15,
+        "bilinear_ub": 18,
+        "gap": 3,
+        "lifts_dim8_at_ub": [
+          1,
+          414,
+          493
+        ]
+      },
+      {
+        "orbit": 200,
+        "basis": [
+          10,
+          84,
+          416
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          3,
+          4
+        ],
+        "bound_proven": 12,
+        "bound_dim2_ub": 15,
+        "bilinear_ub": 18,
+        "gap": 3,
+        "lifts_dim8_at_ub": [
+          1,
+          414,
+          493
+        ]
+      },
+      {
+        "orbit": 206,
+        "basis": [
+          30,
+          96,
+          266
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          5,
+          2
+        ],
+        "bound_proven": 12,
+        "bound_dim2_ub": 12,
+        "bilinear_ub": 15,
+        "gap": 3,
+        "lifts_dim8_at_ub": []
+      },
+      {
+        "orbit": 208,
+        "basis": [
+          20,
+          224,
+          266
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          4,
+          3
+        ],
+        "bound_proven": 12,
+        "bound_dim2_ub": 12,
+        "bilinear_ub": 15,
+        "gap": 3,
+        "lifts_dim8_at_ub": []
+      },
+      {
+        "orbit": 210,
+        "basis": [
+          20,
+          234,
+          266
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          2,
+          5
+        ],
+        "bound_proven": 12,
+        "bound_dim2_ub": 15,
+        "bilinear_ub": 18,
+        "gap": 3,
+        "lifts_dim8_at_ub": [
+          1,
+          414,
+          493
+        ]
+      },
+      {
+        "orbit": 211,
+        "basis": [
+          10,
+          244,
+          276
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          4,
+          3
+        ],
+        "bound_proven": 12,
+        "bound_dim2_ub": 12,
+        "bilinear_ub": 15,
+        "gap": 3,
+        "lifts_dim8_at_ub": []
+      },
+      {
+        "orbit": 232,
+        "basis": [
+          68,
+          154,
+          266
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          4,
+          3
+        ],
+        "bound_proven": 12,
+        "bound_dim2_ub": 12,
+        "bilinear_ub": 15,
+        "gap": 3,
+        "lifts_dim8_at_ub": [
+          1,
+          414,
+          493
+        ]
+      },
+      {
+        "orbit": 236,
+        "basis": [
+          20,
+          68,
+          266
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          3,
+          4
+        ],
+        "bound_proven": 12,
+        "bound_dim2_ub": 12,
+        "bilinear_ub": 15,
+        "gap": 3,
+        "lifts_dim8_at_ub": []
+      },
+      {
+        "orbit": 419,
+        "basis": [
+          95,
+          161,
+          267
+        ],
+        "active_vars": 18,
+        "rank_spectrum": [
+          0,
+          0,
+          7
+        ],
+        "bound_proven": 13,
+        "bound_dim2_ub": 16,
+        "bilinear_ub": 21,
+        "gap": 5,
+        "lifts_dim8_at_ub": [
+          414,
+          493
+        ]
+      }
+    ]
+  },
+  "dim8_children": {
+    "1": {
+      "basis": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256
+      ],
+      "bound_baseline": 17,
+      "bound_u18": 17,
+      "bound_proven": 17,
+      "bound_dim2_ub": 17,
+      "bound_dim3_plus1": 18,
+      "bound_dim3_ub": 19
+    },
+    "414": {
+      "basis": [
+        1,
+        4,
+        10,
+        16,
+        32,
+        64,
+        128,
+        256
+      ],
+      "bound_baseline": 17,
+      "bound_u18": 17,
+      "bound_proven": 17,
+      "bound_dim2_ub": 17,
+      "bound_dim3_plus1": 18,
+      "bound_dim3_ub": 21
+    },
+    "493": {
+      "basis": [
+        1,
+        2,
+        8,
+        20,
+        32,
+        68,
+        128,
+        256
+      ],
+      "bound_baseline": 16,
+      "bound_u18": 17,
+      "bound_proven": 17,
+      "bound_dim2_ub": 17,
+      "bound_dim3_plus1": 18,
+      "bound_dim3_ub": 21
+    }
+  }
+}

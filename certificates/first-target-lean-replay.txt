@@ -1,0 +1,80 @@
+All 48 previously pinned Lean sources are unchanged.
+Fresh output directory: /private/tmp/first-target-replay-1zyy504s
+Compile FirstTargetFourierLattice; exit 0
+'BeyondStrassen.FirstTargetFourierLattice.add_wire_divisibility' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetFourierLattice.program_divisibility' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetFourierLattice.correlation_divisibility' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetFourierLattice.nine_gate_lattice' depends on axioms: [propext, Quot.sound]
+Kernel replay FirstTargetFourierLattice; exit 0
+replaying FirstTargetFourierLattice
+Compile FirstTargetFullCubeLattice; exit 0
+'BeyondStrassen.FirstTargetFullCubeLattice.affine_input_representation' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetFullCubeLattice.affine_full_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.FirstTargetFullCubeLattice.initial_correlations_divisible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetFullCubeLattice.nine_gate_full_cube_lattice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay FirstTargetFullCubeLattice; exit 0
+replaying FirstTargetFullCubeLattice
+Compile FirstTargetNineSpectrum; exit 0
+'BeyondStrassen.FirstTargetNineSpectrum.integer_spectrum_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetNineSpectrum.local_coefficient_patterns' depends on axioms: [propext, Quot.sound]
+Kernel replay FirstTargetNineSpectrum; exit 0
+replaying FirstTargetNineSpectrum
+Compile FirstTargetElevenFresh; exit 0
+'BeyondStrassen.FirstTargetElevenFresh.affine_operands_of_affine_fiber_differences' depends on axioms: [propext,
+ Quot.sound]
+'BeyondStrassen.FirstTargetElevenFresh.affine_operands_of_matched_fibers' depends on axioms: [propext, Quot.sound]
+Kernel replay FirstTargetElevenFresh; exit 0
+replaying FirstTargetElevenFresh
+Compile FirstTargetGlobalReverseMass; exit 0
+'BeyondStrassen.FirstTargetGlobalReverseMass.mass_le' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetGlobalReverseMass.mass_eq_max_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay FirstTargetGlobalReverseMass; exit 0
+replaying FirstTargetGlobalReverseMass
+Compile FirstTargetReverseSemantics; exit 0
+'BeyondStrassen.FirstTargetReverseSemantics.eval_add' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetReverseSemantics.program_has_realization' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetReverseSemantics.realization_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetReverseSemantics.saturation_no_feedback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetReverseSemantics.program_saturation_no_feedback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetReverseSemantics.program_saturation_preserves_decoders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay FirstTargetReverseSemantics; exit 0
+replaying FirstTargetReverseSemantics
+Compile FirstTargetEightSaturation; exit 0
+'BeyondStrassen.FirstTargetEightSaturation.promise_full_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.FirstTargetEightSaturation.eight_gate_agreement_no_feedback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetEightSaturation.eight_gate_promise_no_feedback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetEightSaturation.scalar_kernel_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.FirstTargetEightSaturation.scalar_target_model' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetEightSaturation.scalar_initial_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetEightSaturation.scalar_eight_gate_promise_no_feedback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetEightSaturation.q_eight_gate_promise_no_feedback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay FirstTargetEightSaturation; exit 0
+replaying FirstTargetEightSaturation
+The complete first-nine raw-rank18 exclusion is a WRITTEN proof, not a Lean endpoint.
+The three-quarter fan classification remains a written proof.
+First-nine raw ranks16/17 and first-ten/eleven exclusions remain unresolved.
+UNPROVED: universal promise13, unrestricted pair14, matrix lower18.

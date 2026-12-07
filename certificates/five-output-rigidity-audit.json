@@ -1,0 +1,89 @@
+{
+  "checked": "finite algebra only; unrestricted lifting uses cited theorem",
+  "input_bits": 18,
+  "h5_basis": [
+    12,
+    53,
+    66,
+    151,
+    259
+  ],
+  "pencil": [
+    123,
+    174
+  ],
+  "nonzero_pencil_masks": [
+    123,
+    174,
+    213
+  ],
+  "h5_decoders": [
+    7,
+    11,
+    12
+  ],
+  "polar_ranks": [
+    18,
+    18,
+    18
+  ],
+  "pair_depth_one_lower_bound": 14,
+  "external_theorem": {
+    "authors": "Roland Mirwald and Claus-Peter Schnorr",
+    "year": 1992,
+    "theorem": "4.6: unrestricted and depth-one multiplicative complexities coincide for two quadratic Boolean outputs",
+    "doi": "10.1016/0304-3975(92)90235-8",
+    "primary_text": "https://www.academia.edu/122036468/The_multiplicative_complexity_of_quadratic_boolean_forms",
+    "independent_primary_confirmation": "https://arxiv.org/pdf/1407.6169"
+  },
+  "unrestricted_pair_lower_bound_using_external_theorem": 14,
+  "full_rank_three_space_basis": [
+    123,
+    174,
+    271
+  ],
+  "full_rank_three_space_decoders": [
+    7,
+    11,
+    17
+  ],
+  "full_rank_three_space_hyperplanes": [
+    [
+      174,
+      271,
+      417
+    ],
+    [
+      123,
+      271,
+      372
+    ],
+    [
+      213,
+      271,
+      474
+    ],
+    [
+      123,
+      174,
+      213
+    ],
+    [
+      174,
+      372,
+      474
+    ],
+    [
+      123,
+      417,
+      474
+    ],
+    [
+      213,
+      372,
+      417
+    ]
+  ],
+  "unrestricted_h5_lower_bound_using_external_theorem_and_last_cut": 15,
+  "lean_formalized": false
+}

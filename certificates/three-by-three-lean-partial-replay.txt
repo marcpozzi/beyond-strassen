@@ -1,0 +1,22 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'BeyondStrassen.Restriction.firstGateRestriction' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.lastCut' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.decode' does not depend on any axioms
+'PrivateVariables.eliminate_private' depends on axioms: [propext, Quot.sound]
+'PrivateVariables.eliminate_section' depends on axioms: [propext, Quot.sound]
+'PrivateVariables.peel_six' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.HardPair.lower' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ThreeByThreeLowerCore.eliminate' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ThreeByThreeLowerCore.cut' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ThreeByThreeLower.q_xor' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ThreeByThreeLower.three_by_three_private_row' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ThreeByThreeLower.three_by_three_lower17_of_bottom14' depends on axioms: [propext, Quot.sound]
+replaying Restriction
+replaying PrivateVariables
+replaying GuardedErasure
+replaying HardPair
+replaying ThreeByThreeLowerCore
+replaying ThreeByThreeLowerModel
+replaying ThreeByThreeLowerReduction
+Partial formalization verified: generic rules + actual three-private-bit reduction.
+Unconditional lower17 still requires the bottom14 certificate to be formalized.

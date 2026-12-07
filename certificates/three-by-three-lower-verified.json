@@ -1,0 +1,8 @@
+{
+  "verified_lower_bound": 17,
+  "nodes": 21,
+  "edges": 126,
+  "certificate_sha256": "8eaec79290b9e0c512bf574ed43d9053710d978146ec1c9ec0c26287bb8b2775",
+  "model": "unrestricted Boolean XOR-AND",
+  "lean_formalized": false
+}

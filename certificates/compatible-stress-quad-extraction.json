@@ -1,0 +1,25 @@
+{
+  "scope": "Selected quadratic first factors; exhaustive quadratic second factors for each",
+  "local_conjecture": "FG quadratic implies FG+eF+dG has some rank<=2 quadratic completion",
+  "result": {
+    "found": false,
+    "n": 8,
+    "selected_F_count": 110,
+    "tested_quadratic_G": 9274356,
+    "kernel_dimension_histogram": {
+      "21": 4,
+      "16": 13,
+      "8": 15,
+      "6": 15,
+      "12": 7,
+      "2": 49,
+      "4": 7
+    },
+    "seconds": 45.541457176208496
+  },
+  "twelve_gate_bound_proved": false,
+  "source_sha256": {
+    "experiments/compatible_stress_quad_extraction.py": "61a722edf91dcf50b188a29c6cc92a706eb3723721ba9d2d7ba70e376739bd71",
+    "experiments/compatible_stress_four.py": "452db68403af7a3c37e9b5fef06f64f3140359b66f799baeca24105d197679ff"
+  }
+}

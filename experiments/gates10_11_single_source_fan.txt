@@ -1,0 +1,77 @@
+All twelve-gate single-source fans are excluded
+
+Scope. This is a written proof for the actual promised pair. It applies
+regardless of when the first target appears, including gates ten and eleven.
+It does not assert that every remaining circuit is a single-source fan.
+The finite-dimensional polar and Boolean-ideal facts below are not newly
+formalized by this note.
+
+Let q,g,q+g be quadratic forms on eighteen variables, each with polar rank
+18. Let Omega={p=st=0}, where s,t are affine forms with independent linear
+parts. Consider any circuit with at most twelve paid gates in which all
+paid-wire operand dependencies are on one central product w=ab. The central
+operands a,b are raw affine; every other gate has the form
+
+    (u_i+alpha_i*w)(v_i+beta_i*w)
+      = u_i*v_i + w*(alpha_i*v_i+beta_i*u_i+alpha_i*beta_i),
+
+where u_i,v_i are raw affine and alpha_i,beta_i are bits. Some gates may
+precede the central gate; then their two feedback bits are zero. Arbitrary
+affine output decoders are allowed. Thus each output has the form
+
+    C_j = Q_j + ab*L_j,
+
+where Q_j is quadratic and L_j affine. Assume C_1=q and C_2=g on Omega.
+
+If a and b have dependent homogeneous parts, ab is already affine. Every
+gate is then quadratic and a twelve-product implementation is immediate.
+The coherent rank contradiction at the end excludes this case.
+
+Case 1: at least one output has a nonzero cubic part.
+
+For that output write C=Q+abL. The three homogeneous directions a,b,L are
+independent, since otherwise abL would have degree at most two. Because
+C+q vanishes on Omega and has degree at most three, it equals p*H for an
+affine H. To see this, use s,t as two input coordinates. The squarefree ANF
+of a function vanishing on their three allowed fibers is divisible by st;
+the degree bound leaves a multiplier of degree at most one. Comparing
+cubic parts shows
+
+    span(s_linear,t_linear) is contained in span(a_linear,b_linear,L_linear).
+
+Here equality of nonzero decomposable exterior three-forms identifies their
+three-dimensional support. The promise plane and span(a_linear,b_linear)
+therefore intersect in a nonzero direction ell. Choose the affine level of
+ell which does not contain the single forbidden (s,t) value. Its entire
+seventeen-dimensional affine hyperplane lies inside Omega.
+
+On that hyperplane ab is affine: fixing a, b, or a+b makes their product
+affine. Hence the central gate is free and all other operands become affine.
+The resulting pair has a depth-one circuit with at most eleven gates.
+Restriction of a nonsingular alternating form on eighteen dimensions to
+any hyperplane has rank sixteen. Thus all three restricted scalar targets
+have rank sixteen. A depth-one pair with k gates satisfies rank sum<=4k:
+each useful gate occurs in exactly two of the three nonzero output sums,
+and each rank-two product contributes at most two to its scalar rank.
+This yields 48<=44, a contradiction.
+
+Case 2: both complete outputs are quadratic on the full cube.
+
+Their cubic parts vanish, so each L_j lies in span(1,a,b). Consequently
+ab*L_j is a constant multiple delta_j*ab, using a^2=a and b^2=b. Replace the
+central signal by zero INSIDE EVERY OTHER GATE, keep the central product,
+and adjust its output coefficients to delta_j. This computes both original
+complete outputs with the same number of raw-affine products. It preserves
+the pair outputs; it need not preserve individual internal signals.
+
+As quadratic functions agreeing on Omega, these two outputs are q+epsilon*p
+and g+eta*p. Their sum is q+g+(epsilon+eta)*p. At least one of the three
+completion bits is zero. That completed polar has rank eighteen; each other
+polar has rank at least sixteen since adding p changes rank by at most two.
+The coherent completed rank sum is therefore at least fifty, whereas twelve
+depth-one products permit at most forty-eight. Contradiction.
+
+Conclusion. No promised twelve-gate circuit of this entire single-source
+fan class computes the pair. The argument is independent of raw operand
+rank and first-target position. It does not cover two or more independent
+feedback sources, or a nonlinear chain beyond the central source.

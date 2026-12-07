@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-05",
+  "new_modules": [
+    "QuadraticPairUnrestricted",
+    "QuadraticPairPromise",
+    "QuadraticScalarSurplusIdentity",
+    "PairRestrictionUpper12",
+    "PairUpper14"
+  ],
+  "new_modules_clean_compiled_and_kernel_replayed": true,
+  "preserved_previously_replayed_module_count": 27,
+  "specific_pair_unrestricted_lower": 10,
+  "specific_pair_unrestricted_upper": 14,
+  "specific_pair_depth_one_exact": 14,
+  "full_matrix_unrestricted_lower": 17,
+  "full_matrix_upper": 21,
+  "unrestricted_pair_inequality_proved": false,
+  "unrestricted_pair_lower14_proved": false,
+  "unconditional_matrix_lower18_proved": false,
+  "remaining_promise_premise": "BeyondStrassen.ThreeByThreeLower.PairZeroProductLower13",
+  "scope": "The implication from this promise premise to matrix lower18 is checked; the premise is not proved.",
+  "files": {
+    "lean/QuadraticPairUnrestricted.lean": "355054c5d126f18ce4c510fe082302d539976d2aaa76015d178f1c6641076ea6",
+    "lean/QuadraticPairPromise.lean": "71ff6c79dbfcf0445b553546450aae8678aaba3802742912a4d623e11b0bdc71",
+    "lean/QuadraticScalarSurplusIdentity.lean": "580329fa2c3344421dcad5e959befd2076702cc564e9648541b17ca20f256caa",
+    "lean/PairRestrictionUpper12.lean": "a16a8b5b193de87e324b6843079bf0a620977b16aae33692ddcd9282cd0337a3",
+    "lean/PairUpper14.lean": "3c7562ce80f53e61291a43dc92fd7b9b4a75696993a9454dee8a73f757349c31",
+    "experiments/pair_inequality_lean_check.py": "9027930769ac44d8941ee6ee722b5a9c3b8e9af17171dd84058e442d0267e628",
+    "certificates/pair-inequality-lean-replay.txt": "8e605413b468b2a3267584014e9a4676e12bbc2bf41ba4040046e54fc003e6ff"
+  }
+}

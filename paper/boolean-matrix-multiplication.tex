@@ -1,0 +1,359 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=.87in,bottom=.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
+\hypersetup{pdftitle={AND-gate lower bounds for binary matrix multiplication},pdfauthor={Marcos Pozzi}}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{.27em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\MC}{\operatorname{MC}_{\wedge}}
+\newcommand{\Mat}{\mathrm{M}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\radic}{\operatorname{rad}}
+\newcommand{\Cor}{\operatorname{Cor}}
+\newcommand{\claim}[2]{\par\noindent\textbf{#1.}\ \textit{#2}\par}
+\newcommand{\finish}{\hfill$\square$}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries AND-gate lower bounds for\\[3pt]binary matrix multiplication\par}
+\vspace{.65em}
+{\large Marcos Pozzi}\par
+{\small 7 December 2026}
+\end{center}
+\begin{abstract}\normalsize
+We study the number of AND gates required to multiply binary matrices when affine Boolean operations are free. Two independent $2\times2$ products cost exactly fourteen gates, yet sharing two suitable input entries saves a gate. For $3\times3$ multiplication we certify an unrestricted lower bound of 18 against a 21-gate construction. In general, multiplying an $n\times m$ matrix by an $m\times p$ matrix costs at least $np+3m-3$ when $np\geq3$ and $m\geq1$. For square matrices the unrestricted bound is $2n^2-1$. We prove that equality has a geometric consequence when $n\geq3$: some $n$-dimensional space of matrices, all of whose nonzero elements are invertible, must have an unusually inexpensive orthogonal complement. This yields a $2n^2$ bound at AND depth one. A companion artifact contains the Lean proofs, finite certificates and independent checkers.
+\end{abstract}
+\section{Introduction}
+An eight-multiplication formula for the product of two $2\times2$ matrices is immediate. Strassen's seven-multiplication formula shows that its four entries can share work~\cite{strassen}. Could they share still more when every entry is a single bit? On bits, $x^2=x$. A circuit may multiply two intermediate products and later cancel the higher-degree terms. To prove that seven is optimal one must account even for circuits that exploit these identities.
+
+Counting AND gates has a concrete interpretation in secure computation. In the half-gates construction, each AND contributes two ciphertexts to a garbled circuit, while XOR contributes none~\cite{half}. A lower bound on the number of ANDs therefore limits how much one can reduce this part of the communication cost by redesigning the circuit. Small matrix products also give circuit-synthesis tools a benchmark with a precisely stated objective.
+
+\paragraph{Model and notation.}
+Write $\Mat_n(A,B)=AB$ for the function taking the $2n^2$ entries of two binary matrices to their $n^2$ output entries. All sums and products of bits are in $\F$. Each paid gate multiplies two affine functions of the input bits and all earlier gate values. The final outputs are affine functions of all available values. Write $\MC(F)$ for the least number of paid gates computing $F$. The small cases are
+\[
+  \MC(\Mat_2)=7,\qquad \MC(\Mat_2^{\oplus s})=7s,\qquad
+  18\leq \MC(\Mat_3)\leq21,
+\]
+where $\oplus s$ denotes $s$ independent input pairs with all $s$ products returned. Tulsyan established the single-copy optimum, and Obuchi gave a hand proof~\cite{tulsyan,obuchi}. Rosowski supplied the $3\times3$ upper bound~\cite{rosowski}. The central question is what survives removal of a gate. Sections~\ref{sec:rect}--\ref{sec:equality} answer it for entire spaces of output observations. Section~\ref{sec:frontier} tests where the same method could raise 18 to 19.
+
+\newpage
+\section{The four outputs of a two-by-two product}
+The lower bound turns on what the circuit already knows just before its last AND. Two linear observations of the product can always be chosen to survive removal of that gate. Computing those observations alone costs six.
+
+\paragraph{Eliminating private inputs.}
+Suppose a circuit computes outputs $G(U)$ together with
+\[
+       f(U,V)=b(U)+\sum_{i=1}^{m} c_i(U)v_i ,
+\]
+where $U,V$ are independent blocks of input bits and the $c_i$ are linearly independent modulo constants. At the first gate whose operand uses any $v_i$, solve for one such bit to make the operand zero. The substitution uses earlier wires and the remaining inputs, so it removes a gate. It preserves every assignment of $U$ and every output in $G$. The other coefficients change by multiples of the eliminated coefficient and stay independent modulo constants. An operand using a remaining private bit must exist, since otherwise its coefficient in the output would be constant. Iteration gives
+\begin{equation}
+             \MC(G,f)\ \geq\ m+\MC(G).                         \label{eq:private}
+\end{equation}
+
+\paragraph{Two observations that cost six.}
+Write the rows of $A$ as $a,b$ and the columns of $B$ as $c,d$, all in $\F^2$. For $C=AB$, take
+\[
+          h=C_{12}=a\cdot d,\qquad f=\tr C=a\cdot c+b\cdot d .
+\]
+The four bits of $(c,b)$ occur only in $f$, with the four independent coordinates of $(a,d)$ as coefficients. Equation~\eqref{eq:private} removes four gates while preserving $h$. Applying the same reasoning to $h$ shows that this two-term dot product costs two. The displayed monomials attain the resulting bound $\MC(h,f)=6$.
+
+\paragraph{The seventh gate.}
+Write the output of a minimum circuit as $C=C_{<}+gD$, where $g$ is the last AND, $D$ is its binary matrix of readout coefficients, and $C_{<}$ uses the prefix alone. The matrix $D$ is nonzero. Invertible row and column operations take it to one of
+\[
+            \begin{pmatrix}0&0\\1&0\end{pmatrix}
+            \quad\mbox{or}\quad
+            \begin{pmatrix}1&0\\0&1\end{pmatrix},
+\]
+according to its rank. Both have zero trace and zero upper-right entry. Such changes are free on the inputs, since $P(AB)R=(PA)(BR)$. Thus the prefix computes a copy of the six-gate pair, and the full circuit costs at least seven. Strassen's construction attains seven.
+
+\paragraph{Independent products.}
+Consider a last gate shared by one selected product and the other outputs $F(z)$. Permute rows and columns so its coefficient on $q=C_{22}=b\cdot d$ is one. If $e$ is its coefficient vector on $F$, the prefix computes $F+eq$. It also computes $C_{12}+C_{21}+\delta q$ for the bit $\delta$ that cancels the last gate. In this scalar observation the four entries of $a,c$ have independent coefficients $d,b$. Eliminating them preserves $F+eq$. When $e\ne0$, eliminating the two entries of $d$ in an affected output, then setting $b=0$, recovers all of $F$. Including the last AND charges $4+2+1=7$ gates for the selected product. The companion proof treats a last gate confined to one block as well. Induction gives the lower bound $7s$, attained by $s$ separate Strassen circuits.
+
+\newpage
+\section{What can two products share?}
+Fix a linear subspace $L$ of the four-dimensional space of binary $2\times2$ matrices. Choose arbitrary left inputs $A,A'$ subject to $A'-A\in L$. The right matrices $B,B'$ vary independently. The choice $L=0$ forces $A'=A$, whereas full $L$ allows two independent products. The 67 possible subspaces interpolate between these cases.
+
+\paragraph{One reusable AND.}
+Write $A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ and take a column $(u,v)^{\mathrm T}$. Compute $h=ad$ once, then form
+\[
+ \begin{aligned}
+ t&=(a+v)(d+u)+h,\\
+ (A(u,v)^{\mathrm T})_1&=t+(b+d+u)v,\\
+ (A(u,v)^{\mathrm T})_2&=t+(a+c+v)u.
+ \end{aligned}
+\]
+Expanding gives $t=au+dv+uv$. The last two free sums therefore give $au+bv$ and $cu+dv$. Each column costs three ANDs once $h$ is available. If $A'$ agrees with $A$ on $a,d$, the same gate $h$ serves both matrices. Four columns now cost $1+4\cdot3=13$. Conversely the domain contains $A'=A$, where Section~\ref{sec:rect} gives the matching lower bound.
+
+\paragraph{How much of the classification is exact?}
+Invertible changes of row and column basis preserve cost. Of the 67 spaces, 34 can be placed inside the off-diagonal plane by such changes. They all permit the construction above. For nine further spaces the shared information is one linear observation with a rank-one mask, equivalent to sharing a single entry. In all nine, two full products still cost fourteen. The independent case gives the tenth.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Workload & Exact lower cost & Exact higher cost & Undecided\\
+\midrule
+Two matrix products $(AB,A'B')$ & 34 at 13 & 10 at 14 & 23 at 13--14\\
+Two vector products $(Ax,A'y)$ & 34 at 7 & 33 at 8 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $s\geq2$ vector products let each $A_i$ differ from the first matrix by an element of $L$, with independent input columns. The 34 spaces above cost exactly $3s+1$. A further 22 cost exactly $4s$. The remaining eleven satisfy $3s+2\leq\MC\leq4s$, which also settles them when $s=2$. The supplementary partial-sharing manuscript gives the representatives and proofs.
+
+\paragraph{Fixing a bit of information in one product.}
+A different experiment fixes one nonzero affine equation on the eight inputs of $(A,B)$. Each of the 510 resulting hyperplanes has cost exactly six. Six-gate circuits give the upper bounds. For the lower bounds an independent finite checker excludes five gates on each of the 255 linear hyperplanes. Translating to the other coset changes the quadratic target by an affine function, so its cost is identical. The construction and finite exclusion can be replayed separately from the Lean proofs.
+
+\newpage
+\section{Rigidity of a minimum quadratic circuit}
+For a quadratic Boolean function $h$ on $\F^{2r}$, its polar form is the alternating bilinear form
+\[
+ B_h(u,v)=h(0)+h(u)+h(v)+h(u+v).
+\]
+It is nondegenerate if $B_h(u,v)=0$ for every $v$ forces $u=0$.
+\claim{Theorem 1}{Let $r\geq3$. If $f,g$ and $f+g$ are quadratic functions on $\F^{2r}$ with nondegenerate polar forms, then $\MC(f,g)\geq r+2$.}
+
+The classical literature relates the complexity of a single quadratic output to its polar rank~\cite{ms}. Here the issue is what a circuit of optimal size can offer a \emph{second} output. The formal proof uses the following rigidity property.
+
+\claim{Lemma 2}{If $r$ AND gates on $2r$ input bits compute a nondegenerate quadratic output $h$, there are affine input coordinates $(u_i,v_i)_{i=1}^r$ in which each gate is $u_iv_i$ and $h=\ell+\sum_i u_iv_i$ for an affine function $\ell$.}
+
+\noindent\textit{Proof outline.}
+Stack the raw linear parts of the two operands at each gate into a $2r\times2r$ matrix $M$, keeping the coefficients on earlier gates separate. Translation by a vector in $\ker M$ preserves every gate value by induction on the gate order. It therefore changes $h$ by a constant. Nondegeneracy makes $\ker M$ trivial, so $A=M^{-1}$ exists.
+
+To see why products of earlier gates disappear, prescribe the actual operands at gate $j$ to be $t_{j,0},t_{j,1}$. Let $b_j$ collect the coefficients of gate $j$ in later operands, and let $c$ collect their constants over all gates. The input realizing these prescribed operands is
+\[
+   \Psi(t)=A\!\left(c+t+\sum_{j=1}^{r}t_{j,0}t_{j,1}\,b_j\right).
+\]
+Substitution in gate order gives $g_j(\Psi(t))=t_{j,0}t_{j,1}$. Consequently $h\circ\Psi$ contains only affine terms and within-pair products. On a plane spanned by coordinates from different pairs, $\Psi$ is affine, so the corresponding two directions in the $A$-basis pair to zero under $B_h$. Each within-pair polar entry must then be one by nondegeneracy.
+
+Now vary both coordinates of pair $j$ and one coordinate $k$ outside it. On this three-dimensional cube the cubic coefficient of $h\circ\Psi$ is $B_h(Ab_j,Ae_k)$, where $e_k$ is the coordinate vector. The displayed description of $h\circ\Psi$ makes that coefficient zero. Pairing with the partner of each later coordinate therefore forces every later entry of $b_j$ to vanish. Entries at the same or earlier gates already vanish by gate order. Thus every operand is affine in the original inputs. The unit within-pair polar entries force every product to occur in the readout of $h$.\finish
+
+\paragraph{The last-gate cut.}
+Suppose a circuit for $f,g$ used at most $r+1$ gates and pad it with unused gates to that size. Some nonzero combination $h_0$ of $f,g$ omits the final gate. Choose an independent combination $h_1$. All of $h_0,h_1,h_0+h_1$ are nondegenerate. Lemma~2 applies to the $r$-gate prefix computing $h_0$.
+
+\newpage
+\section{A second output and the correlation bound}
+In the coordinates of Lemma~2, any affine readout $a$ of the prefix has the form
+\[
+           a=\ell_a+\sum_{i\in S}u_iv_i
+           \qquad\mbox{for some } S\subseteq\{1,\ldots,r\}.
+\]
+Put $Q=h_1+a$ and $K=\radic B_Q$. In the vector space of \emph{directions}, let $K_S$ consist of vectors whose two coordinates in each pair in $S$ vanish. Its size is $4^{r-|S|}$. On $K_S$, the second argument of $B_a$ pairs to zero, so $K\cap K_S=\{0\}$ by nondegeneracy of $h_1$. Let $T$ be the complementary index set. On $K_T$ the polar forms of $a$ and $h_0$ agree in that argument. Nondegeneracy of $h_1+h_0$ gives $K\cap K_T=\{0\}$. Addition is injective on each of the corresponding products of subspaces, hence
+\[
+    |K|\,4^{r-|S|}\leq4^r,\qquad |K|\,4^{|S|}\leq4^r,
+    \qquad\mbox{and therefore}\qquad |K|\leq 2^r .
+\]
+Write $\Cor(p,q)=\sum_x(-1)^{p(x)+q(x)}$, with the sum over $\F^{2r}$. Squaring the character sum of $Q$ and changing variables to $(x,x+v)$ leaves, for each $v$, a linear-character sum in $x$. It vanishes unless $v\in K$. Thus every prefix readout satisfies
+\begin{equation}
+             \Cor(h_1,a)^2\leq 2^{2r}|K|\leq 2^{3r}.       \label{eq:cor}
+\end{equation}
+But $h_1=b+\epsilon LR$ for prefix readouts $b,L,R$ and a bit $\epsilon$. If $\epsilon=0$, take $a=b=h_1$. If $\epsilon=1$, the identity
+\[
+      2(-1)^{LR}=1+(-1)^L+(-1)^R-(-1)^{L+R}
+\]
+expresses twice the self-correlation of $h_1$ as a signed sum of four prefix correlations. In either case some prefix readout satisfies $2|\Cor(h_1,a)|\geq 2^{2r}$. Squaring and applying~\eqref{eq:cor} gives $2^{4r}\leq 2^{3r+2}$, impossible for $r\geq3$. This proves Theorem~1.\finish
+
+\paragraph{The pair inside a matrix product.}
+For $M\in\F^{3\times3}$ define $q_M(A,B)=\tr(M^{\mathrm{T}}AB)$, an XOR of selected output entries. Use the matrices
+\[
+  M=\begin{pmatrix}1&1&0\\1&1&1\\1&0&0\end{pmatrix},\qquad
+  N=\begin{pmatrix}0&1&1\\1&0&1\\0&1&0\end{pmatrix}.
+\]
+Both are invertible, as is $M+N$. Grouping the input coordinates by the inner index of the matrix product makes the polar matrix of $q_M$ block diagonal, with three copies of the $6\times6$ block
+\[
+                 \begin{pmatrix} 0 & M \\ M^{\mathrm T} & 0 \end{pmatrix}.
+\]
+Thus all three nonzero combinations of $q_M,q_N$ have full polar rank 18. Theorem~1 with $r=9$ gives the bound used in the certificate,
+\[
+                           \MC(q_M,q_N)\geq11 .
+\]
+Section~\ref{sec:strong} raises 11 to 12. The matrices above are the row-major masks 123 and 174 in the certificate, counting the upper-left entry as the least significant bit.
+
+\newpage
+\section{From two observations to nine outputs}
+Let $W$ be a $d$-dimensional space of output combinations. In fixed affine readouts from a circuit, the coefficient of its last gate defines a linear functional on $W$ by extension from a basis. The prefix computes its kernel. If the functional vanishes, the prefix computes all of $W$. Hence, if every hyperplane of $W$ costs at least $b\geq1$ gates, then $W$ costs at least $b+1$. The certificate combines this rule with the elimination bound~\eqref{eq:private}, free changes of input coordinates, and free decoding of output combinations.
+
+\begin{center}
+\normalsize
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Dimension of selected output space & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+Certified lower bound (AND gates) & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18\\
+\bottomrule
+\end{tabular}
+\end{center}
+These values are the floors used in the original certificate for specific representatives. Justifying a cut requires \emph{all} its hyperplanes, including 511 at the root. The certificate records 177 nodes and 1,872 witnessed branches. It uses one pair bound, 16 previously verified bounds, 20 exhaustive cuts, 50 positive-gain eliminations, and 90 free decodings. At dimension nine the output space contains every entry of $AB$.
+
+\claim{Theorem 3}{Binary $3\times3$ matrix multiplication satisfies $18\leq\MC(\Mat_3)\leq21$ in the unrestricted Boolean XOR--AND model.}
+
+The certificate proves the lower inequality. For the upper inequality, three products involving only entries of $A$ can be shared across columns. Six further products per column suffice, giving $3+3\cdot6=21$, consistent with Rosowski's construction~\cite{rosowski}. A second verified 21-gate circuit reaches the same total with no gate multiplying two forms drawn solely from $A$ or two drawn solely from $B$. The exact minimum remains open in this analysis.
+
+\subsection{A stronger obstruction for two outputs}\label{sec:strong}
+\claim{Theorem 4}{Under the hypotheses of Theorem 1, if $r\geq9$ then $\MC(f,g)\geq r+3$.}
+
+A single full-rank quadratic output needs $r$ gates. To exclude $r+2$ gates for the pair, cut the last gate again. The prefix now has $r+1$ gates and computes a full-rank output. Its $2r+2$ operand linear parts span the $2r$-dimensional input dual by the same translation argument as in Lemma~2. After a basis is selected, exactly two operand positions remain. Whether they occur in one gate or in different gates determines the cases of the proof. Restrictions to affine subspaces and bounds on quadratic correlations exclude a second independent output after one final AND. The condition on $r$ matters. An explicit pair on eight input bits has all three polar forms nonsingular and costs only six gates ($r=4$).
+
+For the two observations on the preceding page this gives $\MC(q_M,q_N)\geq12$. There is also a three-dimensional space of observations in which every nonzero mask is invertible. Its row-major basis is $95,161,267$. Any last-gate cut leaves two independent observations with the same nonsingularity property, so the three together cost at least 13. Both statements are checked directly in Lean. These larger floors improve bounds for intermediate output spaces. The lower bound for the full product stays at 18.
+
+\newpage
+\section{A lower bound for every matrix size}\label{sec:rect}
+Let $C(n,m,p)$ denote the minimum AND count for multiplying an $n\times m$ matrix by an $m\times p$ matrix and returning all $np$ entries. Thus $C(n,n,n)=\MC(\Mat_n)$.
+
+\claim{Theorem 5}{If $n,p\geq2$ and $m\geq1$, then}
+\[
+              C(n,m,p)\ \geq\ (n+p-1)m + \max(n,p)-1 .
+\]
+For square matrices this gives $C(n,n,n)\geq2n^2-1$, including $n=1$ by direct evaluation. The number agrees with the classical Alder--Strassen bound for the matrix algebra~\cite{alder}. The Boolean proof allows identities that hold only on bit inputs, including cancellation of higher-degree intermediate products.
+
+\paragraph{What makes a gate count survive a restriction?}
+Represent an observation by its $n\times p$ coefficient matrix. For a space $W$ of observations let $\rho(W)$ be the dimension of the span of all rows of its matrices. Suppose a hyperplane $H\subset W$ loses $t$ such directions. There are then $t$ independent column directions in which one can vary the right matrix without changing any observation in $H$. Each direction can be varied independently in each of its $m$ rows. The discarded observation sees the resulting $mt$ bits with independent coefficients from the left matrix. Equation~\eqref{eq:private} therefore removes $mt$ AND gates while preserving $H$.
+
+With two output rows, consider the first rows of masks with second row zero, and the second rows of all masks. Their dimensions sum to $\dim W$, and both spaces lie in a row span of dimension $\rho(W)$. If $\dim W>\rho(W)$ they share a nonzero direction. This overlap supplies the base case for elimination. Induct on $\dim W$. A drop in $\rho$ pays for itself by the preceding argument. If every hyperplane keeps $\rho$ unchanged, removing the last AND leaves one fewer output dimension at a cost of one gate. The resulting bound on the full two-row space is $(p+1)m+p-1$. Discarding all but the first two output rows eliminates at least $(n-2)m$ further gates from a general circuit. Transposing the product exchanges $n$ and $p$ and yields the maximum in Theorem~5.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Square size & $2n^2-1$ & Verified lower bound & Verified circuit size\\
+\midrule
+$2\times2$ & 7 & 7 & 7\\
+$3\times3$ & 17 & 18 & 21\\
+$4\times4$ & 31 & 31 & 46\\
+$5\times5$ & 49 & 49 & 85\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The cost of a shared matrix.}
+One $2\times2$ matrix multiplying $p$ independent columns costs exactly $3p+1$ for $p\geq1$. One AND is shared across the columns. Each column adds three more. Theorem~5 gives the matching lower bound for $p\geq2$, and a single column costs four. This recovers the rectangular result of Rosowski and Obuchi~\cite{rosowski,obuchi}. Two independent $2\times2$ products cost 14. Sharing the entire left matrix makes the same four columns cost 13. More generally, the formalized construction gives $C(n,2r,p)\leq r(np+n+p-1)$ for positive dimensions, the even-width count already given by Rosowski~\cite{rosowski}.
+
+\newpage
+\section{Three observations in a rectangular product}\label{sec:three}
+A lower bound that sees the number of output entries is particularly effective when the inner dimension $m$ is small. Given an $n\times p$ mask $M$, write
+\[
+ q_M(A,B)=\sum_{i,j}M_{ij}(AB)_{ij},\qquad
+ q_W=\{q_M:M\in W\}.
+\]
+A basis of $W$ suffices to compute all of $q_W$ by free XORs.
+
+\claim{Theorem 6}{If $m\geq1$ and $np\geq3$, then $C(n,m,p)\geq np+3m-3$.}
+
+\noindent\textit{Proof.} First consider a three-dimensional mask space $W$. Let $a$ and $b$ be the dimensions of the collective column and row spans of its masks. After changing bases, every mask is supported on the same $a\times b$ block, so $3\leq ab$. Elimination in the column or row directions gives $\MC(q_W)\geq m\max(a,b)$. This yields $3m$ whenever either span has dimension at least three.
+
+Otherwise $a=b=2$. In coordinates supported on two rows the row span has dimension two, while $\dim W=3$. The two-row elimination lemma used in Theorem~5 gives $(b+1)m=3m$. This proves the base case for every three-dimensional space, regardless of its position in the output.
+
+For a larger space, removing the final AND leaves a prefix that computes a hyperplane of observations. Repeat until three dimensions remain. The $np-3$ removed gates and the $3m$ gates required by the remaining observations give the claimed bound.\finish
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$(n,m,p)$ & Theorem 5 & Theorem 6 & Explicit upper\\
+\midrule
+$(3,2,3)$ & 12 & 12 & 14\\
+$(4,2,4)$ & 17 & 19 & 23\\
+$(5,2,5)$ & 22 & 28 & 34\\
+$(6,3,6)$ & 38 & 42 & 83\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last upper bound, split the inner dimension as $2+1$. The even-width construction costs 47 gates and the outer product costs 36. For $n=p$ the improvement over Theorem~5 is
+\[
+    (n-2m)(n-1)+2(m-1).
+\]
+For fixed $m$ it grows quadratically in $n$. At $m=1$ the lower bound reaches $np$, the cost of forming every entry of an outer product directly. For square multiplication with $m=n$, Theorem~5 gives the stronger bound. The question there is what equality would require.
+
+\newpage
+\section{What would equality in the square bound look like?}\label{sec:equality}
+Pair masks by $\langle D,M\rangle=\sum_{i,j}D_{ij}M_{ij}$. If the last gate enters the matrix of readouts with mask $D$, every observation in $D^\perp$ is available from the prefix. After successive cuts, the readout directions removed so far span a dual space $V$. The prefix still computes the observations indexed by $V^\perp$.
+
+\claim{Theorem 7}{Let $n\geq3$. If a circuit for $n\times n$ multiplication uses fewer than $2n^2$ ANDs, it uses exactly $2n^2-1$. There is an $n$-dimensional matrix space $V$ in which every nonzero element is invertible, and $q_{V^\perp}$ can be computed with $2n^2-n-1$ ANDs.}
+
+\paragraph{Why invertibility enters.}
+At equality, discarding a gate while preserving the whole current observation space would save a gate on the way to the baseline lower bound. A useful last-gate cut instead adjoins one dimension to $V$. The formal proof tracks $n$ such cuts. If a newly adjoined mask has rank at most $n-2$, a change of basis exposes two zero rows. The retained two-row observations support a stronger elimination count. The remaining singular possibility has rank $n-1$. At dimension $n$ the proof also handles this case by eliminating a row of the left input and a column of the right input together. These two arguments force the extra gate whenever the final dual space contains a nonzero singular element.
+
+\paragraph{A geometric description of the escape case.}
+Fix $v\ne0$. For a space $V$ as in Theorem~7, the map $M\mapsto Mv$ is injective on $V$ and therefore onto $\F^n$. For any $u\ne0$ some $M\in V$ satisfies $u^{\mathrm T}Mv=1$. Since $\langle uv^{\mathrm T},M\rangle=u^{\mathrm T}Mv$, the complement $V^\perp$ contains no nonzero rank-one mask. Conversely, if some nonzero $M\in V$ kills $v\ne0$, the image of this evaluation map is proper. A nonzero $u$ orthogonal to it gives a rank-one mask in $V^\perp$. Thus the two conditions are equivalent. Multiplication by elements of $\mathbb F_{2^n}$ gives examples of such spaces $V$. The circuit-size condition on the complement is the additional requirement.
+
+\paragraph{Consequences for circuit depth.}
+For every nonzero singular mask $D$ the formal hyperplane theorem gives $\MC(q_{D^\perp})\geq2n^2-1$. Thus a circuit whose final mask is singular requires at least $2n^2$ gates. The zero-mask case follows by dropping the unused gate. The same lower bound holds for a parallel final layer whose output masks span more than $n$ dimensions. In particular, if every AND multiplies affine functions of the original inputs, the masks span all $n^2$ output dimensions because every nonzero combination of entries of $AB$ has a quadratic term. Every such circuit costs at least $2n^2$, even when an operand mixes entries of both matrices.
+
+\paragraph{The next square case.}
+At $n=4$ the unrestricted interval is $[31,46]$ and depth one requires at least 32. A 31-gate unrestricted circuit would give a 27-gate computation of twelve independent observations spanning $V^\perp$. Proving a uniform lower bound of 28 for those complements would raise the unrestricted bound to 32. A cheap complement alone would still leave the task of constructing a full circuit.
+
+\newpage
+\section{Which three observations could force 19?}\label{sec:frontier}
+The finite computation groups observation spaces related by free coordinate changes into 496 classes. Strengthening three pair bounds raises 26 of the stored lower bounds. Even supplying the optimistic pair values in the sensitivity experiment as hypothetical lower bounds leaves the full product at 18 under the current cut and elimination rules. This locates a limitation of the rules. It gives a reason to examine triples.
+
+For each three-output class, strengthen just its lower bound and run the same recurrence with the proved pair bounds. Among the 68 classes, seven can individually force 19 within the constructive limits originally screened. The third column gives the first sufficient value. It is a target for a proof. The final column is the cost of an explicit circuit.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Triple class & Current lower bound & Needed to force 19 & Circuit upper bound\\
+\midrule
+31  & 10 & 15 & 15\\
+169 & 13 & 17 & 15\\
+173 & 12 & 17 & 15\\
+199 & 13 & 18 & 18\\
+200 & 12 & 17 & 15\\
+210 & 12 & 17 & 15\\
+419 & 13 & 19 & 18\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{How the countercircuits work.}
+For three fixed output masks, write $AB$ as the sum of three outer products, one for each inner index. A single outer product uses six input bits. Search for a small list of products of linear forms whose quadratic terms span the three requested observations. Diagonal terms satisfy $x_i^2=x_i$ and can be corrected by free XORs. We checked each slice on all 64 inputs, then checked three copies combined by XOR against ordinary matrix multiplication on all 262,144 inputs. For class 169, allowing the two operands of a gate to mix left and right inputs yields a five-gate circuit per slice. Three slices cost 15 and exclude the proposed lower bound of 17.
+
+For example, write the six slice inputs as $x_0,x_1,x_2,y_0,y_1,y_2$ and set $a=x_0+y_2$, $b=x_1+y_2$. The five gates for class 169 are
+\[
+\begin{aligned}
+g_1&=a(x_2+y_0+y_2), & g_2&=(a+x_2)(a+y_0),\\
+g_3&=b(x_2+y_1+y_2), & g_4&=(b+x_2)(b+y_1),\\
+g_5&=(a+x_1)(x_2+y_0+y_1+y_2).
+\end{aligned}
+\]
+The three readouts are $g_1+g_2+x_0$, $g_3+g_4+x_1$, and $g_1+g_3+g_5+y_2$. For instance the first simplifies to $x_0 y_2+x_2 y_0$, the observation with mask 68.
+
+\paragraph{Two remaining single-class targets.}
+Class 31 has basis masks $88,160,264$. Each of its seven nonzero masks has matrix rank two, and the observations depend on just 15 independent input directions. A proof that 14 gates cannot compute these three outputs would meet the 15-gate construction and, through the recurrence, give 19 for the full product. Class 199, with masks $94,160,266$, would require an exact value of 18. A circuit costing 14 or fewer for class 31, or 17 or fewer for class 199, would eliminate the corresponding route. Joint improvements to several classes and stronger proof rules remain possible.
+
+\newpage
+\section{How much does knowledge of the shared input buy?}
+Suppose that for a given left matrix $A$ we receive every Boolean function of its entries for free. This grants a circuit arbitrary preprocessing on $A$. Multiplying $A$ by one new column costs three gates in this model, since the gate $ad$ in Section~3 is already available. With ordinary inputs the same task costs four. The distinction lets us test exactly which savings come from information about a common input.
+
+\paragraph{Perturbing a known matrix.}
+The target is $(A+\Delta)y$, where $A$ and $y$ are arbitrary and $\Delta$ ranges over a specified linear subspace $L$ of $2\times2$ matrices. All functions of $A$ remain free. For precisely the 34 spaces that can be put inside the off-diagonal plane, three additional gates are necessary and sufficient. The other 33 require four. Thus the same geometric condition that permits two products to reuse the gate $ad$ also characterizes when unlimited preprocessing saves a gate on a single new column.
+
+\paragraph{A shared measurement at larger sizes.}
+Take $s$ matrix--vector products $A_i x_i$, where the $n\times n$ matrices share one bit $\langle \Phi,A_i\rangle$ and are otherwise arbitrary. If $n\geq2$ and the fixed mask $\Phi$ has rank one or two, the exact cost is $n^2s$. The upper circuit computes each block directly. For the lower bound, change row and column coordinates to put the mask on one or two diagonal entries. The proof eliminates the surrounding coordinates while retaining the shared bit, reducing the question to the small constrained block. In dimension three, 49 nonzero masks have rank one and 294 have rank two. This settles $343$ of the $511$ possible shared linear measurements for that workload.
+
+\paragraph{The same argument with field multiplication.}
+For multiplication in a binary extension field of degree $d$, every nonzero linear observation of the product gives a nondegenerate quadratic function on $2d$ bits. Indeed, if $a\ne0$ then $b\mapsto ab$ is onto, so a nonzero observation cannot vanish on all such products. The argument applies in each half of the polar form. Cutting from $d$ observations down to two, and applying Theorem~1, gives at least $2d$ gates for $d\geq3$. The artifact proves costs of three and six for the fields of orders four and eight, respectively. These finite-field products also supply concrete nonsingular examples for the pair bounds.
+
+More generally, for $e\geq2$ quadratic outputs on $2r$ bits, assume every nonzero combination has full polar rank. Each last-gate cut preserves this property on a subspace of dimension $e-1$. The formal development proves $r+e$ for $r\geq3$. Taking Theorem~4 as the base of the same induction gives, for $r\geq9$,
+\[
+                 \MC(f_1,\ldots,f_e)\geq (e-2)+(r+3)=r+e+1 .
+\]
+This last inference is given here in the text. The stronger two-output theorem is checked directly in Lean.
+
+\newpage
+\section*{Research record and reproducibility}
+Marcos Pozzi directed AI agents to search for constructions, propose lower bounds, and formalize the resulting arguments. Lean 4.36.0 checks the main mathematical statements. The finite screening of proposed stronger bounds uses a separate Python program. Its circuit witnesses can be verified independently of its search.
+
+\paragraph{Reproducing the results.}
+After extraction, run \texttt{python3 verify\_artifact.py} from its top-level directory. The verifier checks the file manifest, compiles the Lean sources, invokes \texttt{leanchecker} and audits the printed axiom dependencies. It also runs the test suite, regenerates the main $3\times3$ certificate, reproduces the seven circuit witnesses, and rechecks both sides of the $2\times2$ hyperplane census. The archive's \texttt{THEOREMS.md} locates the formal declarations and finite checkers. Lean 4.36.0, Python, a C++ compiler and CaDiCaL are required for the complete run.
+
+\paragraph{Scope of the evidence.}
+The rectangular and square lower bounds count ANDs in straight-line circuits over bits. The $2n^2$ depth-one result assumes that each AND operand is affine in the original inputs. The 18-gate lower bound for $3\times3$ allows arbitrary depth. The search for 19 uses a recurrence on 496 output-space classes. Its excluded targets have explicit countercircuits and its surviving targets require new lower bounds. The exact $2\times2$ hyperplane costs additionally use the finite lower-bound checker and the reduction proved in the supplementary manuscript.
+
+\begin{thebibliography}{7}\normalsize\setlength{\itemsep}{1pt}
+\bibitem{strassen} V. Strassen. \href{https://doi.org/10.1007/BF02165411}{Gaussian elimination is not optimal}. \emph{Numer. Math.} 13 (1969), 354--356.
+\bibitem{half} S. Zahur, M. Rosulek, and D. Evans. \href{https://www.cs.virginia.edu/~evans/mightbeevil/halfgates/}{Two halves make a whole: reducing data transfer in garbled circuits using half gates}. EUROCRYPT, 2015.
+\bibitem{tulsyan} V. Tulsyan. \href{https://github.com/xennygrimmato/math/blob/5e237f677c/docs/mc222-note.pdf}{The multiplicative complexity of $2\times2$ matrix multiplication over $\mathbb F_2$ is seven}, Theorem 1.1, 2026.
+\bibitem{obuchi} Y. Obuchi. \href{https://doi.org/10.5281/zenodo.24783207}{Small results in circuit complexity and tensor rank}. Zenodo, 2026.
+\bibitem{rosowski} A. Rosowski. \href{https://arxiv.org/abs/1904.07683}{Fast commutative matrix algorithm}. arXiv:1904.07683, 2019.
+\bibitem{alder} A. Alder and V. Strassen. \href{https://doi.org/10.1016/0304-3975(81)90070-0}{On the algorithmic complexity of associative algebras}. \emph{Theor. Comput. Sci.} 15 (1981), 201--211.
+\bibitem{ms} R. Mirwald and C. P. Schnorr. \href{https://doi.org/10.1016/0304-3975(92)90235-8}{The multiplicative complexity of quadratic boolean forms}. \emph{Theoret. Comput. Sci.} 102 (1992), 307--328.
+\end{thebibliography}
+\end{document}

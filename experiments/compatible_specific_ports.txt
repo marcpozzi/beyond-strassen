@@ -1,0 +1,164 @@
+Target-specific raw-span rigidity and an exact operand-port model
+
+Status: the mathematical reductions below are proved by the written
+arguments. The accompanying Python file checks their finite algebra and
+the target polar ranks. The abstract translation obstruction is now Lean-
+formalized; its circuit/raw-span bridge and the port model are not. None
+of these results proves the compatible-completion inequality or promise13.
+
+1. Every candidate must use all eighteen input directions
+
+Let q1=q123, q2=q174, q3=q1+q2=q213 on V=F2^18. Each has nondegenerate
+polar form of rank18. Let Omega={uv=0}, with u,v independent affine
+input forms. Translate their common zero to the origin. This changes
+quadratic targets by affine functions only, so assume u,v linear.
+
+For a k-gate promised circuit, collect the homogeneous original-input
+parts of its 2k operands. Write U for their span, r=dim(U), and pi:V->F2^r
+for evaluation on a basis of U. Every paid wire is a function of pi(x).
+Thus the two final decoders are ai(x)+Hi(pi(x)), with ai affine.
+
+Put P=span(u,v). If P is contained in U, choose a linear section sigma
+of pi and define hi=(qi+ai) composed with sigma. These hi are quadratic.
+The promise descends through pi, and Hi=hi on that smaller promise.
+Consequently qi+ai+hi composed with pi is quadratic and vanishes on
+{uv=0}; its squarefree ANF is a constant multiple delta_i*uv.
+
+If P is not contained in U, choose u outside U, swapping u,v if needed.
+The map pi restricted to ker(u) is surjective. Choose its linear section
+sigma. The same definition of hi now makes Hi=hi on the entire smaller
+cube, since sigma's image lies in Omega. Again
+
+    qi + delta_i*uv = ai + hi composed with pi.                 (1)
+
+Choose h3=h1+h2 and a3=a1+a2. Then delta3=delta1+delta2. At least one
+of the three bits delta1,delta2,delta3 is zero. For that index, (1) says
+the original nondegenerate qi factors through pi up to an affine term.
+Its polar has rank at most r, forcing r>=18. Therefore r=18.
+
+This is stronger than the scalar statement: one scalar may have a rank16
+completion and need only sixteen nonlinear input directions. The common
+two-output completion forces one full-rank member to remain unchanged.
+
+There is also a shorter direct argument. Suppose e annihilates every raw
+operand form. Inductively, all paid wires are unchanged under x->x+e.
+The two free affine decoders therefore make both target derivatives
+constant wherever x and x+e both belong to Omega.
+
+If u(e)=v(e)=0, that overlap is Omega, whose affine span is all of V.
+A linear polar derivative constant there is zero, contradicting a
+nondegenerate target unless e=0. In the other three cases the overlap is
+one affine hyperplane: v=0, u=0, or u+v=1. A linear function constant on
+such a hyperplane is a multiple of its normal. Thus B1(e,-) and B2(e,-)
+are multiples of the SAME normal. For nonzero e, nonsingularity of B1,
+B2,B1+B2 says these are distinct nonzero binary linear forms, impossible
+in a one-dimensional space. Hence again e=0.
+
+lean/compatible_specific_translation.lean checks this abstract argument.
+Its factorized_pair_rigidity theorem permits arbitrary nonlinear functions
+H1,H2 of a common map pi and arbitrary affine output corrections. If that
+map hides a translation direction, the direction is zero. The theorem
+explicitly assumes linear polar derivatives and nonsingularity of all
+three pencil members. Instantiating those assumptions with q123,q174 and
+extracting pi from literal circuit operands remains a separate bridge;
+the existing rank certificates and the written circuit induction supply
+the mathematical application. This is not a disguised gate-bound premise.
+
+For k=12, the 24 raw operand forms have exactly six linear relations.
+If c_j counts gates that increase the accumulated raw-input span by j,
+then
+
+    c0+c1+c2=12,   c1+2*c2=18,   c1+2*c0=6.
+
+The only possible triples (c0,c1,c2) are
+
+    (0,6,6), (1,4,7), (2,2,8), (3,0,9).
+
+This does NOT reduce the problem to three nonlinear gates. A gate that
+introduces two fresh raw forms can still have nonlinear feedback. The
+previous optimal scalar example has k=3, r=6, c0=0, and two genuinely
+nonquadratic intermediate wires on the promise.
+
+2. An exact global model with six diagonal quadratic relations
+
+For a circuit with full raw-input rank n, let t in F2^(2k) list the actual
+values of its operand ports, and let D_i(t)=t_(2i)*t_(2i+1). There are
+matrices L,N and a constant c such that
+
+    t = Lx + N D(t) + c.                                      (2)
+
+L has rank n. The two rows of N belonging to gate i have support only on
+gates earlier than i. Therefore
+
+    F(t)=t+N D(t)+c
+
+is a bijection of the full 2k-dimensional Boolean cube: solve successively
+for each pair of ports, using earlier solved products.
+
+Let R have a basis of the annihilator of im(L), and choose J with JL=I.
+Equation (2) identifies the original inputs bijectively with
+
+    Z={t : R t + R N D(t) + R c = 0},
+
+and x=J F(t). There are d=2k-n independent equations, each a linear form
+plus a sum of the DISJOINT pair products D_i. Hence the 12-gate target
+has a 24-port representation with six such equations and |Z|=2^18.
+
+Every output is also a diagonal quadratic in the ports: substituting
+x=J F(t) into an affine decoder in x and D(t) leaves a linear port term,
+a constant, and a linear combination of the D_i.
+
+The original target quadratics, however, become potentially quartic after
+substitution x=J F(t). Also the original promise uv=0 is generally quartic
+in the ports. Forgetting either fact would impose an unjustified depth
+restriction. Adding two free ports for u,v makes the promise a single
+pair product again, but introduces two additional linear relations.
+
+3. A Fourier identity and a sharp equality case on the full cube
+
+Let the output be ell*x + gamma*D(t(x)) + tau. Its Walsh sum at original
+input frequency beta is obtained by Fourier-expanding the d equations
+defining Z. For lambda in F2^d put
+
+    a=(beta+ell)J + lambda R,  b=gamma+aN.
+
+The corresponding term is the signed product of k two-bit Gauss sums:
+
+    S(beta)=2^(-d) sum_lambda (-1)^(tau+a*c)
+       product_i sum_(s,t in F2) (-1)^(a_(2i)s+a_(2i+1)t+b_i*s*t).
+
+If b_i=0, the factor is4 when both linear coefficients are0 and otherwise
+zero. If b_i=1, it is2*(-1)^(a_(2i)*a_(2i+1)). Thus every nonzero normalized
+term has magnitude 2^(n-wt(b)).
+
+In particular, when n=2k there is no lambda sum. If the scalar output is
+bent, every Walsh magnitude is2^k. Thus wt(gamma+beta*JN)=k for every beta
+(absorbing ell), forcing gamma+beta*JN to be the all-ones vector for every
+beta. It follows that N=0 and gamma is all ones. This proves that a full-
+input-rank, optimal k-gate bent scalar circuit has no actual feedback in
+its normalized operand coefficients. No quadratic assumption is used here.
+
+For d=6, this becomes a sum of64 terms and cancellation is possible. The
+existence of one large-weight term for each of three scalar outputs does
+not imply a COHERENT choice of those terms. That is an exact remaining
+obstacle, rather than a completed proof.
+
+For promised circuits, use two additional free ports u,v and sum only
+over the three allowed values of that port pair. Its local factor is
+3,1,1,-1 according to the two linear coefficients. The other pairs have
+the Gauss factors above. For n18,k12 there are eight constraints, and a
+nonzero term has 2-adic valuation16-wt(b) on the twelve paid products.
+The target restricted Walsh sums can have valuation8, which forces only
+wt(b)>=8. Thus this direct valuation argument alone does not reach13.
+
+The coding-theory lower bound of Boyar and Find applies to Sigma-Pi-Sigma
+circuits; it cannot be applied here before proving the missing feedback
+reduction. Primary source: https://arxiv.org/abs/1407.6169.
+
+Reproduction:
+    python3 experiments/compatible_specific_ports.py
+
+The checker verifies the three target ranks and all coherent completion
+profiles for the nine representative promises. It also independently
+checks the port bijection, all defining relations, exact Walsh identity,
+and the no-relation bent equality implication on finite circuits.

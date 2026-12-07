@@ -1,0 +1,339 @@
+[
+  {
+    "orbit": 31,
+    "masks": [
+      88,
+      160,
+      264
+    ],
+    "proved_lower": 10,
+    "threshold": 15,
+    "upper": 15,
+    "slice_gates": [
+      [
+        2,
+        8
+      ],
+      [
+        2,
+        16
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        4,
+        32
+      ],
+      [
+        6,
+        48
+      ]
+    ],
+    "slice_readouts": [
+      {
+        "gate_mask": 7,
+        "linear_mask": 0
+      },
+      {
+        "gate_mask": 26,
+        "linear_mask": 0
+      },
+      {
+        "gate_mask": 9,
+        "linear_mask": 0
+      }
+    ]
+  },
+  {
+    "orbit": 169,
+    "masks": [
+      68,
+      160,
+      266
+    ],
+    "proved_lower": 13,
+    "threshold": 17,
+    "upper": 15,
+    "slice_gates": [
+      [
+        33,
+        44
+      ],
+      [
+        37,
+        41
+      ],
+      [
+        34,
+        52
+      ],
+      [
+        38,
+        50
+      ],
+      [
+        35,
+        60
+      ]
+    ],
+    "slice_readouts": [
+      {
+        "gate_mask": 3,
+        "linear_mask": 1
+      },
+      {
+        "gate_mask": 12,
+        "linear_mask": 2
+      },
+      {
+        "gate_mask": 21,
+        "linear_mask": 32
+      }
+    ]
+  },
+  {
+    "orbit": 173,
+    "masks": [
+      110,
+      160,
+      266
+    ],
+    "proved_lower": 12,
+    "threshold": 17,
+    "upper": 15,
+    "slice_gates": [
+      [
+        1,
+        24
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        32
+      ],
+      [
+        7,
+        40
+      ],
+      [
+        5,
+        56
+      ]
+    ],
+    "slice_readouts": [
+      {
+        "gate_mask": 13,
+        "linear_mask": 0
+      },
+      {
+        "gate_mask": 27,
+        "linear_mask": 0
+      },
+      {
+        "gate_mask": 7,
+        "linear_mask": 0
+      }
+    ]
+  },
+  {
+    "orbit": 199,
+    "masks": [
+      94,
+      160,
+      266
+    ],
+    "proved_lower": 13,
+    "threshold": 18,
+    "upper": 18,
+    "slice_gates": [
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        16
+      ],
+      [
+        3,
+        24
+      ],
+      [
+        4,
+        32
+      ],
+      [
+        5,
+        40
+      ],
+      [
+        6,
+        48
+      ]
+    ],
+    "slice_readouts": [
+      {
+        "gate_mask": 28,
+        "linear_mask": 0
+      },
+      {
+        "gate_mask": 42,
+        "linear_mask": 0
+      },
+      {
+        "gate_mask": 15,
+        "linear_mask": 0
+      }
+    ]
+  },
+  {
+    "orbit": 200,
+    "masks": [
+      10,
+      84,
+      416
+    ],
+    "proved_lower": 12,
+    "threshold": 17,
+    "upper": 15,
+    "slice_gates": [
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        16
+      ],
+      [
+        3,
+        24
+      ],
+      [
+        6,
+        48
+      ],
+      [
+        7,
+        56
+      ]
+    ],
+    "slice_readouts": [
+      {
+        "gate_mask": 7,
+        "linear_mask": 0
+      },
+      {
+        "gate_mask": 28,
+        "linear_mask": 0
+      },
+      {
+        "gate_mask": 10,
+        "linear_mask": 0
+      }
+    ]
+  },
+  {
+    "orbit": 210,
+    "masks": [
+      20,
+      234,
+      266
+    ],
+    "proved_lower": 12,
+    "threshold": 17,
+    "upper": 15,
+    "slice_gates": [
+      [
+        1,
+        48
+      ],
+      [
+        3,
+        16
+      ],
+      [
+        2,
+        24
+      ],
+      [
+        4,
+        32
+      ],
+      [
+        6,
+        56
+      ]
+    ],
+    "slice_readouts": [
+      {
+        "gate_mask": 3,
+        "linear_mask": 0
+      },
+      {
+        "gate_mask": 26,
+        "linear_mask": 0
+      },
+      {
+        "gate_mask": 14,
+        "linear_mask": 0
+      }
+    ]
+  },
+  {
+    "orbit": 419,
+    "masks": [
+      95,
+      161,
+      267
+    ],
+    "proved_lower": 13,
+    "threshold": 19,
+    "upper": 18,
+    "slice_gates": [
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        16
+      ],
+      [
+        3,
+        24
+      ],
+      [
+        4,
+        32
+      ],
+      [
+        5,
+        40
+      ],
+      [
+        6,
+        48
+      ]
+    ],
+    "slice_readouts": [
+      {
+        "gate_mask": 29,
+        "linear_mask": 0
+      },
+      {
+        "gate_mask": 43,
+        "linear_mask": 0
+      },
+      {
+        "gate_mask": 14,
+        "linear_mask": 0
+      }
+    ]
+  }
+]

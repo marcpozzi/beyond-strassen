@@ -1,0 +1,89 @@
+{
+  "scope": "Literal audit of two active nine-gate scalar prefixes and their trees.",
+  "cases": [
+    {
+      "core": 1,
+      "assignments": 65536,
+      "target_polar_rank": 16,
+      "paid_decoders": 512,
+      "first_target_gate": 9,
+      "target_available_by_prefix": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "leaves": [
+        {
+          "codim": 1,
+          "reference_products": 8,
+          "raw_points": 32768
+        },
+        {
+          "codim": 2,
+          "reference_products": 6,
+          "raw_points": 16384
+        },
+        {
+          "codim": 2,
+          "reference_products": 6,
+          "raw_points": 16384
+        }
+      ]
+    },
+    {
+      "core": 2,
+      "assignments": 65536,
+      "target_polar_rank": 16,
+      "paid_decoders": 512,
+      "first_target_gate": 9,
+      "target_available_by_prefix": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "leaves": [
+        {
+          "codim": 1,
+          "reference_products": 8,
+          "raw_points": 32768
+        },
+        {
+          "codim": 2,
+          "reference_products": 6,
+          "raw_points": 16384
+        },
+        {
+          "codim": 2,
+          "reference_products": 6,
+          "raw_points": 16384
+        }
+      ]
+    }
+  ],
+  "decoder_leaf_checks": 3072,
+  "written_promised_correlation_bound": 16384,
+  "three_suffix_upper": 131072,
+  "required_target_correlation": 196608,
+  "unrestricted_three_suffix_excluded_for_these_families": true,
+  "complete_raw_rank16_classification": false,
+  "matrix_lower18_proved": false,
+  "files": {
+    "experiments/rank16_decoders_core_check.py": "a4624542af5bfe9350df6c1bfb8bb742f1257337471bdd3b2e933294f92f9912",
+    "experiments/rank16_decoders_core_exclusion.txt": "8dbba03053e2ab9bd47315a1b23debacecfbcfa2937b3f55ff7aed141a427b03",
+    "lean/Rank16ActiveTrees.lean": "bd4b08ca6ab874aa35bb11482088d38d2c2271515489cb744e9b57d8067e29f8"
+  }
+}

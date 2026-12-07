@@ -1,0 +1,126 @@
+{
+  "status": "SAT",
+  "solver_returncode": 10,
+  "external_timeout": false,
+  "seconds": 0.0411877500009723,
+  "time_limit_seconds": 10,
+  "variables": 6664,
+  "clauses": 24204,
+  "inputs": 6,
+  "gates": 5,
+  "truth_rows": 64,
+  "operand_model": "all original inputs, all previous gates, and constants; arbitrary fixed XOR coefficients",
+  "readout_model": "free affine readouts from all inputs and gates",
+  "symmetry_breaking": "only lexicographic operand ordering, justified by AND commutativity",
+  "positive_control": true,
+  "lean_proof": false,
+  "cnf_sha256": "0df04af14f29f631a47a33682f8995dd52c497ecab64f46bbdfaf5c5b844b3a4",
+  "source_sha256": "bf36ef955b44b74afdcf3013aac3f2187fd7902ec663d5b17318b79b2f71acd4",
+  "independently_verified_truth_rows": 64,
+  "witness": {
+    "gates": [
+      {
+        "left": {
+          "constant": 0,
+          "inputs": [
+            0
+          ],
+          "gates": []
+        },
+        "right": {
+          "constant": 0,
+          "inputs": [
+            3
+          ],
+          "gates": []
+        }
+      },
+      {
+        "left": {
+          "constant": 0,
+          "inputs": [
+            1
+          ],
+          "gates": []
+        },
+        "right": {
+          "constant": 0,
+          "inputs": [
+            4
+          ],
+          "gates": []
+        }
+      },
+      {
+        "left": {
+          "constant": 0,
+          "inputs": [
+            2
+          ],
+          "gates": []
+        },
+        "right": {
+          "constant": 0,
+          "inputs": [
+            5
+          ],
+          "gates": []
+        }
+      },
+      {
+        "left": {
+          "constant": 0,
+          "inputs": [
+            0,
+            1
+          ],
+          "gates": []
+        },
+        "right": {
+          "constant": 0,
+          "inputs": [
+            3,
+            5
+          ],
+          "gates": []
+        }
+      },
+      {
+        "left": {
+          "constant": 0,
+          "inputs": [
+            2
+          ],
+          "gates": []
+        },
+        "right": {
+          "constant": 0,
+          "inputs": [
+            4
+          ],
+          "gates": []
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "constant": 0,
+        "inputs": [],
+        "gates": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "constant": 0,
+        "inputs": [],
+        "gates": [
+          0,
+          3,
+          4
+        ]
+      }
+    ]
+  }
+}

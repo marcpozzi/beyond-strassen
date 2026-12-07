@@ -1,0 +1,76 @@
+Every three-gate scalar core on four raw directions is excluded
+
+STATUS. Written class exclusion, not a classification of arbitrary nine-
+gate rank16 prefixes. The small quadratic factorization is independently
+Lean checked in SmallQuadraticProduct.lean; the geometric and correlation
+bridge below remains written mathematics.
+
+Let q0=f+p be the rank16 global completion of the first target, where
+f,g,f+g have rank18 polars on F2^18 and p is the promise product. Suppose
+the first nine gates consist of a three-gate core using four raw affine
+directions, plus six raw products on twelve independent padding directions.
+The core may have arbitrary nonlinear interactions between its three
+gates. Assume q0, modulo an affine correction, is the sum of a nonsingular
+rank4 quadratic q_core in the four core directions and all six padding
+products. Gates may be validly interleaved, but padding products do not
+feed the core.
+
+If q_core is already available after at most two core gates, reorder the
+six padding products before every unused core gate. Then the first full
+target is available after at most eight gates. Existing first-at-eight
+exclusion handles every unrestricted suffix fitting twelve total gates.
+
+Otherwise the coefficient of core gate3 in q_core's decoder is one.
+Gate1 is a raw-affine product. If it is affine, delete it, again reducing
+the first target to at most eight gates. If it is nonaffine, query one
+nonconstant operand and consider both affine levels. They partition the
+whole cube; no assumption about the promise on either level is needed.
+
+On each level:
+
+  * Gate1 is affine.
+  * Gate2 is a product of affine functions, hence quadratic.
+  * Gate3 = q_core + a subset of gates1,2 + an affine function, so gate3
+    is also quadratic as a function. Its original operands need not be.
+
+Let h be the restricted gate2 function. Only three effective core
+directions remain. Every quadratic in three directions is a product of
+two affine functions plus an affine function. Explicitly, for its
+homogeneous quadratic part p*ab+q*ac+r*bc:
+
+  p=1: (a+r*c)*(b+q*c) + r*q*c;
+  p=0,q=1: (a+r*b)*c;
+  p=q=0: (r*b)*c.
+
+Choose a raw-affine product H representing h modulo affine functions,
+and another product J representing q_core+h modulo affine functions.
+Then q_core=H+J modulo affine, and every core gate lies in the span of
+H,J and affine functions. Include all six padding products. Thus every
+available prefix decoder is in an eight-product affine span on this
+codimension-one leaf, and q0 is the sum of ALL eight reference products
+modulo affine. Products may be zero or redundant; this only improves the
+count. The reference products may differ between the two leaves.
+
+For any prefix decoder a, choose its subset I of the eight references;
+the complementary subset is another decoder for a+q0. For either
+completion bit epsilon, the same quadratic R=g+a+epsilon*p is therefore
+represented against both g+epsilon*p and f+g+(epsilon+1)*p. After a
+codimension-one restriction, the uncompleted member has rank16 and the
+completed member has rank at least14. Hence
+
+  30 <= 2*rank(R) + 2*8,
+
+so rank(R)>=8 by evenness. Each completed quadratic signed sum is bounded
+by the leaf size divided by16. Applying
+
+  2*1_(p=0)*chi_(g+a) = chi_(g+a)+chi_(g+a+p)
+
+and summing the two leaves bounds every prefix decoder's promised
+correlation by2^18/16=16384. Three unrestricted AND gates can increase
+this bound by at most8, giving131072<|Omega|=196608. Thus the second
+target cannot be computed by an unrestricted three-gate suffix.
+
+This excludes all nonlinear three-gate/four-direction cores with six
+independent padding products, including both terminal raw-increment
+patterns (2,1,1) and (2,2,0). It does not assert that a general nine-gate
+rank16 scalar prefix decomposes into such a core and padding.

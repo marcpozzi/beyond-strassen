@@ -1,0 +1,364 @@
+{
+  "scope": "Finite audits of local normal-form identities; not a substitute for the written general proof",
+  "forward_star_affine_normal_forms": [
+    {
+      "lambda": 0,
+      "mu": 0,
+      "eta": 0,
+      "theta": 0,
+      "restriction": "three full private fibers"
+    },
+    {
+      "lambda": 0,
+      "mu": 0,
+      "eta": 0,
+      "theta": 1,
+      "restriction": "b=theta"
+    },
+    {
+      "lambda": 0,
+      "mu": 0,
+      "eta": 1,
+      "theta": 0,
+      "restriction": "a=eta"
+    },
+    {
+      "lambda": 0,
+      "mu": 0,
+      "eta": 1,
+      "theta": 1,
+      "restriction": "a=eta"
+    },
+    {
+      "lambda": 0,
+      "mu": 1,
+      "eta": 0,
+      "theta": 0,
+      "restriction": "b=theta"
+    },
+    {
+      "lambda": 0,
+      "mu": 1,
+      "eta": 0,
+      "theta": 1,
+      "restriction": "three full private fibers"
+    },
+    {
+      "lambda": 0,
+      "mu": 1,
+      "eta": 1,
+      "theta": 0,
+      "restriction": "a=eta"
+    },
+    {
+      "lambda": 0,
+      "mu": 1,
+      "eta": 1,
+      "theta": 1,
+      "restriction": "a=eta"
+    },
+    {
+      "lambda": 1,
+      "mu": 0,
+      "eta": 0,
+      "theta": 0,
+      "restriction": "a=eta"
+    },
+    {
+      "lambda": 1,
+      "mu": 0,
+      "eta": 0,
+      "theta": 1,
+      "restriction": "a=eta"
+    },
+    {
+      "lambda": 1,
+      "mu": 0,
+      "eta": 1,
+      "theta": 0,
+      "restriction": "three full private fibers"
+    },
+    {
+      "lambda": 1,
+      "mu": 0,
+      "eta": 1,
+      "theta": 1,
+      "restriction": "b=theta"
+    },
+    {
+      "lambda": 1,
+      "mu": 1,
+      "eta": 0,
+      "theta": 0,
+      "restriction": "a=eta"
+    },
+    {
+      "lambda": 1,
+      "mu": 1,
+      "eta": 0,
+      "theta": 1,
+      "restriction": "a=eta"
+    },
+    {
+      "lambda": 1,
+      "mu": 1,
+      "eta": 1,
+      "theta": 0,
+      "restriction": "b=theta"
+    },
+    {
+      "lambda": 1,
+      "mu": 1,
+      "eta": 1,
+      "theta": 1,
+      "restriction": "three full private fibers"
+    }
+  ],
+  "impossible_local_patterns": [
+    {
+      "name": "full-output incoming star",
+      "variables": 6,
+      "promise_plane_indices": [
+        2,
+        4
+      ],
+      "cases": [
+        {
+          "constants": [
+            0,
+            0
+          ],
+          "quadratic_completion": false
+        },
+        {
+          "constants": [
+            0,
+            1
+          ],
+          "quadratic_completion": true,
+          "completion_ranks": [
+            4,
+            4
+          ]
+        },
+        {
+          "constants": [
+            1,
+            0
+          ],
+          "quadratic_completion": false
+        },
+        {
+          "constants": [
+            1,
+            1
+          ],
+          "quadratic_completion": false
+        }
+      ]
+    },
+    {
+      "name": "omitted gate, no parent, one feedback source",
+      "variables": 6,
+      "promise_plane_indices": [
+        2,
+        4
+      ],
+      "cases": [
+        {
+          "constants": [
+            0,
+            0
+          ],
+          "quadratic_completion": true,
+          "completion_ranks": [
+            4,
+            4
+          ]
+        },
+        {
+          "constants": [
+            0,
+            1
+          ],
+          "quadratic_completion": false
+        },
+        {
+          "constants": [
+            1,
+            0
+          ],
+          "quadratic_completion": false
+        },
+        {
+          "constants": [
+            1,
+            1
+          ],
+          "quadratic_completion": false
+        }
+      ]
+    },
+    {
+      "name": "omitted gate, same parent and feedback source",
+      "variables": 6,
+      "promise_plane_indices": [
+        2,
+        4
+      ],
+      "cases": [
+        {
+          "constants": [
+            0,
+            0
+          ],
+          "quadratic_completion": false
+        },
+        {
+          "constants": [
+            0,
+            1
+          ],
+          "quadratic_completion": false
+        },
+        {
+          "constants": [
+            1,
+            0
+          ],
+          "quadratic_completion": true,
+          "completion_ranks": [
+            4,
+            4
+          ]
+        },
+        {
+          "constants": [
+            1,
+            1
+          ],
+          "quadratic_completion": false
+        }
+      ]
+    },
+    {
+      "name": "omitted gate, rank-four feedback combination",
+      "variables": 8,
+      "promise_plane_indices": [
+        4,
+        6
+      ],
+      "cases": [
+        {
+          "constants": [
+            0,
+            0
+          ],
+          "quadratic_completion": false
+        },
+        {
+          "constants": [
+            0,
+            1
+          ],
+          "quadratic_completion": false
+        },
+        {
+          "constants": [
+            1,
+            0
+          ],
+          "quadratic_completion": false
+        },
+        {
+          "constants": [
+            1,
+            1
+          ],
+          "quadratic_completion": false
+        }
+      ]
+    },
+    {
+      "name": "two later labels, no earlier parent",
+      "variables": 6,
+      "promise_plane_indices": [
+        2,
+        4
+      ],
+      "cases": [
+        {
+          "constants": [
+            0,
+            0
+          ],
+          "quadratic_completion": false
+        },
+        {
+          "constants": [
+            0,
+            1
+          ],
+          "quadratic_completion": false
+        },
+        {
+          "constants": [
+            1,
+            0
+          ],
+          "quadratic_completion": false
+        },
+        {
+          "constants": [
+            1,
+            1
+          ],
+          "quadratic_completion": true,
+          "completion_ranks": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "two later labels, earlier parent present",
+      "variables": 8,
+      "promise_plane_indices": [
+        2,
+        6
+      ],
+      "cases": [
+        {
+          "constants": [
+            0,
+            0
+          ],
+          "quadratic_completion": false
+        },
+        {
+          "constants": [
+            0,
+            1
+          ],
+          "quadratic_completion": false
+        },
+        {
+          "constants": [
+            1,
+            0
+          ],
+          "quadratic_completion": false
+        },
+        {
+          "constants": [
+            1,
+            1
+          ],
+          "quadratic_completion": false
+        }
+      ]
+    }
+  ],
+  "matrix_lower18_proved": false
+}

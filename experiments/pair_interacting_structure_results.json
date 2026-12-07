@@ -1,0 +1,78 @@
+{
+  "scope": "at most three interacting gates; not twelve gates or promise13",
+  "lean_proof": false,
+  "full_cube_first_product_orbit": 651,
+  "full_cube_check": {
+    "found": false,
+    "orbit": 0,
+    "second_classes": 2345,
+    "nonquadratic_second_classes": 1740,
+    "linear_systems": 597975,
+    "right_hand_sides": 1195950,
+    "solutions": 17819520,
+    "nontrivial_quadratic_returns": 16400400
+  },
+  "previous_promise_receipt_sha256": "720605d94a415dcdaca5c8ff01df54fe2b750fd69787c3d90677665214242139",
+  "two_bottom_obstruction": {
+    "scope": "failure of simultaneous common-linear replacement only",
+    "coordinates": [
+      "s",
+      "t",
+      "a",
+      "b"
+    ],
+    "promise_points": 12,
+    "bottom_operand_masks": [
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        11
+      ]
+    ],
+    "output_corrections": [
+      "s*(w+z)",
+      "t*(w+z)"
+    ],
+    "admissible_d_xor_e_for_first": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "admissible_d_xor_e_for_second": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "linear_replacement_pairs_excluded": 256,
+    "direct_affine_product_cost_for_the_two_corrections": 2
+  },
+  "divisor_obstruction": {
+    "scope": "quadratic divisor/support obstruction, not a circuit witness",
+    "coordinates": [
+      "s",
+      "t",
+      "a",
+      "x",
+      "y",
+      "z"
+    ],
+    "w": "s*a",
+    "k": "1+w",
+    "R": "(s+1)*x+(a+1)*y+t*z",
+    "completion_polar_ranks_for_R_and_R_plus_k": [
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  "source_sha256": {
+    "experiments/pair_interacting_structure_full_three_gate.cpp": "f7a3913532568abfb1b3c39f0e029b6127d86b1bb82a2feb22e5277c630112d9",
+    "experiments/pair_interacting_structure_check.py": "b2f94df83f07dbc25ceffe6b5ccdc43ea6a9baaab0ba8bb9a8df456985ef33d7"
+  }
+}

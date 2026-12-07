@@ -1,0 +1,93 @@
+{
+  "circuit": [
+    "w=b*d",
+    "h=c*(a+w)",
+    "l=(b+c)*(a+d+w+1)",
+    "six disjoint fresh products"
+  ],
+  "scalar_decoder": "h+l+b+c+sum(six fresh products)",
+  "target": "a*b+c*d+sum(six fresh products)",
+  "input_dimension": 16,
+  "gate_count": 9,
+  "target_polar_rank": 16,
+  "full_paid_span_dimension_mod_affines": 9,
+  "quadratic_subspace_dimension": 8,
+  "independent_rank_two_quadratics": 7,
+  "hyperplanes_making_all_wires_quadratic": [
+    {
+      "normal": 2,
+      "constant": 0,
+      "nonlinear_dimension": 8
+    },
+    {
+      "normal": 2,
+      "constant": 1,
+      "nonlinear_dimension": 8
+    },
+    {
+      "normal": 4,
+      "constant": 0,
+      "nonlinear_dimension": 8
+    },
+    {
+      "normal": 4,
+      "constant": 1,
+      "nonlinear_dimension": 8
+    },
+    {
+      "normal": 6,
+      "constant": 0,
+      "nonlinear_dimension": 8
+    },
+    {
+      "normal": 6,
+      "constant": 1,
+      "nonlinear_dimension": 8
+    },
+    {
+      "normal": 8,
+      "constant": 0,
+      "nonlinear_dimension": 8
+    },
+    {
+      "normal": 8,
+      "constant": 1,
+      "nonlinear_dimension": 8
+    },
+    {
+      "normal": 10,
+      "constant": 0,
+      "nonlinear_dimension": 8
+    },
+    {
+      "normal": 10,
+      "constant": 1,
+      "nonlinear_dimension": 8
+    },
+    {
+      "normal": 12,
+      "constant": 0,
+      "nonlinear_dimension": 9
+    },
+    {
+      "normal": 12,
+      "constant": 1,
+      "nonlinear_dimension": 9
+    },
+    {
+      "normal": 14,
+      "constant": 0,
+      "nonlinear_dimension": 9
+    },
+    {
+      "normal": 14,
+      "constant": 1,
+      "nonlinear_dimension": 9
+    }
+  ],
+  "minimum_restricted_paid_span_dimension": 8,
+  "independently_checked_full_inputs": 65536,
+  "proposed_A_eight_raw_affine_products_then_one_arbitrary_refuted": true,
+  "proposed_B_hyperplane_seven_gate_preservation_refuted": true,
+  "matrix_lower18_refuted": false
+}

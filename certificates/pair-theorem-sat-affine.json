@@ -1,0 +1,19 @@
+{
+  "status": "UNSAT",
+  "solver_returncode": 20,
+  "external_timeout": false,
+  "seconds": 0.017674125003395602,
+  "time_limit_seconds": 5,
+  "variables": 399,
+  "clauses": 1665,
+  "inputs": 6,
+  "gates": 0,
+  "truth_rows": 64,
+  "operand_model": "all original inputs, all previous gates, and constants; arbitrary fixed XOR coefficients",
+  "readout_model": "free affine readouts from all inputs and gates",
+  "symmetry_breaking": "only lexicographic operand ordering, justified by AND commutativity",
+  "positive_control": false,
+  "lean_proof": false,
+  "cnf_sha256": "74e4beb2ddecf975e7b0131d3903d64e56dda9b10176e4a1bd1cc91d4c66ee84",
+  "source_sha256": "bf36ef955b44b74afdcf3013aac3f2187fd7902ec663d5b17318b79b2f71acd4"
+}

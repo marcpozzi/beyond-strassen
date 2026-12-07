@@ -1,0 +1,17 @@
+{
+  "unconditional_one_gate_elimination": true,
+  "arbitrary_public_base_functions": true,
+  "nonempty_public_domain_required": true,
+  "nonempty_target_family_required": true,
+  "all_targets_preserved_simultaneously": true,
+  "numerical_lower_bound_transfer": true,
+  "fresh_independent_kernel_replay": true,
+  "full_eighteen_gate_bound_proved": false,
+  "files": {
+    "lean/Restriction.lean": "f369e6a6ff145f53b84ef6f55643d721668402158d074cefcc4b27faf14caf3c",
+    "lean/FirstTargetQuotient.lean": "c6c3d8fb6f739225a43e9884011bd23f5fab9e2cc54d8e20545a0375d8e30b0a",
+    "lean/CommonPrivateProduct.lean": "afde838bfbd1af0477ba5323f7603892d854a347d5f3ed253af2c55e96323d80",
+    "experiments/nonadjacent_decoders_common_private_replay.txt": "fc70439585a529100f7b555e1b8cfe9b1b1b459217549b6f01b6c351ed6f1791",
+    "experiments/nonadjacent_decoders_common_private_check.py": "2de75ff9bc35f62d456cff594369cec1736b372ab30209c312bb03b5d0f5a842"
+  }
+}

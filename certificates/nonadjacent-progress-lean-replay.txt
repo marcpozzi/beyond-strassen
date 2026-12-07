@@ -1,0 +1,184 @@
+All 66 prior pinned Lean sources are unchanged.
+Fresh compilation directory: /private/tmp/nonadjacent-replay-jmdvnvis
+Other unchanged imports: existing checked /private/tmp/bs17-build cache.
+Compile Restriction: 0
+'BeyondStrassen.Restriction.firstGateRestriction' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.lastCut' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.decode' does not depend on any axioms
+Independent kernel replay Restriction: 0
+replaying Restriction
+Compile BooleanPolynomialNormalize: 0
+'BeyondStrassen.BooleanPolynomialNormalize.xor_cancel_left' does not depend on any axioms
+Independent kernel replay BooleanPolynomialNormalize: 0
+replaying BooleanPolynomialNormalize
+Compile FirstTargetQuotient: 0
+'BeyondStrassen.FirstTargetQuotient.quadratic_descent' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetQuotient.quadratic_completion_of_section' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetQuotient.program_descend_section' depends on axioms: [Quot.sound]
+'BeyondStrassen.FirstTargetQuotient.quadratic_fiber_form' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetQuotient.quadratic_constant_completion' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetQuotient.constant_completion_of_section' depends on axioms: [propext, Quot.sound]
+Independent kernel replay FirstTargetQuotient: 0
+replaying FirstTargetQuotient
+Compile PrivateVariables: 0
+'PrivateVariables.eliminate_private' depends on axioms: [propext, Quot.sound]
+Independent kernel replay PrivateVariables: 0
+replaying PrivateVariables
+Compile GuardedErasure: 0
+'PrivateVariables.eliminate_section' depends on axioms: [propext, Quot.sound]
+'PrivateVariables.peel_six' depends on axioms: [propext, Quot.sound]
+Independent kernel replay GuardedErasure: 0
+replaying GuardedErasure
+Compile CompatibleGlobalDualNorm: 0
+'BeyondStrassen.CompatibleGlobalDualNorm.add_wire_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.CompatibleGlobalDualNorm.program_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.CompatibleGlobalDualNorm.correlation_gate' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleGlobalDualNorm.correlation_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Independent kernel replay CompatibleGlobalDualNorm: 0
+replaying CompatibleGlobalDualNorm
+Compile CompatibleBilinearCorrelation: 0
+CompatibleBilinearCorrelation.lean:25:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+CompatibleBilinearCorrelation.lean:97:15: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CompatibleBilinearCorrelation.lean:97:17: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CompatibleBilinearCorrelation.lean:211:12: warning: This simp argument is unused:
+  List.countP_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp, ho, character] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CompatibleBilinearCorrelation.lean:253:33: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [promiseSum, fullSum, hp, hq, character] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'BeyondStrassen.CompatibleBilinearCorrelation.matApply_xor' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleBilinearCorrelation.fiber_size_le_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.CompatibleBilinearCorrelation.walsh_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.CompatibleBilinearCorrelation.bilinearWalsh_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.CompatibleBilinearCorrelation.promise_bound_of_completions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.CompatibleBilinearCorrelation.full_bilinear_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.CompatibleBilinearCorrelation.kernelSize_le_of_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Independent kernel replay CompatibleBilinearCorrelation: 0
+replaying CompatibleBilinearCorrelation
+Compile CompatibleLinearCertificates: 0
+CompatibleLinearCertificates.lean:20:12: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [matApply_xor, matApply_zero, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CompatibleLinearCertificates.lean:20:29: warning: This simp argument is unused:
+  matApply_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, matApply_xor, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CompatibleLinearCertificates.lean:38:36: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mask_xor, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'BeyondStrassen.CompatibleLinearCertificates.matApply_map' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleLinearCertificates.matApply_mask' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleLinearCertificates.kernelSize_le_of_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Independent kernel replay CompatibleLinearCertificates: 0
+replaying CompatibleLinearCertificates
+Compile ThreeByThreeLowerCore: 0
+'BeyondStrassen.ThreeByThreeLowerCore.eliminate' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ThreeByThreeLowerCore.cut' depends on axioms: [propext, Quot.sound]
+Independent kernel replay ThreeByThreeLowerCore: 0
+replaying ThreeByThreeLowerCore
+Compile ThreeByThreeLowerModel: 0
+'BeyondStrassen.ThreeByThreeLower.q_xor' depends on axioms: [propext, Quot.sound]
+Independent kernel replay ThreeByThreeLowerModel: 0
+replaying ThreeByThreeLowerModel
+Compile NonadjacentPeel: 0
+'BeyondStrassen.NonadjacentPeel.scalar_split' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.NonadjacentPeel.retained_intermediate' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.NonadjacentPeel.branch_preserves_every_decoder' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.NonadjacentPeel.fan_rebase' depends on axioms: [propext, Quot.sound]
+Independent kernel replay NonadjacentPeel: 0
+replaying NonadjacentPeel
+Compile FanGroupCompression: 0
+'BeyondStrassen.FanGroupCompression.compress_group' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FanGroupCompression.compress_both_groups' depends on axioms: [propext, Quot.sound]
+Independent kernel replay FanGroupCompression: 0
+replaying FanGroupCompression
+Compile NonlinearDummyFiber: 0
+'BeyondStrassen.NonlinearDummyFiber.gate_on_fiber' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.NonlinearDummyFiber.discard_dummy_gate' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.NonlinearDummyFiber.target_on_fiber' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.NonlinearDummyFiber.correlation_two_fibers' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.NonlinearDummyFiber.correlation_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Independent kernel replay NonlinearDummyFiber: 0
+replaying NonlinearDummyFiber
+Compile NonlinearDummyPrefix: 0
+'BeyondStrassen.NonlinearDummyPrefix.lift_prefix' does not depend on any axioms
+'BeyondStrassen.NonlinearDummyPrefix.original_prefix_and_tail' does not depend on any axioms
+'BeyondStrassen.NonlinearDummyPrefix.actual_prefix_fiber_transfer' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.NonlinearDummyPrefix.original_decoder_retained' does not depend on any axioms
+'BeyondStrassen.NonlinearDummyPrefix.old_decoder_retained' does not depend on any axioms
+'BeyondStrassen.NonlinearDummyPrefix.independent_target_retained' does not depend on any axioms
+'BeyondStrassen.NonlinearDummyPrefix.actual_prefix_correlation_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Independent kernel replay NonlinearDummyPrefix: 0
+replaying NonlinearDummyPrefix
+Compile PairInversePencil: 0
+'BeyondStrassen.PairInversePencil.inversePolar_left_inverse' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.PairInversePencil.inverse_combination_kernel' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.PairInversePencil.inverse_images_independent' depends on axioms: [propext, Quot.sound]
+Independent kernel replay PairInversePencil: 0
+replaying PairInversePencil
+Compile CommonPrivateProduct: 0
+'BeyondStrassen.CommonPrivateProduct.shared_not_affine' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CommonPrivateProduct.remove_common_private_product' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CommonPrivateProduct.common_private_product_positive' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CommonPrivateProduct.common_private_product_lower_bound' depends on axioms: [propext, Quot.sound]
+Independent kernel replay CommonPrivateProduct: 0
+replaying CommonPrivateProduct
+Compile AuxiliaryPairErasure: 0
+'PrivateVariables.erase_two_on_zero_guard' depends on axioms: [propext, Quot.sound]
+'PrivateVariables.zero_guard_pair_lower_bound' depends on axioms: [propext, Quot.sound]
+Independent kernel replay AuxiliaryPairErasure: 0
+replaying AuxiliaryPairErasure
+Common-private-product elimination is an unconditional checked circuit theorem.
+The actual inverse-polar images have checked independence for all nonzero normals.
+Gate-nine classification and later branch exclusions remain written mathematics.
+OPEN: unrestricted gates ten/eleven and full Lean matrix lower eighteen.

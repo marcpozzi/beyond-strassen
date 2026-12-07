@@ -1,0 +1,991 @@
+{
+  "general_proof": "experiments/compatible_global_annihilator.txt",
+  "lean_formalized": false,
+  "full_cube_threshold": 6,
+  "one_product_promise_threshold": 8,
+  "promise_threshold_sharp_rank6_counterexample": {
+    "promise": "s*t=0",
+    "Q": "(s+1)*x+(a+1)*y+t*z",
+    "annihilator": "s*a",
+    "polar_rank_Q": 6
+  },
+  "promise_kernel_checks": [
+    {
+      "n": 8,
+      "polar_rank": 8,
+      "promise_normals": [
+        152,
+        158
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 8,
+      "polar_rank": 8,
+      "promise_normals": [
+        179,
+        144
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 8,
+      "polar_rank": 8,
+      "promise_normals": [
+        101,
+        150
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 8,
+      "polar_rank": 8,
+      "promise_normals": [
+        65,
+        145
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 8,
+      "polar_rank": 8,
+      "promise_normals": [
+        130,
+        92
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 8,
+      "polar_rank": 8,
+      "promise_normals": [
+        121,
+        58
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 8,
+      "polar_rank": 8,
+      "promise_normals": [
+        90,
+        4
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 8,
+      "polar_rank": 8,
+      "promise_normals": [
+        198,
+        71
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 8,
+      "polar_rank": 8,
+      "promise_normals": [
+        199,
+        43
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 8,
+      "polar_rank": 8,
+      "promise_normals": [
+        254,
+        167
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 8,
+      "polar_rank": 8,
+      "promise_normals": [
+        8,
+        236
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 8,
+      "polar_rank": 8,
+      "promise_normals": [
+        149,
+        202
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 9,
+      "polar_rank": 8,
+      "promise_normals": [
+        13,
+        360
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 9,
+      "polar_rank": 8,
+      "promise_normals": [
+        73,
+        21
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 9,
+      "polar_rank": 8,
+      "promise_normals": [
+        57,
+        313
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 9,
+      "polar_rank": 8,
+      "promise_normals": [
+        265,
+        328
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 9,
+      "polar_rank": 8,
+      "promise_normals": [
+        428,
+        45
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 9,
+      "polar_rank": 8,
+      "promise_normals": [
+        28,
+        324
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 9,
+      "polar_rank": 8,
+      "promise_normals": [
+        183,
+        433
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 9,
+      "polar_rank": 8,
+      "promise_normals": [
+        109,
+        302
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 9,
+      "polar_rank": 8,
+      "promise_normals": [
+        225,
+        333
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 9,
+      "polar_rank": 8,
+      "promise_normals": [
+        40,
+        424
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 9,
+      "polar_rank": 8,
+      "promise_normals": [
+        58,
+        369
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 9,
+      "polar_rank": 8,
+      "promise_normals": [
+        227,
+        93
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 8,
+      "promise_normals": [
+        789,
+        627
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 8,
+      "promise_normals": [
+        176,
+        1002
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 8,
+      "promise_normals": [
+        742,
+        520
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 8,
+      "promise_normals": [
+        558,
+        171
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 8,
+      "promise_normals": [
+        662,
+        246
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 8,
+      "promise_normals": [
+        499,
+        549
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 8,
+      "promise_normals": [
+        618,
+        43
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 8,
+      "promise_normals": [
+        788,
+        131
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 8,
+      "promise_normals": [
+        945,
+        73
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 8,
+      "promise_normals": [
+        524,
+        760
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 8,
+      "promise_normals": [
+        862,
+        913
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 8,
+      "promise_normals": [
+        525,
+        1023
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 10,
+      "promise_normals": [
+        140,
+        481
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 10,
+      "promise_normals": [
+        194,
+        633
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 10,
+      "promise_normals": [
+        408,
+        573
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 10,
+      "promise_normals": [
+        387,
+        317
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 10,
+      "promise_normals": [
+        674,
+        427
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 10,
+      "promise_normals": [
+        78,
+        404
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 10,
+      "promise_normals": [
+        333,
+        950
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 10,
+      "promise_normals": [
+        547,
+        686
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 10,
+      "promise_normals": [
+        81,
+        725
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 10,
+      "promise_normals": [
+        939,
+        138
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 10,
+      "promise_normals": [
+        992,
+        696
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 10,
+      "polar_rank": 10,
+      "promise_normals": [
+        240,
+        31
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 8,
+      "promise_normals": [
+        138,
+        1121
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 8,
+      "promise_normals": [
+        1734,
+        1508
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 8,
+      "promise_normals": [
+        21,
+        1197
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 8,
+      "promise_normals": [
+        896,
+        429
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 8,
+      "promise_normals": [
+        1075,
+        1873
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 8,
+      "promise_normals": [
+        1773,
+        1675
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 8,
+      "promise_normals": [
+        1814,
+        1452
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 8,
+      "promise_normals": [
+        1563,
+        1407
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 8,
+      "promise_normals": [
+        326,
+        25
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 8,
+      "promise_normals": [
+        1438,
+        1063
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 8,
+      "promise_normals": [
+        1601,
+        193
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 8,
+      "promise_normals": [
+        570,
+        729
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 10,
+      "promise_normals": [
+        197,
+        571
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 10,
+      "promise_normals": [
+        1993,
+        920
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 10,
+      "promise_normals": [
+        843,
+        668
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 10,
+      "promise_normals": [
+        1900,
+        417
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 10,
+      "promise_normals": [
+        86,
+        826
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 10,
+      "promise_normals": [
+        133,
+        1902
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 10,
+      "promise_normals": [
+        1675,
+        736
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 10,
+      "promise_normals": [
+        269,
+        1970
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 10,
+      "promise_normals": [
+        87,
+        1247
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 10,
+      "promise_normals": [
+        1465,
+        1053
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 10,
+      "promise_normals": [
+        2039,
+        843
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 11,
+      "polar_rank": 10,
+      "promise_normals": [
+        831,
+        1630
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 8,
+      "promise_normals": [
+        4078,
+        1550
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 8,
+      "promise_normals": [
+        3355,
+        2951
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 8,
+      "promise_normals": [
+        2411,
+        1501
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 8,
+      "promise_normals": [
+        1084,
+        3705
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 8,
+      "promise_normals": [
+        1062,
+        2227
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 8,
+      "promise_normals": [
+        2448,
+        2862
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 8,
+      "promise_normals": [
+        3454,
+        3362
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 8,
+      "promise_normals": [
+        952,
+        3467
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 8,
+      "promise_normals": [
+        1292,
+        2576
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 8,
+      "promise_normals": [
+        3710,
+        297
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 8,
+      "promise_normals": [
+        986,
+        3343
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 8,
+      "promise_normals": [
+        3443,
+        228
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 10,
+      "promise_normals": [
+        3756,
+        3147
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 10,
+      "promise_normals": [
+        3772,
+        318
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 10,
+      "promise_normals": [
+        3207,
+        292
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 10,
+      "promise_normals": [
+        1859,
+        1184
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 10,
+      "promise_normals": [
+        3041,
+        4011
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 10,
+      "promise_normals": [
+        271,
+        514
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 10,
+      "promise_normals": [
+        4015,
+        2657
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 10,
+      "promise_normals": [
+        2189,
+        2206
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 10,
+      "promise_normals": [
+        1488,
+        3271
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 10,
+      "promise_normals": [
+        1942,
+        2847
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 10,
+      "promise_normals": [
+        2014,
+        2545
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 10,
+      "promise_normals": [
+        3381,
+        1049
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 12,
+      "promise_normals": [
+        3340,
+        394
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 12,
+      "promise_normals": [
+        3508,
+        3858
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 12,
+      "promise_normals": [
+        2902,
+        2766
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 12,
+      "promise_normals": [
+        3798,
+        2046
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 12,
+      "promise_normals": [
+        2596,
+        1448
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 12,
+      "promise_normals": [
+        941,
+        547
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 12,
+      "promise_normals": [
+        1504,
+        3182
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 12,
+      "promise_normals": [
+        39,
+        610
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 12,
+      "promise_normals": [
+        3504,
+        2474
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 12,
+      "promise_normals": [
+        2644,
+        302
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 12,
+      "promise_normals": [
+        716,
+        3120
+      ],
+      "kernel_dimension": 2
+    },
+    {
+      "n": 12,
+      "polar_rank": 12,
+      "promise_normals": [
+        1654,
+        279
+      ],
+      "kernel_dimension": 2
+    }
+  ],
+  "promise_lower13_proved": false,
+  "matrix_lower18_proved": false,
+  "source_sha256": {
+    "experiments/compatible_global_annihilator.py": "5bfd0d5d8ba00c39ac208d623640cb81e26eb6aaab9965203e4b89ad3714b045"
+  }
+}

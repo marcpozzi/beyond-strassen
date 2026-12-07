@@ -1,0 +1,461 @@
+Low-raw-rank first-nine prefixes: exact reductions and obstruction examples
+
+Status: written mathematical reductions, not an exclusion of every nine-gate
+prefix and not a proof of the matrix lower bound18. The examples below are
+literal unrestricted XOR-AND circuits, so proposed normalization lemmas must
+handle them. No Lean endpoint is claimed here.
+
+1. Reduction to a full sixteen-variable nonsingular scalar output
+
+Let F be the nonsingular polar of the first target q on V=F2^18, let p=s*t
+be the first-gate promise with independent affine normals, and let U be the
+span of all raw operand normals of a nine-gate prefix. Suppose dim U is16
+or17 and the prefix computes q on Omega={p=0}. Affine output corrections
+are allowed and do not count toward U.
+
+First P cannot be contained in U: a nonzero k annihilating U would then
+also annihilate P, and translation by k preserves Omega. The derivative
+of q along k is constant on Omega (the paid signals do not change), hence
+on its affine span V, contradicting nonsingularity of F. The
+section/gluing lemma therefore gives a global quadratic scalar decoder q+p,
+with polar F0=F+B_p of rank16. In particular W=im(F0) is contained in U,
+and dim W=16. Its radical K has dimension2. Nonsingularity of F implies
+that (s,t):K -> F2^2 is an isomorphism: if both normals killed k in K,
+then F(k,-)=0. Consequently P=span(s,t) complements W in V*.
+
+If dim U=16 then U=W. If dim U=17, U/W is a line in V*/W, so U meets P
+in one line. Choose its nonzero normal ell. One of the three affine
+hyperplanes with promise-normal directions lies wholly in Omega:
+
+  s=0,  t=0,  s+t=1.
+
+Choose the matching one in the rank17 case, or any one in the rank16 case.
+On the resulting hyperplane H, the restriction of U has dimension16 and
+is exactly the restriction of W. Indeed the unique extra raw direction
+in the rank17 case has become affine-dependent on W. Also F0 restricted
+to H has rank16: H cuts the two-dimensional radical K in a line, so it
+loses no symplectic rank.
+
+Thus both remaining raw-rank cases reduce to an unrestricted nine-gate
+prefix for a nonsingular quadratic on sixteen effective coordinates z,
+inside a full seventeen-dimensional affine cube H. Its paid signals are
+independent of the last coordinate. The three original target polars all
+restrict to rank16 on H. The last three gates remain unrestricted.
+
+This reduction preserves every old signal and every suffix operand; it
+is not merely a replacement of the first scalar output.
+
+2. A sufficient second restriction
+
+Suppose a hyperplane in those sixteen effective coordinates makes the
+entire nine-gate prefix realizable with seven quadratic gates, preserving
+its complete free signal span. After this additional restriction the
+three original target polars have rank at least14. The original arbitrary
+three-gate suffix can be replaced by three raw-affine products using the
+scalar quadratic-oracle theorem, while retaining the first target.
+
+The resulting depth-one ten-product pair would imply
+
+  42 <= rank(q)+rank(g)+rank(q+g) <= 4*10=40,
+
+a contradiction. Thus this sufficient property excludes a prefix.
+It has not been proved for every surplus-one scalar circuit, and the
+examples in Sections3--5 show why several stronger shortcuts fail.
+
+3. Many independent nonlinear intermediates with only one surplus gate
+
+Let r>=2 and take independent coordinates a,b,c_i,d_i (1<=i<=r-1).
+Define r+1 paid gates by
+
+  w=a*b;
+  v_i=c_i*(d_i+w), for i=1,...,r-1;
+  h=w*(sum_i c_i).
+
+Then
+
+  w + sum_i v_i + h = a*b + sum_i c_i*d_i,
+
+a nonsingular quadratic of rank2r. The nonquadratic parts of the v_i
+are the r-1 independent cubics a*b*c_i; h is their sum. In particular,
+one excess gate does not mean one-dimensional nonlinear signal space.
+Setting a=0 removes both w and h, and leaves r-1 quadratic gates, so this
+family satisfies the sufficient restriction property in Section2.
+
+A raw-rank-(2r+1) version replaces every occurrence of w in the leaves
+and in h by w+t, leaving the first gate w=a*b and the decoder unchanged.
+The scalar output still equals the same quadratic, independently of t.
+When the promise is aligned as s*t=0, its hyperplane t=0 recovers the
+previous family before the second restriction. For an arbitrary promise,
+Section1 may instead set t to a nonzero affine function of z; the closing
+gate need not then vanish on a=0. No general two-gate collapse follows.
+
+4. A nonlinear spare gate need not become quadratic on any hyperplane
+
+Compute the independent quadratic products w_i=a_i*b_i for i=1,...,r,
+with r>=5. Between the first four products and the remaining products,
+insert
+
+  h=(w_1+w_2)*(w_3+w_4).
+
+The first target q=sum_i w_i appears only when the last w_i is computed,
+after r+1 gates. Its prefix includes h. The top-degree part of h is
+(a_1*b_1+a_2*b_2)*(a_3*b_3+a_4*b_4), which has no linear exterior factor,
+so no single affine hyperplane makes h quadratic.
+
+This does NOT give a hard pair circuit: h can be reordered after the r
+quadratic prefix gates. The scalar-oracle extraction theorem then handles
+h together with the remaining suffix. The example refutes the universal
+claim that every such prefix is quadraticized by one hyperplane.
+
+5. A dependent forward fan can require all eight surviving signals
+
+Take independent c_1,...,c_r,d_1,...,d_r and put a=sum_i c_i.
+Choose b in the c-coordinate space, independent of a. Define
+
+  w=a*b;
+  v_i=c_i*(d_i+w),  i=1,...,r.
+
+Since a*w=a*(a*b)=a*b=w, the decoder sum_i v_i equals
+
+  sum_i c_i*d_i + a*b,
+
+a nonsingular rank2r quadratic. This is an r+1-gate scalar circuit using
+only2r raw directions. On a central-operand hyperplane, w becomes affine
+and every leaf becomes quadratic, but this alone does not reduce the
+entire leaf signal span to r-1 products. For example, choose b=c_1+c_2
+with r>=4; restricting a=0 leaves all r products c_i*d_i linearly
+independent modulo affine functions, since each d_i remains an independent
+coordinate and no c_i becomes constant. Thus no realization with only
+r-1 new signals can preserve all those signals on that hyperplane.
+
+This is a different obstruction from the irrelevant spare gate: the
+center feeds every leaf used by the first-target readout.
+
+6. Partial geometric exclusion for dependent forward fans
+
+A forward fan, regardless of raw independence, becomes a quadratic
+prefix of at most8 gates after restricting a nonzero central-operand
+normal ell in span(a,b). Keep the original promise on that hyperplane.
+The prefix still computes q+p on the FULL hyperplane, fixing its
+completion bit to one. If the promise remains nonaffine, scalar-oracle
+extraction for the suffix then yields a depth-one eleven-product pair
+with that same first completion. Its coherent rank sum must be at most44.
+All three original polars restrict to rank16. A completed polar has rank
+at least14, so equality44 is the only possible obstruction; it requires
+exactly two rank14 completions and one rank16 uncompleted member.
+
+For a completion M+B_p to have rank14 after restriction, it must have
+rank16 before restriction, and ell must belong to its rowspace. (A rank18
+alternating form restricts to rank16; a rank16 form restricts to rank14
+exactly when the hyperplane contains its radical.)
+
+Let W_F be the rowspace of F+B_p, and similarly W_G and W_FG for the
+other two targets, including only completions whose rank is16. Here
+span(a,b) is contained in W_F in the raw-rank16 case. The equality
+obstruction therefore forces ell to lie in
+
+  (W_F intersection W_G) union (W_F intersection W_FG).
+
+A two-dimensional binary plane cannot be covered by the union of two
+proper subspaces. Consequently, unless the whole center plane is
+contained in one of these two intersections, one of its three nonzero
+normals gives rank sum at least46 and excludes the candidate.
+
+This is only a partial exclusion. Center planes lying in a common
+completed rowspace remain possible, and the rank-equality case has not
+been eliminated. The statement also needs appropriate separate treatment
+if the promise becomes affine on the chosen hyperplane.
+
+7. Stronger result: all low-raw-rank forward fans are excluded
+
+The rank-equality gap in Section6 can be closed for a forward fan by using
+its FIRST OUTPUT DECODER, not just its rank. This section supersedes
+Section6's partial exclusion for this circuit class.
+
+Assume the nine-gate prefix is a single-source forward fan: one central
+product w=a*b, and eight other gates whose operands are raw affine forms
+plus possibly w. Every paid-wire feedback is on w. The raw span has
+rank16 or17, so the scalar readout is globally q+p up to the already
+absorbed affine output correction.
+
+First suppose all eight noncentral gates occur in that scalar readout.
+Restrict a nonconstant central operand to either constant value, choosing
+one with nonempty intersection with Omega. The center becomes affine,
+and the other eight gates v_1,...,v_8 are now raw-affine products. On the
+whole resulting hyperplane H, not merely its promised part,
+
+  q+p = v_1+...+v_8 + affine.                         (7.1)
+
+For any initially free decoder sum_(i in I) v_i + affine, put J equal
+to the complement of I among all eight gates. For either completion bit
+epsilon, write
+
+  R = g + sum_(i in I) v_i + epsilon*p + affine.
+
+By (7.1), the SAME quadratic R also equals
+
+  g+q + sum_(j in J) v_j + (epsilon+1)*p + affine'.
+
+All ranks below are polar ranks AFTER restriction to H. The two forms
+
+  g+epsilon*p,     g+q+(epsilon+1)*p
+
+have opposite completion bits. The one with bit zero is an original
+nonsingular target restricted to a hyperplane and has rank16. The other
+is a rank-two perturbation of such a form before restriction, so has
+rank at least14 on H. Rank subadditivity therefore gives
+
+  30 <= rank(g+epsilon*p) + rank(g+q+(epsilon+1)*p)
+     <= (rank(R)+2*|I|) + (rank(R)+2*|J|)
+      = 2*rank(R)+16.
+
+Since alternating ranks are even, rank(R)>=8. This holds for EVERY
+prefix decoder and BOTH coherent completion bits. The exact scalar
+quadratic-oracle theorem on the restricted promise then forces at least
+four further AND gates. The proposed three-gate suffix is impossible.
+
+If the restricted promise becomes affine or identically zero, use its
+full allowed affine hyperplane(s) or the full-cube correlation argument;
+more directly, choose the central hyperplane contained in Omega when its
+normal lies in P. Then p is zero on H and both uncompleted target polars
+have rank16; the same calculation gives rank(R)>=8 on the full H. If
+the central normal is outside P, the restricted promise remains a genuine
+independent zero-product promise, so the previous paragraph applies.
+
+Finally, suppose a noncentral gate is omitted from the first scalar
+readout. Reorder all omitted fan leaves after the center and selected
+leaves. A fan leaf has no descendants, so this preserves every original
+signal and makes the first target available after at most eight gates.
+At most twelve gates still compute the full pair. This is excluded by
+the previously established first-target-at-eight argument. If fewer than
+eight gates were enough, the scalar eight-gate lower bound already
+contradicts the construction.
+
+Conclusion: NO forward-fan nine-gate prefix of raw rank16 or17 can be
+followed by only three unrestricted gates computing the second target.
+The unrestricted low-raw-rank prefix has NOT been classified as a fan,
+so this is a genuine class exclusion but not the entire missing case.
+
+The important gain over Section6 is that all eight products occur in
+(7.1). Even when its polar rank drops to14, its output decoder still
+uses eight gates. The ordinary rank-sum bound forgets that information
+and consequently admits the spurious equality44=44.
+
+8. A stronger decoder-by-decoder affine-switch exclusion
+
+Here is a broader sufficient condition that handles a common quadratic
+source of arbitrary rank, not just one central raw product. It does not
+assert that every surplus-one prefix satisfies the condition.
+
+Let q0=q+p, of rank16. Suppose that for EVERY free decoder a after the
+nine-gate prefix there exist eight products of raw affine forms
+u_1,...,u_8, an affine function L, and two functions A_0,A_1 in their
+affine span together with all raw affine functions, such that
+
+  q0 = u_1+...+u_8 + affine,
+  a|_(L=0) = A_0|_(L=0),   a|_(L=1) = A_1|_(L=1).             (8.1)
+
+The reference products and the switch L may depend on a. They need NOT
+be the actual prefix gates, and need NOT be the same for different a.
+The only common requirement is the exact global decomposition of q0.
+This decoderwise formulation is enough for the correlation lower bound.
+
+For a nonconstant L, each H_delta={L=delta} has dimension17. Write
+A_delta=sum_(i in I) u_i+affine and let J be its complement. On H_delta,
+for each epsilon in F2, put
+
+  R = g + A_delta + epsilon*p.
+
+The same subset/complement argument as in Section7 gives
+
+  30 <= rank(g+epsilon*p)|H_delta
+         + rank(g+q+(epsilon+1)*p)|H_delta
+     <= 2*rank(R)|H_delta + 2*8,
+
+so rank(R)|H_delta >=8. The first inequality uses only nonsingularity
+of g and g+q and the fact that p is one affine product. One completion
+bit is zero and its restricted rank is16; the other restricted rank is
+at least14. This reasoning works even if p becomes affine or constant
+on H_delta; no independence of the restricted promise is needed.
+
+Every affine correction of a quadratic of rank at least8 on a
+17-dimensional affine cube has signed sum of magnitude at most2^13=8192.
+The exact promise indicator identity gives
+
+  sum_(x in H_delta intersect Omega) (-1)^(g(x)+a(x))
+    = (1/2) [sum_H_delta (-1)^(g+A_delta)
+                 + sum_H_delta (-1)^(g+A_delta+p)].
+
+Each of the two sums on the right has magnitude at most8192. Thus the
+promised signed sum on each half has magnitude at most8192, and on the
+whole promise it has magnitude at most16384.
+
+If L is constant, the free decoder is itself in the reference quadratic
+span. On the full18-dimensional cube the coherent two-rank sum is at
+least34 rather than30; hence each completed residual has rank at least10.
+The promised signed sum is then at most2^13=8192, also below16384.
+
+We have proved for EVERY initially free suffix decoder a that
+
+  |sum_Omega (-1)^(g+a)| <=16384.
+
+Three arbitrary additional AND gates can enlarge this correlation by at
+most2^3, so successful computation would require
+
+  196608 = |Omega| <= 8*16384 = 131072,
+
+a contradiction. Every prefix satisfying (8.1) therefore needs at least
+four more gates. This conclusion allows arbitrary nonlinear suffixes.
+
+9. A multi-source cancellation family covered by Section8
+
+The simple 'quadratic prefix plus one spare, or single-product fan'
+dichotomy is false. Let t>=2, m>=2 and t+m=r. Start with t independent
+raw products h_1,...,h_t and write H=sum_j h_j. Introduce independent
+raw pairs c_i,d_i for i=1,...,m and compute
+
+  v_i=c_i*(d_i+H),
+  z=H*(sum_i c_i).
+
+There are t+m+1=r+1 paid gates, and
+
+  sum_j h_j + sum_i v_i + z = sum_j h_j + sum_i c_i*d_i,
+
+a nonsingular rank2r quadratic. For t=m=2 this is
+
+  h1=ab, h2=cd, v1=e(f+h1+h2), v2=g(h+h1+h2),
+  z=(e+g)(h1+h2),   q=h1+h2+v1+v2+z=ab+cd+ef+gh.
+
+Its nonlinear signal space has dimension2. It cannot be replaced while
+retaining the same whole free span by four quadratic products plus one
+arbitrary spare signal, whose nonlinear signal space has dimension at
+most1. No single affine hyperplane makes both cubic parts e(ab+cd)
+and g(ab+cd) quadratic: their spaces of exterior linear factors are
+respectively span(e) and span(g). Thus it is not equivalent, by affine
+input changes and free signal rebasing, to a single-product forward fan.
+
+Nevertheless every free decoder of the general family has the form
+
+  A + H*L,
+
+where A belongs to the span Q of the r canonical products h_j,c_i*d_i
+and raw affine functions, and L is affine. On L=delta it belongs to Q.
+The first target is the sum of all r canonical products. For r=8,
+Section8 therefore excludes any three-gate suffix for the actual pair,
+whenever its first completed scalar has this form.
+
+This is a new class exclusion, not a complete surplus-one classification.
+
+10. One affine switch is not universal: an active quartic counterexample
+
+An exhaustive four-gate raw-rank-six audit found the following circuit:
+
+  w1=a*b;
+  w2=c*w1;
+  w3=d*(e+w2);
+  w4=(c+d)*(f+w2).
+
+Its four-wire XOR is
+
+  q0 = a*b + d*e + c*f + d*f,
+
+a nonsingular quadratic on six variables. However w3 has quartic term
+abcd. A function that is quadratic on both fibers of one affine switch
+has degree at most3, so w3 cannot satisfy that necessary condition.
+The nonlinear wire space also has dimension2, excluding any realization
+of the same whole free signal span by three quadratic gates and one
+arbitrary spare. Adding five independent quadratic products gives a
+nine-gate, sixteen-raw-direction scalar prefix of the required surplus-one
+size. This is NOT a circuit for the two-target problem.
+
+The chart checker is experiments/gate9_lowrank_full_chart.cpp. Its first
+witness occurs with raw-port masks [1,2,0,4,8,16,12,32], feedback code1057,
+and output mask15. Literal expansion above independently verifies it.
+The early exit on this witness means the program does not claim a complete
+positive classification of four-gate circuits.
+
+11. A two-level affine decision tree still excludes the quartic family
+
+The following larger family contains Section10 and is covered by a
+stronger correlation argument. Take t raw quadratic products h_j on
+independent center coordinates, put H=sum_j h_j, and introduce independent
+coordinates c,f,d_i,e_i for i=1,...,m. Set r=t+m+1. Compute
+
+  z=c*H;
+  v_i=d_i*(e_i+z);
+  w=(c+D)*(f+z), where D=sum_i d_i.
+
+Together with the t center products these are r+1 paid gates. The scalar
+readout H+z+sum_i v_i+w equals
+
+  q0=H+sum_i d_i*e_i+(c+D)*f
+     =H+sum_i d_i*(e_i+f)+c*f,
+
+a nonsingular rank2r quadratic. For t=m=1 this is Section10. The example
+has arbitrarily many independent quartic intermediate corrections when
+m is large; it is not merely one irrelevant spare gate.
+
+Fix any free decoder
+
+  a=A+alpha*z+sum_(i in I) v_i+beta*w+affine,
+
+where A is a sum of center products. On c=0, z=0, so a lies in the
+quadratic space generated by
+
+  h_j, d_i*e_i, D*f.
+
+There are r reference products, and q0 is their XOR modulo affine terms.
+For r=8 this is a codimension1 leaf with eight reference products.
+
+On c=1, put u_i=d_i*(e_i+f) and K=I if beta=0, or the complement of I
+if beta=1. Set L=sum_(i in K) d_i. Direct expansion gives
+
+  a=A+sum_(i in I)u_i+(beta+L)*f+(alpha+beta+L)*H+affine,
+  q0=H+sum_i u_i+f.
+
+If K is empty, L=0 and this is already a quadratic decoder in the
+r-1 reference products h_j,u_i on the codimension1 leaf.
+
+Otherwise restrict L=delta, choose j in K, and solve
+
+  d_j=delta+sum_(i in K except j) d_i.
+
+Replace the reference products by h_j together with
+
+  d_i*(e_i+e_j)   for i in K except j,
+  d_i*(e_i+f)     for i outside K.
+
+There are r-2 products. Their total XOR equals q0 modulo affine terms.
+The sum over I of the old u_i lies in their affine span: if beta=0 it
+is the first group plus delta*(e_j+f); if beta=1 it is exactly the second
+group. Consequently the restricted a also lies in this same reference
+space. These are codimension2 leaves with r-2 reference products.
+
+12. Correlation bound for these decision-tree leaves
+
+At a leaf of codimension d in the original18-dimensional input space,
+let q0 be the XOR, modulo affine terms, of b reference products. If a
+belongs to their affine span, the same complementary-subset argument gives
+for both completed residuals R=g+a+epsilon*p:
+
+  34-4*d <= rank(g+epsilon*p)+rank(g+q+(epsilon+1)*p)
+          <= 2*rank(R)+2*b.
+
+Here the original uncompleted rank18 form loses at most2d ranks, and
+its rank-two-perturbed companion loses at most2+2d. In the decision tree
+of Section11 with r=8, the possibilities are
+
+  d=1, b=8 or7;     d=2, b=6.
+
+Every case forces the even rank(R) to be at least8. Thus on each leaf,
+the promised correlation magnitude is at most 1/16 of its FULL affine
+cube size, using the exact indicator identity even if the restricted
+promise degenerates. The leaves partition the full18-dimensional cube,
+so their bounds sum to at most
+
+  2^18/16=16384.
+
+Three further AND gates cannot reach the target correlation196608.
+Therefore this entire active quartic family is excluded for the actual
+pair. It is a further class exclusion, not a theorem that every remaining
+raw-rank-sixteen scalar prefix has this form or admits this decision tree.

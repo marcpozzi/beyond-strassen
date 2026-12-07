@@ -1,0 +1,75 @@
+{
+  "six_gate_positive_control": [
+    [
+      3,
+      4
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      4,
+      3
+    ]
+  ],
+  "rows": [
+    {
+      "q": 0,
+      "multisets": 1,
+      "cancelling": 1,
+      "max_rank": 0,
+      "cap_with_5_minus_q_gates": 5
+    },
+    {
+      "q": 1,
+      "multisets": 49,
+      "cancelling": 0,
+      "max_rank": null,
+      "cap_with_5_minus_q_gates": null
+    },
+    {
+      "q": 2,
+      "multisets": 1225,
+      "cancelling": 49,
+      "max_rank": 2,
+      "cap_with_5_minus_q_gates": 5
+    },
+    {
+      "q": 3,
+      "multisets": 20825,
+      "cancelling": 98,
+      "max_rank": 4,
+      "cap_with_5_minus_q_gates": 6
+    },
+    {
+      "q": 4,
+      "multisets": 270725,
+      "cancelling": 1764,
+      "max_rank": 6,
+      "cap_with_5_minus_q_gates": 7
+    },
+    {
+      "q": 5,
+      "multisets": 2869685,
+      "cancelling": 8183,
+      "max_rank": 7,
+      "cap_with_5_minus_q_gates": 7
+    }
+  ],
+  "elapsed_seconds": 1.4001333750056801,
+  "conclusion": "at least six depth-one gates, even with a full A-only oracle",
+  "unrestricted_depth_lower_bound": false
+}

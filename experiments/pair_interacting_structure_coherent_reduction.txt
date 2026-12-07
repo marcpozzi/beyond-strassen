@@ -1,0 +1,97 @@
+Coherent quadratic completions for at most three interacting gates
+
+Precisely what is established
+
+An exact executable check establishes the following for six inputs. If a
+circuit with k<=3 unrestricted AND gates computes quadratic targets f,g on
+Omega={st=0}, where s,t are independent input-linear forms, then
+
+  min over epsilon,eta in F2 of
+    rank(B_(f+epsilon*st))
+    + rank(B_(g+eta*st))
+    + rank(B_(f+g+(epsilon+eta)*st)) <= 4k.
+
+The same two completion bits are used consistently in the third summand.
+This is stronger than adding the three independently minimized scalar ranks.
+
+The new check is
+
+  python3 experiments/pair_interacting_structure_coherent_check.py
+
+It writes a separate receipt, pair_interacting_structure_coherent_results.json,
+and does not alter the earlier full-cube or promise checkers or their receipts.
+The search includes all three first-product orbits, all second-generator
+classes, both second-generator coefficients in the final readout, arbitrary
+third-gate feedback, and every quadratic output plane. The explicit coherent
+test evaluates all four pairs of completion bits for each plane. The checker
+also tests all quadratic two-gate prefixes; one-gate cases are immediate.
+
+As an independent positive control for the distinction, the runner exhibits
+a quadratic pair and promise for which the independently minimized rank sum
+is 12, but the coherently minimized rank sum is 14. Thus the new test is not
+silently substituting three independent minima for a coherent choice. A
+three-gate nonlinear-cancellation example attains coherent rank sum 12.
+
+This is finite computational verification, not a Lean theorem. The following
+arbitrary-input argument is a written mathematical reduction, also not Lean-
+formalized. It cannot be iterated to a twelve-gate circuit: later intermediate
+signals need not be quadratic or independent affine inputs to a fresh block.
+No promise-13 or full lower18 claim follows from this result alone.
+
+Reduction to arbitrary input dimension
+
+The nonlinear-input-span argument in pair_interacting_structure_reduction.txt
+gives a linear map pi:V->F2^r with r<=2k and full row rank. Every paid signal
+depends only on pi(x), and each output decoder is affine_i(x)+H_i(pi(x)).
+Affine constants in the gates are allowed throughout. Translate a common
+zero of the two independent affine promise operands to the origin. Their
+linear parts remain independent, all target polar ranks are unchanged, and
+we may write the promise as p=uv=0 with u,v homogeneous.
+
+Let U be the row span of pi and P=span(u,v). Choose the quadratic extensions
+h_i on F2^r using a linear section as described below. In both cases,
+
+  q_i + affine_i + h_i composed with pi = delta_i*p             (1)
+
+for some bit delta_i. Indeed the left side is quadratic and vanishes on
+Omega. In coordinates beginning with u,v, any degree-at-most-two function
+vanishing on {uv=0} is a constant multiple of uv: its squarefree ANF must
+be divisible by both u and v. This is the exact one-product quadratic
+vanishing-ideal fact; no analogous assertion for several products is used.
+
+Choose h_3=h_1+h_2 and affine_3=affine_1+affine_2 for q_3=q_1+q_2.
+Uniqueness in (1) then gives delta_3=delta_1+delta_2.
+
+Case A: P is contained in U. The promise descends to p_U on F2^r, with
+p_U composed with pi equal to p. Choose any linear section sigma of pi and
+set h_i=(q_i+affine_i) composed with sigma. These are quadratic and the
+same k-gate formulas compute h_i on {p_U=0}. Apply the six-variable coherent
+check after padding unused coordinates if r<6. It supplies completion bits
+epsilon,eta with the asserted rank-sum bound for the h_i. Equation (1)
+then lifts those completions to q_i using bits delta_i+epsilon_i. The third
+bit remains the XOR of the first two.
+
+Ranks are preserved under this lift. For a quadratic form h with polar
+matrix B, the polar of h composed with a surjective linear pi is pi^T B pi.
+Its rank equals rank(B), because pi is surjective and pi^T is injective.
+The additional affine_i term has zero polar matrix.
+
+Case B: P is not contained in U. One of u,v, say u, lies outside U. Then
+pi restricted to ker(u) is surjective, so it has a linear section sigma
+whose image lies in Omega. Define h_i using that section. Now H_i=h_i on
+the ENTIRE F2^r, so the same formulas compute a full-cube quadratic pair.
+The separately checked full six-variable three-gate bound supplies
+
+  rank(B_h1)+rank(B_h2)+rank(B_(h1+h2)) <= 4k.
+
+Choose completion bits delta_1,delta_2 in (1). Their pullbacks have exactly
+these ranks, and the third bit is their XOR. This proves the same coherent
+bound in Case B.
+
+Padding unused variables preserves all ranks and costs. For k=0 the output
+is already affine on the promise, so (1) gives rank-zero coherent completions.
+For k=1 the only paid product is already depth one. For k=2 the previously
+proved one-hidden-product normal form applies, or the checked quadratic
+two-gate-prefix cases give the bound directly. Thus the finite k<=3 checks
+and this reduction establish the stated limited result in any dimension,
+with the verification/formalization boundaries stated above.

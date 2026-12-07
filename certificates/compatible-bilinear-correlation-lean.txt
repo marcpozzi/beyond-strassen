@@ -1,0 +1,52 @@
+CompatibleBilinearCorrelation.lean:25:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+CompatibleBilinearCorrelation.lean:97:15: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CompatibleBilinearCorrelation.lean:97:17: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CompatibleBilinearCorrelation.lean:211:12: warning: This simp argument is unused:
+  List.countP_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp, ho, character] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CompatibleBilinearCorrelation.lean:253:33: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [promiseSum, fullSum, hp, hq, character] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'BeyondStrassen.CompatibleBilinearCorrelation.matApply_xor' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleBilinearCorrelation.fiber_size_le_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.CompatibleBilinearCorrelation.walsh_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.CompatibleBilinearCorrelation.bilinearWalsh_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.CompatibleBilinearCorrelation.promise_bound_of_completions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.CompatibleBilinearCorrelation.full_bilinear_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.CompatibleBilinearCorrelation.kernelSize_le_of_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying CompatibleBilinearCorrelation
+Lean source SHA256: 1b4352522af037d7ab9d97ccff2889fb2c2cc9697538dcb59a71398081a64fe3
+Actual fixed-prefix matrix kernel bound and decoder bridge remain external premises.

@@ -1,0 +1,4 @@
+1 2 n=6 r=2 initial=0 envelopes=621 possible=0
+17 66 n=6 r=3 initial=0 envelopes=581 possible=0
+6 102 n=6 r=4 initial=0 envelopes=539 possible=0
+118 177 n=6 r=4 initial=0 envelopes=533 possible=0

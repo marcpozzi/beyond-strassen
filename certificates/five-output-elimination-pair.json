@@ -1,0 +1,222 @@
+{
+  "H5_basis": [
+    12,
+    53,
+    66,
+    151,
+    259
+  ],
+  "pencil": [
+    {
+      "mask": 123,
+      "H5_selector": 7,
+      "coefficient_matrix_rows": [
+        3,
+        7,
+        1
+      ],
+      "coefficient_rank": 3,
+      "polar_rows": [
+        1536,
+        12288,
+        98304,
+        3584,
+        28672,
+        229376,
+        512,
+        4096,
+        32768,
+        73,
+        9,
+        8,
+        146,
+        18,
+        16,
+        292,
+        36,
+        32
+      ],
+      "polar_rank": 18,
+      "scalar_AND_lower_bound": 9
+    },
+    {
+      "mask": 174,
+      "H5_selector": 11,
+      "coefficient_matrix_rows": [
+        6,
+        5,
+        2
+      ],
+      "coefficient_rank": 3,
+      "polar_rows": [
+        3072,
+        24576,
+        196608,
+        2560,
+        20480,
+        163840,
+        1024,
+        8192,
+        65536,
+        8,
+        65,
+        9,
+        16,
+        130,
+        18,
+        32,
+        260,
+        36
+      ],
+      "polar_rank": 18,
+      "scalar_AND_lower_bound": 9
+    },
+    {
+      "mask": 213,
+      "H5_selector": 12,
+      "coefficient_matrix_rows": [
+        5,
+        2,
+        3
+      ],
+      "coefficient_rank": 3,
+      "polar_rows": [
+        2560,
+        20480,
+        163840,
+        1024,
+        8192,
+        65536,
+        1536,
+        12288,
+        98304,
+        65,
+        72,
+        1,
+        130,
+        144,
+        2,
+        260,
+        288,
+        4
+      ],
+      "polar_rank": 18,
+      "scalar_AND_lower_bound": 9
+    }
+  ],
+  "rank_three_masks": [
+    123,
+    174,
+    213,
+    236,
+    271,
+    314,
+    372,
+    417,
+    470,
+    474
+  ],
+  "nonsingular_three_space": {
+    "basis": [
+      123,
+      174,
+      271
+    ],
+    "elements": [
+      0,
+      123,
+      174,
+      213,
+      271,
+      372,
+      417,
+      474
+    ],
+    "hyperplane_pencils": [
+      [
+        123,
+        174,
+        213
+      ],
+      [
+        123,
+        271,
+        372
+      ],
+      [
+        123,
+        417,
+        474
+      ],
+      [
+        174,
+        271,
+        417
+      ],
+      [
+        174,
+        372,
+        474
+      ],
+      [
+        213,
+        271,
+        474
+      ],
+      [
+        213,
+        372,
+        417
+      ]
+    ],
+    "conditional_unrestricted_lower_bound": 15
+  },
+  "all_full_rank_pencils": [
+    [
+      123,
+      174,
+      213
+    ],
+    [
+      123,
+      271,
+      372
+    ],
+    [
+      123,
+      417,
+      474
+    ],
+    [
+      174,
+      271,
+      417
+    ],
+    [
+      174,
+      372,
+      474
+    ],
+    [
+      213,
+      271,
+      474
+    ],
+    [
+      213,
+      372,
+      417
+    ],
+    [
+      236,
+      314,
+      470
+    ]
+  ],
+  "required_gate_appearances": 27,
+  "appearances_per_active_depth_one_gate": 2,
+  "depth_one_pair_lower_bound": 14,
+  "unrestricted_extension": "Requires the classical theorem that two quadratic Boolean outputs admit an AND-optimal depth-one circuit; not proved by this checker.",
+  "source_sha256": "68b08a97a1d62006e665f097dd9f38bdc4662c53c506599384afb5a2ec70d7c6",
+  "lean_formalized": false
+}

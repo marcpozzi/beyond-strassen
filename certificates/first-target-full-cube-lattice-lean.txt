@@ -1,0 +1,16 @@
+Command: /Users/marcospozzi/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean -o /private/tmp/first-target-build/FirstTargetFullCubeLattice.olean FirstTargetFullCubeLattice.lean
+'BeyondStrassen.FirstTargetFullCubeLattice.affine_input_representation' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetFullCubeLattice.affine_full_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.FirstTargetFullCubeLattice.initial_correlations_divisible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetFullCubeLattice.nine_gate_full_cube_lattice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Exit: 0
+
+Command: /Users/marcospozzi/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker -v FirstTargetFullCubeLattice
+replaying FirstTargetFullCubeLattice
+Exit: 0
+
+Lean source SHA256: 6f364750024243fd189f785597d1b8ce47a916d04cf1f56f66a91df8ae1343d7

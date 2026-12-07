@@ -1,0 +1,12 @@
+{
+  "scope": "Four-gate probe, rawrank8, feedbackrank3, all affine promises",
+  "statistics": {
+    "rank_three_matrices": 2520,
+    "decoder_cases": 37800,
+    "cases_with_two_quadratic_slices": 4752,
+    "promise_pairs_fitted": 84240,
+    "full_rank_targets": 0
+  },
+  "counterexample": null,
+  "universal_extension_proved": false
+}

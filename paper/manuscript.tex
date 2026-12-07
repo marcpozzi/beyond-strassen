@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.42em}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\MC}{\operatorname{MC}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\M}{\mathsf M}
+\begin{document}
+\begin{center}
+{\small RESEARCH NOTE \qquad 4 DECEMBER 2026}\\[.8em]
+{\LARGE Seven AND gates for Boolean\\[.15em] $2\times2$ matrix multiplication}\\[.5em]
+{\large An unrestricted lower bound by gate elimination}
+\end{center}
+\smallskip
+\textbf{Abstract.}
+We prove that computing the product of two binary $2\times2$ matrices requires exactly seven two-input AND gates when arbitrary affine Boolean operations and fan-out are free. The proof allows intermediate functions of any degree. For a product of shapes $(2\times k)(k\times2)$, two selected output combinations already cost $3k$ gates. A change of basis lets those combinations avoid the last gate of any circuit for the full product, giving $3k+1$. An independent finite computation also determines the cost on every affine input hyperplane. All 510 restrictions cost exactly six. Lean~4 verifies the unrestricted seven-gate optimum.
+
+\section{The model and the earlier gap}
+Write $C=AB$ over $\F$. Each paid gate multiplies two affine combinations of the inputs and earlier gate values. Outputs are affine combinations of all available values. Equalities are pointwise on the Boolean cube, so $x^2=x$ and nonlinear wires may be reused. We write $\MC(F)$ for the minimum number of paid gates computing a vector $F$.
+
+Strassen's seven products~\cite{strassen} compute the four entries. A lower bound for a polynomial identity over an extension field does not automatically apply to identities valid only on bits. The September reports~\cite{mf,ml} gave $[6,7]$. \href{https://github.com/xennygrimmato/math/blob/5e237f677c/docs/mc222-note.pdf}{Tulsyan} proved seven on 26 November 2026. \href{https://doi.org/10.5281/zenodo.24783207}{Obuchi} posted essentially the same hand proof on 3 December. Here we formalize the elementary proof in Lean and determine the exact cost on every affine input hyperplane.
+
+\section{Eliminating private inputs}
+\textbf{Lemma 1.} Let $U$ and $V=(v_1,\ldots,v_m)$ be disjoint input blocks. Let $G$ be any vector of Boolean functions of $U$. Suppose
+\[
+ f(U,V)=r(U)+\sum_{i=1}^m c_i(U)v_i
+\]
+and the $c_i$ are linearly independent modulo constant functions. Then $\MC(G,f)\ge m+\MC(G)$.
+
+\textit{Proof.} For $m>0$, inspect the earliest gate with a nonzero coefficient of a private input in either operand. If none exists, all paid signals depend only on $U$. The final affine readout then has constant difference in each $v_i$, contradicting independence. Every gate preceding the chosen one depends only on $U$.
+
+\newpage
+Pick an occurring $v_p$ and force that operand to zero by setting
+\[
+ v_p=s(U)+\sum_{i\ne p} b_i v_i,\qquad b_i\in\F.
+\]
+Here $s$ is an affine combination of public inputs and wires computed \emph{before} the chosen gate. The replacement is free wherever $v_p$ was used later. The chosen gate can be deleted. For every choice of $U$ and the remaining private bits, this gives a valid evaluation of the original circuit, so $G$ is preserved over its entire domain.
+
+The new offset is $r+c_ps$. The remaining private coefficients are $c_i+b_i c_p$. Any linear dependence among their classes would give a dependence among the original classes with the same nonpivot coefficients. Hence they remain independent. Iterate $m$ times. The residual circuit computes $G$, as required. \hfill$\square$
+
+This substitution is related to the proof of Theorem 4.6 of Mirwald and Schnorr~\cite[pp.~323--324]{ms}. The offset can acquire arbitrary degree. As a first application, the ordinary Boolean dot product of $k$ independent pairs costs exactly $k$. Use one block as the private inputs and preserve an empty output vector. Computing the $k$ products separately attains the bound.
+
+\section{A pair of hard outputs survives the last gate}
+For $k\ge1$ write the columns of $A$ as $(a_i,b_i)^t$ and rows of $B$ as $(c_i,d_i)$. Two outputs of interest are
+\[
+ h=C_{12}=\sum_i a_i d_i,\qquad
+ f=\tr C=\sum_i(a_i c_i+b_i d_i).
+\]
+Take $U=(a_1,\ldots,a_k,d_1,\ldots,d_k)$ and $V=(c_1,\ldots,c_k,b_1,\ldots,b_k)$. Then $f=U\cdot V$. Lemma 1 removes $2k$ gates while preserving $h$, a dot product costing $k$. The displayed expressions attain the resulting lower bound of $3k$ for the pair.
+
+\textbf{Theorem 2.} Computing all four entries of $(2\times k)(k\times2)$ needs at least $3k+1$ gates. At $k=2$ its unrestricted Boolean multiplicative complexity is seven.
+
+\textit{Proof.} If $g$ is the final AND in a circuit of cost $t$, write its four readouts as a matrix $C=C_{<}+gD$, where $D$ is a constant binary matrix. The common kernel of trace and upper-right entry is
+\[
+ \left\{\begin{pmatrix} u&0\\ v&u\end{pmatrix}:u,v\in\F\right\}.
+\]
+It contains representatives of every rank, namely $0,E_{21},I$. Choose invertible $P,R$ with $PDR$ in this kernel. The pair $\tr(PCR),(PCR)_{12}$ can now be read using only the first $t-1$ gates. Substitute $P^{-1}A$ and $BR^{-1}$ for the inputs to that prefix. The result computes the original hard pair on all inputs, so $t-1\ge3k$. Strassen supplies the upper bound at $k=2$. \hfill$\square$
+
+\newpage
+\section{Consequences and an independent finite proof}
+Every three independent linear observations of the four entries have complexity exactly $3k$. Their joint kernel is spanned by one matrix. Rotate it into the kernel used in Theorem 2. The observations then recover the hard pair. For the upper bound a rank-one kernel can be rotated to $\Span(E_{22})$, requiring only three entries. A rank-two kernel can be rotated to $\Span(I)$. Compute $a_i d_i$, $b_i c_i$ and $(a_i+b_i)(c_i+d_i)$ for each $i$ to obtain the two off-diagonal entries and the trace.
+
+At $k=2$, 24 output planes cost four and nine mixed-rank planes cost six. For the two entirely invertible planes, rank averaging establishes the one-level lower bound only.
+
+For $s$ independent $2\times2$ products, Lemma 1 applied twice to one block eliminates six gates while preserving every output of the other blocks. Start with Theorem 2 for one block. This gives $6s+1\le\MC\le7s$. The companion addendum strengthens this to exact additivity.
+
+\textbf{Finite result.} Restricting the eight inputs by any one nonzero affine equation reduces the complexity of all four entries to exactly six.
+
+\textit{Lower-bound algorithm.} On a linear input hyperplane represent signals by their 128-bit truth tables. Write $L$ for the eight-dimensional space of affine functions on its seven free bits, $T$ for the target span and $B=L+T$. On each hyperplane $\dim(B/L)=4$. Thus a five-gate solution has final span of dimension at most one above $B$.
+
+For a proposed envelope $W$, start at $L$ and repeatedly adjoin an actual product $uv\in W$ outside the current span $S$, with $u,v\in S$. Each step is implementable with one gate. Any reachable signal obtained without leaving $W$ belongs to the final closure, by induction over its computation. The closure is independent of choices, since earlier products remain available. Begin by closing inside $B$. If a successful circuit leaves $B$, its first exiting product uses operands in that initial closure. Enumerate every nonzero coset of $B$ so obtainable. For each coset representative $d$, close inside $B+\Span(d)$ and test containment of $T$. A coset is a key for an envelope. The closure adjoins only products of reachable signals. Its total dimension gain is at most five. This exhausts the unrestricted circuit model for this budget.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Normal mask & Orbit size & Initial gates gained & Envelopes tested\\
+\midrule
+1 &18&2&37,214\\
+6 &12&0&2,583\\
+17&54&1&10,041\\
+18&27&1&10,041\\
+22&108&0&2,579\\
+102&36&0&2,577\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\textit{Checks.} The group generated by three changes of $2$-dimensional basis and transpose with factor exchange acts effectively with 432 elements. The six normal classes above cover all 255 linear hyperplanes. None of their envelopes succeeds. A run without orbit reduction found the same verdict for all 255, testing 1,885,473 pairs of a normal and an envelope. A separately written meet-in-the-middle implementation reproduced the six-class histograms using exact comparison of truth tables. Both accept a positive control using nonlinear feedback. A third checker works on four six-variable subspaces.
+
+Translations change a quadratic target only by an affine output correction. The lower bound transfers to both affine cosets. A separate search found six ordinary products of linear forms on each linear hyperplane. A scalar evaluator checked those circuits and their affine corrections against matrix multiplication on all 65,280 incidences of a point and a hyperplane. This gives the matching upper bound.
+
+This finite result independently proves Theorem 2 at $k=2$. A nonredundant first gate has a nonconstant affine operand. On its zero hyperplane that gate disappears, so any full six-gate circuit would give a five-gate restricted circuit.
+
+\section{Verification, scope and open questions}
+Lean 4.36.0 checks both the seven-gate construction and the universal lower bound in one circuit definition. The final declaration, \texttt{exact\_multiplicative\_complexity} in module \texttt{MatrixExact}, states that a seven-gate program exists and every correct program uses at least seven gates. Its axiom report lists only \texttt{propext} and \texttt{Quot.sound}. The input-hyperplane lower bounds use separate exhaustive C++ checkers. From the repository root, \texttt{./verify.sh --full --lean} replays the proof and the principal finite checks. The source archive includes the failed SAT experiments.
+
+The measured gate count describes nonlinear resources in XOR--AND computation. It leaves XOR count, depth, routing and hardware area as separate optimization problems. Our companion addendum establishes exact additivity. Open questions include whether $3k+1$ is sharp for $k=3$, and a short uniform proof explaining why every affine input hyperplane costs exactly six.
+
+\begingroup
+\small
+\begin{thebibliography}{9}\raggedright\setlength{\itemsep}{1pt}
+\bibitem{strassen} V. Strassen. Gaussian elimination is not optimal. \emph{Numer. Math.} 13 (1969), 354--356. \href{https://doi.org/10.1007/BF02165411}{doi:10.1007/BF02165411}.
+\bibitem{ms} R. Mirwald and C. P. Schnorr. The multiplicative complexity of quadratic boolean forms. \emph{Theor. Comput. Sci.} 102 (1992), 307--328. \href{https://doi.org/10.1016/0304-3975(92)90235-8}{doi:10.1016/0304-3975(92)90235-8}.
+\bibitem{mf} Slop Dealer Research. Reports \href{https://slopdealer.com/research/papers/mf-149/}{MF-149} and \href{https://slopdealer.com/research/papers/mf-180/}{MF-180}, 2026. Self-published evidence packs.
+\bibitem{ml} Slop Dealer Research. \href{https://slopdealer.com/research/papers/ml-088/}{ML-088}, 2026. Unrestricted six-AND SAT benchmark.
+\end{thebibliography}
+\endgroup
+\end{document}

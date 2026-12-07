@@ -1,0 +1,144 @@
+import CompatibleFixedPrefixLower
+
+/-! A sharper bound for the actual fixed prefix, using paired completions.
+The two kernels together have at most 24 points, so the weighted promised
+correlation is at most 12288. All row identities are kernel-checked. -/
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 2000000000
+namespace BeyondStrassen.FirstTargetFixedPrefixSharp
+open Restriction CompatibleGlobalDualNorm CompatibleBilinearCorrelation
+open CompatibleLinearCertificates CompatibleFixedPrefixMatrices
+open CompatibleFixedPrefixLower BooleanPolynomialNormalize
+
+local instance : Std.Associative Bool.xor := ⟨Bool.xor_assoc⟩
+local instance : Std.Commutative Bool.xor := ⟨Bool.xor_comm⟩
+
+private def high8 : List V := (List.finRange 8).map (fun a => BitVec.ofNat 9 (64*a.val))
+private theorem mem_high8 : ∀ a : V, a &&& 63#9 = 0#9 → a ∈ high8 := by decide
+
+private theorem kernel_eight (M K D P : List V)
+    (hKD : K.map (matApply D) = unitRows)
+    (hKP : K.map (fun v => v &&& 63#9) = M.map (matApply P)) :
+    kernelSize M ≤ 8 := by
+  let cover := high8.map (matApply D)
+  have hc : ∀ a, matApply M a = 0 → a ∈ cover := by
+    intro a ha
+    have hi : matApply D (matApply K a) = a := by
+      rw [← matApply_map, hKD, matApply_units]
+    have hl : matApply K a &&& 63#9 = 0#9 := by
+      rw [← matApply_mask, hKP, matApply_map, ha]
+      exact matApply_zero P
+    exact List.mem_map.mpr ⟨matApply K a, mem_high8 _ hl, hi⟩
+  have hn : (enum9.filter (fun a => matApply M a == 0)).Nodup :=
+    List.filter_sublist.nodup enum9_nodup
+  have hs : enum9.filter (fun a => matApply M a == 0) ⊆ cover := by
+    intro a ha
+    exact hc a (by simpa using (List.mem_filter.mp ha).2)
+  have hh := hn.length_le_of_subset hs
+  simpa [kernelSize, List.countP_eq_length_filter, cover, high8] using hh
+
+private def witnesses : Array (Bool × List V × List V × List V) := #[
+  @@WITNESSES@@]
+private def witness (t : V) : Bool × List V × List V × List V := witnesses[t.toNat]!
+private def chosen (t : V) : V := if (witness t).1 then t ^^^ 1 else t
+
+private theorem checked_inverse : ∀ t : V,
+    (witness t).2.1.map (matApply (witness t).2.2.1) = unitRows ∧
+    (witness t).2.1.map (fun v => v &&& 63#9) =
+      (matrices (chosen t)).map (matApply (witness t).2.2.2) := by decide
+
+private theorem chosen_bound (t : V) : kernelSize (matrices (chosen t)) ≤ 8 :=
+  kernel_eight _ _ _ _ (checked_inverse t).1 (checked_inverse t).2
+
+theorem kernel_pair_bound (t : V) :
+    kernelSize (matrices t) + kernelSize (matrices (t ^^^ 1)) ≤ 24 := by
+  have h1 := kernel_size_bound t
+  have h2 := kernel_size_bound (t ^^^ 1)
+  have h := chosen_bound t
+  unfold chosen at h
+  cases hf : (witness t).1 <;> simp only [hf, Bool.false_eq_true, ↓reduceIte] at h <;> omega
+
+private theorem weighted_count_bound {Y : Type} (xs : List Y) (p o : Y → Bool) :
+    -(512 * (xs.countP p : Int)) ≤
+        (xs.map (fun x => if p x then character (o x) * 512 else 0)).sum ∧
+      (xs.map (fun x => if p x then character (o x) * 512 else 0)).sum ≤
+        512 * (xs.countP p : Int) := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    cases hp : p x <;> cases ho : o x <;>
+      simp [hp, ho, character] at * <;> omega
+
+private theorem bilinear_kernel_bound (rows : List V) (offset : V → Bool) (beta : V) :
+    -(512 * (kernelSize rows : Int)) ≤ bilinearWalsh rows offset beta ∧
+      bilinearWalsh rows offset beta ≤ 512 * (kernelSize rows : Int) := by
+  have he : (fun a => (enum9.map (fun b => character (xor (offset a)
+        (dot9 (matApply rows a ^^^ beta) b)))).sum) =
+      (fun a => if matApply rows a == beta then character (offset a) * 512 else 0) := by
+    funext a
+    rw [affine_walsh]
+    by_cases h : matApply rows a = beta
+    · simp [h]
+    · have hz : matApply rows a ^^^ beta ≠ 0#9 := by
+        intro e; exact h (BitVec.xor_eq_zero_iff.mp e)
+      simp [h, hz]
+  have hb := weighted_count_bound enum9 (fun a => matApply rows a == beta) offset
+  have hf := fiber_size_le_kernel rows beta
+  unfold bilinearWalsh
+  rw [he]
+  omega
+
+private theorem sum_flatMap_int {Y Z : Type} (xs : List Y) (ys : Y → List Z)
+    (f : Z → Int) :
+    ((xs.flatMap ys).map f).sum = (xs.map (fun x => ((ys x).map f).sum)).sum := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih => simp [List.flatMap_cons, List.map_append, List.sum_append, ih]
+
+private theorem full_kernel_bound (rows : List V) (offset : V → Bool) (beta : V) :
+    -(512 * (kernelSize rows : Int)) ≤ fullSum pairs9 (fun x => xor (offset x.1)
+      (dot9 (matApply rows x.1 ^^^ beta) x.2)) ∧
+    fullSum pairs9 (fun x => xor (offset x.1)
+      (dot9 (matApply rows x.1 ^^^ beta) x.2)) ≤ 512 * (kernelSize rows : Int) := by
+  have h := bilinear_kernel_bound rows offset beta
+  simpa [fullSum, pairs9, sum_flatMap_int, List.map_map, Function.comp_def, bilinearWalsh] using h
+
+private theorem free_kernel_bound (t b : V) (o : V → Bool) :
+    -(512 * (kernelSize (matrices t) : Int)) ≤
+      correlation pairs9 target (freeSignal t b o) ∧
+      correlation pairs9 target (freeSignal t b o) ≤ 512 * (kernelSize (matrices t) : Int) := by
+  have h := full_kernel_bound (matrices t) o b
+  have he : (fun x : X => xor (target x) (freeSignal t b o x)) =
+      (fun x : X => xor (o x.1) (dot9 (matApply (matrices t) x.1 ^^^ b) x.2)) := by
+    funext x
+    simp only [freeSignal, dot9_xor_left, matrix_oracle_identity]
+    bool_polynomial
+  change -(512 * (kernelSize (matrices t) : Int)) ≤
+      fullSum pairs9 (fun x => xor (target x) (freeSignal t b o x)) ∧
+    fullSum pairs9 (fun x => xor (target x) (freeSignal t b o x)) ≤
+      512 * (kernelSize (matrices t) : Int)
+  rw [he]
+  exact h
+
+theorem free_weighted_bound_sharp (f : Signal X) (hf : Aff Free f) :
+    -12288 ≤ weightedCorrelation f ∧ weightedCorrelation f ≤ 12288 := by
+  obtain ⟨t,b,o,rfl⟩ := free_aff_closed hf
+  have h1 := free_kernel_bound t b o
+  have h2 := free_kernel_bound (t ^^^ 1) b o
+  have hp := kernel_pair_bound t
+  have he : correlation pairs9 target (freeSignal (t ^^^ 1) b o) =
+      correlation pairs9 (fun x => xor (target x) (promise x)) (freeSignal t b o) := by
+    unfold correlation
+    congr 2
+    funext x
+    congr 1
+    have hp1 : oracleSum (1 : V) x = promise x := oracleSum_one x
+    simp only [freeSignal, oracleSum_xor, hp1]
+    bool_polynomial
+  rw [he] at h2
+  simp only [weightedCorrelation]
+  omega
+
+#print axioms kernel_pair_bound
+#print axioms free_weighted_bound_sharp
+end BeyondStrassen.FirstTargetFixedPrefixSharp

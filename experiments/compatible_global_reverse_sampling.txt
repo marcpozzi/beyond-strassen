@@ -1,0 +1,64 @@
+Reverse activity: a candidate global invariant, not a proved bound
+
+For a circuit whose affine-operand feedback coefficients are fixed, choose
+independent uniform two-bit seeds r_i for every AND gate. Work backwards.
+For one output decoder, let w_i be its coefficient on gate i after later
+feedback contributions have been accumulated, and put mu_i=w_i*r_i.
+The expected active count is E sum_i w_i.
+
+Using the SAME seeds for the three readouts f,g,f+g makes all coefficients
+linear in the readout: w_(f+g)=w_f+w_g and likewise for mu. Hence their
+active counts sum to at most2k at every seed. A scalar theorem saying
+
+    rank(B_q)/2 <= expected active count
+
+for every full-cube quadratic readout would therefore imply the desired
+full-cube pair inequality. This scalar theorem is NOT established.
+
+Semantic nonredundancy is necessary even for a candidate statement. One
+can compute a quadratic q, append z=q*a, then append q*(1+a+z)=q. This
+changes the reverse branching weights while the output was already free.
+Removing every gate dependent on the preceding affine signal space makes
+the free generators independent and the output decoder unique.
+
+The random checker compatible_global_reverse_sampling.py enforces that
+semantic independence and tests every quadratic readout in each sampled
+circuit. Executed runs found no violations:
+
+  n6,k6,seed37: 10000 circuits, 46182 quadratic readouts;
+  n8,k6,seed71: 30000 circuits,135620 quadratic readouts;
+  n6,k7,seed98: 20000 circuits,106894 quadratic readouts.
+
+This is limited random evidence. It is not exhaustive and proves no
+twelve-gate exclusion. The old pointwise gate-fault counterexample has
+expected reverse activity2.875, above its scalar half-rank2, so it does
+not refute this different candidate.
+
+Why a naive Fourier entropy proof fails
+
+With all raw operand inputs independent, reverse expansion gives paths of
+amplitude plus/minus2^-w and probability4^-w. Their entropy is2Ew. After
+linear relations among raw input ports are imposed, distinct paths can
+merge with signs. Entropy need not contract under this signed merging,
+even when both input and output vectors have squared norm one and the
+final nonzero amplitudes are perfectly flat.
+
+An exact abstract example has three groups with amplitudes(1/2,-1/4),
+thirteen groups each containing sixteen amplitudes1/64, and six zero
+groups each containing(1/32,-1/32). The squared norm before merging is
+
+    3*(1/4+1/16)+13*16/4096+6*2/1024=1.
+
+After merging, exactly sixteen amplitudes equal1/4, and the rest vanish.
+Thus final Fourier-style entropy is4. The average path exponent is
+
+    3*(1/4+2/16)+13*16*6/4096+6*2*5/1024=381/256,
+
+whose doubled value381/128 is strictly below4. This is an obstruction to
+an abstract entropy-contraction proof. It is NOT an actual AND-circuit
+counterexample: the special triangular circuit constraints on path signs
+and merge classes may exclude this configuration.
+
+The separate scalar oracle extraction theorem has meanwhile been proved
+using the simpler l1/correlation bound. It does not require this unproved
+expected-activity inequality.

@@ -1,0 +1,46 @@
+# Exhaustive depth-1 / degree-<=2-gate coupled-column pregate obstruction
+rank1_forms_F2_8=10795
+control_H0_qrank_le_6=0
+total_matrix_only_pregates=35
+pregate[0] orbit=O03_shared_row_0inv H=(a)*(b) feasible_lambdas=0/15 hits=[]
+pregate[1] orbit=O04_shared_col_0inv H=(a)*(c) feasible_lambdas=0/15 hits=[]
+pregate[2] orbit=O05_2inv H=(a)*(b+c) feasible_lambdas=0/15 hits=[]
+pregate[3] orbit=O06_offdiag_1inv H=(a)*(d) feasible_lambdas=3/15 hits=[5,10,15]
+pregate[4] orbit=O06_offdiag_1inv H=(a)*(b+d) feasible_lambdas=3/15 hits=[1,2,3]
+pregate[5] orbit=O06_offdiag_1inv H=(a)*(c+d) feasible_lambdas=3/15 hits=[5,10,15]
+pregate[6] orbit=O06_offdiag_1inv H=(a)*(b+c+d) feasible_lambdas=3/15 hits=[1,2,3]
+pregate[7] orbit=O06_offdiag_1inv H=(b)*(c) feasible_lambdas=3/15 hits=[5,10,15]
+pregate[8] orbit=O06_offdiag_1inv H=(b)*(a+c) feasible_lambdas=3/15 hits=[1,2,3]
+pregate[9] orbit=O04_shared_col_0inv H=(b)*(d) feasible_lambdas=0/15 hits=[]
+pregate[10] orbit=O05_2inv H=(b)*(a+d) feasible_lambdas=0/15 hits=[]
+pregate[11] orbit=O06_offdiag_1inv H=(b)*(c+d) feasible_lambdas=3/15 hits=[5,10,15]
+pregate[12] orbit=O06_offdiag_1inv H=(b)*(a+c+d) feasible_lambdas=3/15 hits=[1,2,3]
+pregate[13] orbit=O06_offdiag_1inv H=(a+b)*(c) feasible_lambdas=3/15 hits=[5,10,15]
+pregate[14] orbit=O06_offdiag_1inv H=(a+b)*(a+c) feasible_lambdas=3/15 hits=[1,2,3]
+pregate[15] orbit=O06_offdiag_1inv H=(a+b)*(d) feasible_lambdas=3/15 hits=[5,10,15]
+pregate[16] orbit=O06_offdiag_1inv H=(a+b)*(a+d) feasible_lambdas=3/15 hits=[1,2,3]
+pregate[17] orbit=O04_shared_col_0inv H=(a+b)*(c+d) feasible_lambdas=0/15 hits=[]
+pregate[18] orbit=O05_2inv H=(a+b)*(a+c+d) feasible_lambdas=0/15 hits=[]
+pregate[19] orbit=O03_shared_row_0inv H=(c)*(d) feasible_lambdas=0/15 hits=[]
+pregate[20] orbit=O05_2inv H=(c)*(a+d) feasible_lambdas=0/15 hits=[]
+pregate[21] orbit=O06_offdiag_1inv H=(c)*(b+d) feasible_lambdas=3/15 hits=[4,8,12]
+pregate[22] orbit=O06_offdiag_1inv H=(c)*(a+b+d) feasible_lambdas=3/15 hits=[4,8,12]
+pregate[23] orbit=O06_offdiag_1inv H=(a+c)*(d) feasible_lambdas=3/15 hits=[4,8,12]
+pregate[24] orbit=O06_offdiag_1inv H=(a+c)*(a+d) feasible_lambdas=3/15 hits=[4,8,12]
+pregate[25] orbit=O03_shared_row_0inv H=(a+c)*(b+d) feasible_lambdas=0/15 hits=[]
+pregate[26] orbit=O05_2inv H=(a+c)*(a+b+d) feasible_lambdas=0/15 hits=[]
+pregate[27] orbit=O05_2inv H=(b+c)*(d) feasible_lambdas=0/15 hits=[]
+pregate[28] orbit=O05_2inv H=(b+c)*(a+d) feasible_lambdas=0/15 hits=[]
+pregate[29] orbit=O06_offdiag_1inv H=(b+c)*(b+d) feasible_lambdas=3/15 hits=[4,8,12]
+pregate[30] orbit=O07_F4_3inv H=(b+c)*(a+b+d) feasible_lambdas=0/15 hits=[]
+pregate[31] orbit=O06_offdiag_1inv H=(a+b+c)*(d) feasible_lambdas=3/15 hits=[4,8,12]
+pregate[32] orbit=O07_F4_3inv H=(a+b+c)*(a+d) feasible_lambdas=0/15 hits=[]
+pregate[33] orbit=O05_2inv H=(a+b+c)*(b+d) feasible_lambdas=0/15 hits=[]
+pregate[34] orbit=O05_2inv H=(a+b+c)*(a+b+d) feasible_lambdas=0/15 hits=[]
+# Orbit summary
+orbit=O03_shared_row_0inv count=3 feasible=0
+orbit=O04_shared_col_0inv count=3 feasible=0
+orbit=O05_2inv count=9 feasible=0
+orbit=O06_offdiag_1inv count=18 feasible=18
+orbit=O07_F4_3inv count=2 feasible=0
+summary_feasible=18 summary_infeasible=17

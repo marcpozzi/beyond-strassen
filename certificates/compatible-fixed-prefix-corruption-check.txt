@@ -1,0 +1,18 @@
+Negative control: the actual fixed-prefix matrix certificate must matter.
+
+Copied CompatibleFixedPrefixMatrices.lean to a temporary file and changed
+the first row of the first K inverse witness from 2 to 3. The source in
+lean/ was not changed. No output .olean was requested for the bad copy.
+
+Lean v4.36.0 rejected the corrupted certificate, exit status 1:
+
+  Tactic `decide` proved that the proposition
+    forall t : V,
+      map (matApply D) K = unitRows and
+      map (fun v => v &&& 31#9) K = map (matApply P) (matrices t)
+  is false
+
+The failed compilation also reported sorryAx in the downstream theorem
+because its prerequisite had failed. That failed output is not part of
+the accepted proof. The unmodified proof separately compiles and its
+accepted theorem has only propext, Classical.choice, and Quot.sound.

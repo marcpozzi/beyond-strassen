@@ -1,0 +1,27 @@
+{
+  "scope": "Only nonlinear transvections supported by a gate of the known 12-product hyperplane circuit; all e in F2^17 and all central affine shifts.",
+  "candidate_center_directions": [
+    {
+      "center": 6,
+      "direction": 1536,
+      "F_derivative": 0,
+      "G_derivative": 36
+    },
+    {
+      "center": 3,
+      "direction": 1280,
+      "F_derivative": 32,
+      "G_derivative": 0
+    },
+    {
+      "center": 9,
+      "direction": 1024,
+      "F_derivative": 4,
+      "G_derivative": 4
+    }
+  ],
+  "promise_h": 768,
+  "target_derivative": 1536,
+  "hits": [],
+  "unrestricted_lower13_proved": false
+}

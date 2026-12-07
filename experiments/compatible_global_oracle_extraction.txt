@@ -1,0 +1,150 @@
+Scalar quadratic oracle extraction, including arbitrary nonlinear suffixes
+
+Status. The circuit/correlation inequality below is proved in
+lean/CompatibleGlobalDualNorm.lean and independently kernel-replayed.
+The quadratic Gaussian-sum/rank application and the resulting exact oracle
+formula are written mathematical arguments here, not yet fully Lean-
+formalized. No unrestricted pair14 or matrix18 theorem is claimed.
+
+1. A correlation bound for every unrestricted circuit
+
+Let X be any finite input domain, B any family of initially free Boolean
+functions, and A its affine closure. Intermediate functions may have any
+degree. Let chi_f(x)=(-1)^f(x). Fix a target q and write
+
+    phi(f) = sum_(x in X) chi_(q+f)(x).
+
+For any Boolean b,u,v, the exact identity
+
+    2 phi(b+uv) = phi(b)+phi(b+u)+phi(b+v)-phi(b+u+v)             (1)
+
+follows by checking the four values of u,v. If every a in A satisfies
+|phi(a)|<=M, then every free decoder after adding one AND w=uv satisfies
+|phi(a')|<=2M: such a decoder is b or b+w, with b in A, and all four
+functions on the right of (1) are in A.
+
+Induction over k arbitrary AND gates therefore gives |phi(f)|<=2^k M
+for every final decoder. If one decoder is q, then phi(q)=|X|, hence
+
+    |X| <= 2^k M.                                              (2)
+
+This induction preserves the full free signal family after each gate.
+It never replaces nonlinear intermediate wires by quadratic ones. The Lean
+theorem `correlation_lower_bound` proves (2) for any list of input points,
+the existing unrestricted Restriction.Program model, and integer M.
+
+Equivalent Fourier description. Regard the initially free signals as
+formal independent Boolean coordinates. The phase of a k-AND readout has
+a signed affine-character expansion of l1 norm at most 2^k. Eliminate the
+AND phases backwards using (1); each active gate multiplies the l1 bound
+by at most two. Substituting the actual free functions and correlating
+with q gives (2). The Lean proof uses the direct functional induction,
+so no separate Fourier formalization or independence assumption is needed.
+
+2. Exact scalar oracle theorem on the full cube
+
+Let V=F2^n, and let A be any linear space of quadratic Boolean functions
+containing all affine input functions. A is initially free. Let q be
+quadratic. Then the unrestricted number of AND gates needed to compute q
+relative to A is exactly
+
+    min_(a in A) rank(B_(q+a))/2.                              (3)
+
+For the lower bound, suppose a k-gate circuit exists but every q+a has
+polar half-rank at least k+1. A quadratic function of half-rank r has
+uniform signed mean either zero or plus/minus2^-r. Thus every correlation
+of q with a free decoder has magnitude at most 2^n*2^-(k+1).
+Equation (2) would bound the final correlation 2^n by at most 2^(n-1),
+a contradiction. If k>=n/2, a rank at most2k is automatic, so no negative
+exponent or integrality issue arises.
+
+For the upper bound, choose a minimizing a. A quadratic of polar rank2r
+is a sum of r products of affine input forms plus an affine function.
+Compute these products and add the free a. This proves equality in (3).
+
+3. Exact scalar oracle theorem on one zero-product promise
+
+Let s,t be affine input forms whose homogeneous linear parts are
+independent, p=st, and Omega={p=0}. Thus (s,t) maps onto all four Boolean
+pairs; independence merely as affine-function vectors would not suffice.
+The same A is free after restriction to Omega. The exact unrestricted
+relative complexity is
+
+    min_(a in A, epsilon in F2) rank(B_(q+a+epsilon*p))/2.       (4)
+
+Only the lower-bound correlation estimate changes. For every quadratic R,
+
+    chi_R + chi_(R+p) = 2 * 1_Omega * chi_R.
+
+Since |Omega|=(3/4)|V|, normalized signed means satisfy
+
+    bias_Omega(R) = (2/3) [bias_V(R)+bias_V(R+p)].               (5)
+
+If both quadratic completions have half-rank at least k+1, their full-cube
+biases have magnitude at most2^-(k+1). Equation (5) gives
+
+    |bias_Omega(R)| <= (2/3)*2^-k < 2^-k.                      (6)
+
+If (4) exceeded k, estimate (6) would hold for every R=q+a with a free.
+Applying (2) contradicts successful computation of q. For the matching
+upper bound, compute a minimizing quadratic completion by its rank
+decomposition, then use p=0 and the free a to decode q.
+
+The proof handles arbitrary off-promise circuit behavior. It requires no
+quadratic completion of the intermediate wires or of the circuit itself.
+The factor2/3 in (6) is strictly below one; separate affine-fiber analysis
+is unnecessary.
+
+4. Consequence for a quadratic prefix that already computes one output
+
+Suppose an unrestricted circuit consists of an l-gate prefix whose wire
+functions are quadratic on Omega, followed by an arbitrary t-gate suffix.
+Assume one target f is already a free decoder after the prefix, and the
+suffix computes a second quadratic target g.
+
+Each prefix gate can first be replaced, in order, by one product of raw
+affine input functions while preserving its free signal span on Omega.
+Indeed apply (4) with k=1 to that quadratic gate output and the preceding
+quadratic free space. A rank-at-most-two representative is one raw affine
+product plus free terms. Replacing the old gate by this product preserves
+the affine span, so every later original decoder remains available.
+
+Now apply (4) to g with the entire resulting quadratic prefix space free.
+There is a prefix decoder a and a quadratic completion of g+a of rank at
+most2t. Compute it using at most t raw-affine products. This preserves f
+and computes g, giving a depth-one pair circuit with at most l+t gates.
+
+Therefore ANY circuit in this class satisfies the compatible-completion
+rank inequality, regardless of all nonlinear interactions in its suffix.
+This is stronger than checking a fixed suffix topology or a fixed number
+of nonlinear layers.
+
+Limitation. An arbitrary optimal prefix computing the first target can
+itself contain nonquadratic wires, as PromiseOptimalNonquadratic.lean
+demonstrates. The argument does not normalize that prefix while retaining
+all functions subsequently used by the second output. Thus this class
+does not yet cover every12-gate candidate.
+
+5. Concrete fixed eight-product prefix
+
+For the existing eight-product prefix on the all-three-rank-drop promise,
+the separate exact rank certificate finds
+
+    min_(a in the prefix span, epsilon) rank(B_(g+a+epsilon*p))=10.
+
+Formula (4) therefore forces at least FIVE additional gates, with fully
+unrestricted feedback. This excludes the entire previously searched
+four-gate suffix class; it is not merely an UNSAT result on sampled inputs.
+
+An integer instantiation of (2) can use |Omega|=196608 and M=8192. All512
+completed prefix cosets have rank at least ten, so each full-cube quadratic
+character sum has magnitude at most8192. The unnormalized version of (5)
+averages two such sums and has the same bound. Four gates permit at most
+2^4*8192=131072, strictly less than196608.
+
+The concrete exclusion is now connected end to end in Lean:
+CompatibleFixedPrefixLower.suffix_lower_five. Its proof checks all512
+small matrix inverse witnesses, proves the Walsh/correlation bounds, and
+applies the unrestricted Program inequality. It even grants arbitrary
+A-only Boolean functions for free. The general rank formula (4), beyond
+this concrete bilinear instance, remains a written mathematical proof.

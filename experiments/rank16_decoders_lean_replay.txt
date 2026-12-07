@@ -1,0 +1,20 @@
+Fresh build directory: /private/tmp/rank16-active-trees-8imztcph
+Compile Restriction: 0
+'BeyondStrassen.Restriction.firstGateRestriction' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.lastCut' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.decode' does not depend on any axioms
+Independent kernel replay Restriction: 0
+replaying Restriction
+Compile Rank16ActiveTrees: 0
+'BeyondStrassen.Rank16ActiveTrees.core1_program' does not depend on any axioms
+'BeyondStrassen.Rank16ActiveTrees.core2_program' does not depend on any axioms
+'BeyondStrassen.Rank16ActiveTrees.core1_shallow_preserves_decoders' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Rank16ActiveTrees.core1_deep_preserves_decoders' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Rank16ActiveTrees.core2_shallow_preserves_decoders' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Rank16ActiveTrees.core2_deep_preserves_decoders' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Rank16ActiveTrees.core1_output_identity' depends on axioms: [Quot.sound]
+'BeyondStrassen.Rank16ActiveTrees.core2_output_identity' depends on axioms: [Quot.sound]
+'BeyondStrassen.Rank16ActiveTrees.core1_deep_output_identity' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Rank16ActiveTrees.core2_deep_output_identity' depends on axioms: [propext, Quot.sound]
+Independent kernel replay Rank16ActiveTrees: 0
+replaying Rank16ActiveTrees

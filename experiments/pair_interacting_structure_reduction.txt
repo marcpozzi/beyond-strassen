@@ -1,0 +1,133 @@
+Three interacting gates: reduction to six variables and precise scope
+
+Status. This is a mathematical reduction combined with exact finite checks.
+It is NOT Lean-formalized and does not exclude twelve-gate circuits on the
+18-variable target. It does not establish the requested promise-13 theorem.
+No previously pinned module or receipt is changed.
+
+1. The nonlinear input span
+
+Let a k-AND circuit have ordinary Boolean input space V=F2^n, arbitrary
+affine constants, unrestricted reuse of previous AND results, and free
+affine output decoders. Each of its two operands at gate i is an affine
+function of original inputs plus a fixed XOR of earlier paid signals.
+Collect the homogeneous original-input parts of all 2k operands and let
+U be their linear span in V*. Its dimension r is at most 2k.
+
+Choose a basis of U and write pi:V->F2^r for its evaluation map. By induction
+on the circuit, every paid signal is a function of pi(x): previous paid
+signals already have this property, and original operand parts are affine
+functions of pi(x). Each final output therefore has the form
+
+    affine_i(x) + H_i(pi(x)).
+
+The same statement holds if the circuit is used only on a promised domain;
+its formulas still define functions everywhere. Constants are not counted
+in U and remain free.
+
+2. A single zero-product promise
+
+Suppose the circuit agrees with two quadratic targets q1,q2 on
+Omega={u(x)v(x)=0}, where u,v are independent affine forms. Choose a point
+where u=v=0 and translate it to the origin. Such a point exists because the
+linear parts are independent. Translation changes quadratic targets only by
+affine terms and does not change any polar rank or multiplicative cost.
+Hence assume u,v homogeneous and put P=span(u,v).
+
+Case A: P is contained in U. The promise is determined by pi(x), giving a
+single-product promise Omega_U on F2^r. Pick any linear section sigma of pi.
+It preserves the values of u and v, so sigma(Omega_U) is contained in Omega.
+The functions
+
+    h_i(y)=(q_i+affine_i)(sigma(y))
+
+are quadratic and agree with H_i on Omega_U. The original circuit computes
+h1,h2 on this smaller promise using the same k gates.
+
+Case B: P is not contained in U. At least one of u,v, say u, is outside U.
+Then pi restricted to ker(u) is surjective: adjoining u to a basis of U
+gives independent linear functionals. It consequently has a linear section
+sigma:F2^r->ker(u). Its image lies in Omega. The same formula for h_i now
+shows that H_i is quadratic on the ENTIRE F2^r, and the original formulas
+compute this full-cube pair using k gates.
+
+In either case, a scalar circuit for h_i pulls back through pi and gains
+only the free affine_i correction to compute q_i on Omega. The same is true
+for their XOR. Thus each original scalar promise complexity is at most the
+corresponding complexity in the reduced instance. No claimed equality of
+costs is needed for this implication.
+
+For k<=3, r<=6. Padding with unused variables gives six inputs. Padding does
+not alter scalar complexity: projection supplies one direction, and setting
+the dummy variables to zero supplies the other. In Case A choose coordinates
+with the two promise factors first. Thus it suffices to check the six-input
+full cube and the six-input promise x0*x1=0.
+
+3. What the finite checks establish
+
+The earlier, pinned promise checker covers all 605 nonzero first-product
+classes in three promise-preserving orbits. The new full-cube checker covers
+all 651 first-product classes in one GL(6,2) orbit. Both enumerate every
+second-generator class modulo the already available affine signals, and
+every possible third-gate operand pair, using a high-part linear system.
+Both coefficients of the second generator in the final readout are included;
+this is required when operand constants are removed.
+
+If the second generator is nonquadratic, a third gate can produce a new
+quadratic readout only when its higher part is zero or equals that of the
+second generator. The quadratic readout space then has dimension at most
+two. If the second generator is quadratic, all output planes in the possible
+three-dimensional quadratic readout space are checked. A third generator
+that cannot produce any new quadratic readout is irrelevant. Redundant
+gates reduce to the separately checked one- and two-gate cases.
+
+The scalar quadratic rank formula on the full cube, and the proved scalar
+one-product promise completion formula, convert the checks into
+
+    MC_Omega(q1)+MC_Omega(q2)+MC_Omega(q1+q2) <= 2k
+
+for k<=3 and arbitrary n. This is computationally checked via the stated
+finite reduction, not a Lean theorem. The promise version uses the cheapest
+completion of EACH scalar separately.
+
+That final distinction matters for the present target. For some first-gate
+promises, the three separate scalar minima can all be eight, so their sum
+is only 24. A coherent pair of quadratic completions instead has half-rank
+sum at least 25, because its three completion bits must satisfy
+epsilon3=epsilon1+epsilon2. The finite checks here do not establish an
+unrestricted coherent-completion theorem, and no iteration from three gates
+to twelve gates is justified.
+
+Reproduce the new checks:
+
+    python3 experiments/pair_interacting_structure_check.py
+
+The runner checks source hashes of the earlier promise receipt without
+rewriting it, then records the new full-cube result separately.
+
+4. A two-bottom replacement obstruction
+
+On st=0 take w=ab and z=(s+a)(s+t+b). The two quadratic corrections are
+
+    s(w+z)=s+s(a+b),       t(w+z)=ta.
+
+Suppose replacing w,z by linear d,e preserved both corrections modulo free
+affine signals and span(w,z). Only r=d+e matters. Write
+r=alpha*s+beta*t+gamma*a+delta*b. Modulo affine terms and st, the old bottom
+span is generated by ab and sa+sb+ta. The first correction requires
+gamma=delta=1; the second requires gamma=1,delta=0. They are incompatible.
+The independent truth-table checker verifies all sixteen r and all 256(d,e).
+
+This refutes that COMMON-replacement ansatz even for two output corrections.
+It does not refute cost-preserving normalization: the corrections themselves
+are computed directly by two affine products s(a+b),ta, with one free s.
+In particular it is not a twelve-gate promise counterexample.
+
+5. A quadratic divisor is not necessarily a cheap residual
+
+On st=0 set w=sa, k=1+w, and R=(s+1)x+(a+1)y+tz. Then wR=0 and R=kR on the
+promise. Nevertheless R and R+k both have minimum completed polar rank six:
+their cross matrix between (s,a,t) and (x,y,z) is I3, and adding sa or st
+changes only the left-left block. Therefore both scalar promise costs are
+three. This refutes an inference from quadratic divisibility/support alone
+to a two-gate residual. It does not exhibit a circuit for the factor R.

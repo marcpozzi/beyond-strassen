@@ -1,0 +1,4 @@
+17 {'coupled_nil': 127} lifted []
+25 {'coupled_nil': 119, 'lifted_nil': 4, 'invertible': 4} lifted [32, 41, 64, 73]
+153 {'coupled_nil': 127} lifted []
+3 mixed terminal directions; 381 flags certified {'coupled_nil': 373, 'lifted_nil': 4, 'invertible': 4}

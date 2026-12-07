@@ -1,0 +1,7 @@
+'BeyondStrassen.PairUpper14.model_depthOne14' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.PairUpper14.depthOne_exact14' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.PairUpper14.model_upper14' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.PairUpper14.upper14' depends on axioms: [propext, Quot.sound]
+leanchecker (replay from imports) exit code: 0
+replaying PairUpper14
+Source SHA256: 3c7562ce80f53e61291a43dc92fd7b9b4a75696993a9454dee8a73f757349c31

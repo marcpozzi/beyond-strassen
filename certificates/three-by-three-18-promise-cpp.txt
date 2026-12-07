@@ -1,0 +1,1 @@
+n=6 promise_points=48 first_gate_classes=605 second_operand_planes=1613535 quadratic_readouts=915390 nonlinear_reuse_readouts=127680 quadratic_classes=16384 rank6_classes=3360 reached_classes=13024 lowrank_covered=13024 rank_invariant_counterexamples=0

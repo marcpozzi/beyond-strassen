@@ -1,0 +1,87 @@
+Gate eleven with raw prefix rank seventeen: exact remaining fiber condition
+
+Status. The Boolean fiber equivalence is checked in
+lean/FirstTargetElevenOneFresh.lean. The raw-span and target-polar coordinate
+reduction here is a written argument. No complete gate-eleven exclusion is
+claimed by this reduction.
+
+Let e be the missing input direction of the eleven-gate prefix. Every paid
+prefix signal depends on seventeen quotient coordinates z. The earlier
+section/gluing argument forces the first completed target to be q+p, whose
+rank-sixteen polar has e in its radical.
+
+Choose the remaining input coordinate t so the promise is p=t*h(z), with
+h affine and nonconstant. If both original promise factors evaluate to one
+on e, use the Boolean identity s*t = s*(1+s+t); thus one factor is e-free.
+Free affine target corrections absorb all affine decoder dependence on t.
+The last gate must use t, by full raw-rank rigidity of the original pair.
+Its operands can always be normalized to
+
+    (t+u(z))*v(z).
+
+If both operands contain t, the identity
+(t+u)(t+v)=(t+u)(1+u+v) performs this normalization without an extra gate.
+Both u and v, and the old output decoder r, remain arbitrary functions.
+Write the quadratic second target as
+
+    g(z,t)=q0(z)+t*l(z),
+
+where l is affine. Agreement of r+(t+u)*v with g on p=0 is EXACTLY equivalent
+to
+
+    r+u*v = q0 on the entire z cube,
+    v = l+h*w for some arbitrary Boolean function w(z).
+
+The zero t-fiber gives the first equation. Where h=0, comparing the t=0
+and t=1 fibers gives v=l. A Boolean function vanishing on h=0 is exactly
+h times another Boolean function; one may take w=v+l. The converse follows
+by substitution. All three steps, including the arbitrary nature of w, are
+proved by promise_agreement_iff and arbitrary_multiplier_agrees.
+
+The homogeneous normals of h and l are independent: they are the polar
+images of e under the first and second original nonsingular target forms;
+equality or vanishing would put e in the radical of one of the three pencil
+members. This does not force w to be affine. For example on z=(z0,z1,z2),
+h=z0,l=z1,u=0,w=z1*z2 produces the cubic v=z1+z0*z1*z2 and still satisfies
+the exact promised fiber equations with r=q0. This example is an obstruction
+to an inference from the fiber equations alone, not a twelve-gate circuit
+for the actual target pair.
+
+Setting t=0 replaces the final gate by u*v and gives a twelve-gate full-cube
+circuit for the original pair restricted to one input hyperplane. All three
+polar ranks are sixteen. This is a real boundary: the repository already
+contains an explicit twelve-product circuit for every such hyperplane up to
+the pair's symmetries. Rank sum alone therefore cannot contradict the
+reduced circuit. A proof must additionally exploit v=l+h*w and how that
+signal is computed by the same eleven-gate prefix.
+
+A rejected construction within the boundary problem
+
+One might try to start from a rank-sum-tight twelve-product hyperplane
+circuit and apply a nonlinear input shear z -> z+e*H, where H is one central
+product plus affine terms, so that the last operand becomes l modulo h.
+A structural rigidity obstructs this simple construction.
+
+Group a tight pair's products according to their output coefficients 10,
+01,11; write their polar sums A,B,C. Rank sum48 and gate count12 force four
+products in each group. Their support spaces each have dimension eight and
+are pairwise disjoint: all three sums A+B,A+C,B+C have rank sixteen.
+Let L be a central product's two-dimensional support, say L subset im(A).
+If both target polar images F(e),G(e) lie in L, then F=A+C implies C(e)=0
+and A(e) lies in L. Next G=B+C implies B(e) lies in L intersect im(B)=0.
+The independent product planes inside each group then force e to annihilate
+every operand except those of the central gate. Thus a shear supported by
+that gate cannot modify any other gate's operand. This is a written lemma
+for the stated tight depth-one decomposition, not for arbitrary circuits.
+
+The executable gates10_11_transvection_probe.py enumerates all131071 nonzero
+directions for the saved twelve-product hyperplane circuit, finds its three
+eligible center/direction pairs, verifies that all other operands annihilate
+the direction, and finds no useful last-operand modification. This search
+covers only that construction family and makes no lower-bound claim.
+
+Verification. FirstTargetElevenOneFresh.lean compiles under Lean4.36.0 and
+independent leanchecker replay succeeds. The fiber equivalence and arbitrary
+multiplier theorem use only propext; the two-fresh-coefficient normalization
+identity has no axioms. There is no new axiom or proof escape. These Boolean
+identities do not formalize the rank17 circuit-coordinate bridge.

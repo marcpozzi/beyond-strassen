@@ -1,0 +1,42 @@
+{
+  "scope": "Independent matrix geometry and Hamming arithmetic only",
+  "unrestricted_lower18_proved": false,
+  "invertible_matrices": 168,
+  "full_rank_planes": 1344,
+  "full_rank_three_spaces": 192,
+  "three_space_extensions_per_plane": {
+    "1": 1344
+  },
+  "representative_normal_basis": [
+    489,
+    330,
+    84
+  ],
+  "orthogonal_target_rank_distribution": {
+    "0": 1,
+    "2": 49,
+    "3": 14
+  },
+  "four_space_extensions": 63,
+  "rank_one_free_four_space_extensions": 14,
+  "five_output_rank_distribution": {
+    "0": 1,
+    "2": 21,
+    "3": 10
+  },
+  "five_output_weight_obstruction": [
+    216,
+    208
+  ],
+  "hamming_obstructions": [
+    [
+      30080,
+      16384
+    ],
+    [
+      288,
+      256
+    ]
+  ],
+  "checker_sha256": "9669cb4414875c367e772ff38fc43cbb76c39663ab9b8e82d57dc30f7d66d3d6"
+}

@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-05",
+  "best_full_gate_count": 21,
+  "full_search_attempts": 4355962573,
+  "full_actual_flips": 52816638,
+  "full_exact_anf_checks": 1056183,
+  "full_elapsed_seconds": 169.737624,
+  "local_no_three_to_two": true,
+  "global_lower_bound_claim": false,
+  "python": "3.12.10",
+  "numpy": "2.5.2",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+  "sha256": {
+    "certificates/three-by-three-20-local-search.json": "8fb008ac0e9d24564554383a5b46012b66f7b5026959fb0d5c3054825f96ef9d",
+    "certificates/three-by-three-20-local-verified.txt": "303ca281a00917fccc6a4beb7c29206aac7e305c24e72e9bd503561b4e2e88e8",
+    "certificates/three-by-three-20-local.json": "92fba48e93f9fc0f773713e564cfd64c41880dab35836e76bfa2cc1c41ca9040",
+    "certificates/three-by-three-20-projection.json": "5da3543e1b68238e09e4430e4665339c7eab04190dc4c5460f280b84780565d2",
+    "certificates/three-by-three-20-run1.json": "1e5acb10a419ef76bb1562a715f21724b4ea113ff567ec09898c9c159864d190",
+    "certificates/three-by-three-20-run2.json": "558547bd80c860dc580bb600713376b044dce379a93f6e1a21486648d402c7ae",
+    "certificates/three-by-three-20-run3.json": "f6d4f023d07c1ad65a8692a5eb5b2477c2b7a79f3c3b31c80856587b22e04138",
+    "certificates/three-by-three-20-run4.json": "6e9008c52f2a1173e3ee4447fc6a273a6d0640bb7b7ec6386ea5e70d7d268142",
+    "certificates/three-by-three-20-run5.json": "54cfc5cda9a2dd51e112ce7df31d69668b87eeddcf53298f126e874729d2a360",
+    "certificates/three-by-three-20-seed.txt": "23b3072fff3e293f21a167f4b8bc2f8e210e95e9255e86702c0a236d66196fba",
+    "certificates/three-by-three-20-verified.txt": "adcadbe5e5fa25ec7c96c01237f3fa0aa375bcfcf34615bbbedd6beb3f6e6d46",
+    "experiments/three_by_three_20_local.py": "8ca916a4114bba8d8354048cf914014167220a54547e540d0ddcbbd31068f08a",
+    "experiments/three_by_three_20_local_search.cpp": "dd35a2af6f215bfea93b3c87dc3f42ed57b10a7c4ba5f62c73053b213ea3ddac",
+    "experiments/three_by_three_20_local_verify.py": "742dac7258413c685dbba7094d1d44435cef5dd400cd814800b1fc5c96bafcd6",
+    "experiments/three_by_three_20_notes.md": "f679617bc3cdea2c9b47355d9af16764805240798859a4061888616e0e830e1c",
+    "experiments/three_by_three_20_search.cpp": "9c031d13280ffb4be0a1b447b70bbdb0965b0ddc083e6633f523453c1db13cb2",
+    "experiments/three_by_three_20_verify.py": "94604929050683f9fe48b009bf61f9eede68fc2d1ef4ff0185a12cda25783e77"
+  }
+}

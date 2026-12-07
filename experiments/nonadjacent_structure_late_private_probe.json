@@ -1,0 +1,67 @@
+{
+  "hyperplane_normal": 1,
+  "scope": "finite fixed-hyperplane rank probe only",
+  "cases": [
+    {
+      "target_masks": [
+        123,
+        174
+      ],
+      "radicals": [
+        1536,
+        1280,
+        1024
+      ],
+      "E_subspaces": 8192,
+      "rank_histogram": [
+        {
+          "sum_rank": 12,
+          "weak_radical_rank": 2,
+          "count": 8192
+        }
+      ],
+      "counterexample": null
+    },
+    {
+      "target_masks": [
+        123,
+        213
+      ],
+      "radicals": [
+        1536,
+        1024,
+        1280
+      ],
+      "E_subspaces": 8192,
+      "rank_histogram": [
+        {
+          "sum_rank": 12,
+          "weak_radical_rank": 2,
+          "count": 8192
+        }
+      ],
+      "counterexample": null
+    },
+    {
+      "target_masks": [
+        174,
+        213
+      ],
+      "radicals": [
+        1280,
+        1024,
+        1536
+      ],
+      "E_subspaces": 8192,
+      "rank_histogram": [
+        {
+          "sum_rank": 12,
+          "weak_radical_rank": 2,
+          "count": 8192
+        }
+      ],
+      "counterexample": null
+    }
+  ],
+  "all_rank12_weak_radicals_nondegenerate": true
+}

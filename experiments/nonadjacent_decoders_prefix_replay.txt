@@ -1,0 +1,40 @@
+Fresh replay directory: /private/tmp/nonlinear-prefix-5cxnvvrk
+Compile Restriction: 0
+'BeyondStrassen.Restriction.firstGateRestriction' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.lastCut' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.decode' does not depend on any axioms
+Independent kernel replay Restriction: 0
+replaying Restriction
+Compile CompatibleGlobalDualNorm: 0
+'BeyondStrassen.CompatibleGlobalDualNorm.add_wire_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.CompatibleGlobalDualNorm.program_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.CompatibleGlobalDualNorm.correlation_gate' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleGlobalDualNorm.correlation_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Independent kernel replay CompatibleGlobalDualNorm: 0
+replaying CompatibleGlobalDualNorm
+Compile BooleanPolynomialNormalize: 0
+'BeyondStrassen.BooleanPolynomialNormalize.xor_cancel_left' does not depend on any axioms
+Independent kernel replay BooleanPolynomialNormalize: 0
+replaying BooleanPolynomialNormalize
+Compile NonlinearDummyFiber: 0
+'BeyondStrassen.NonlinearDummyFiber.gate_on_fiber' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.NonlinearDummyFiber.discard_dummy_gate' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.NonlinearDummyFiber.target_on_fiber' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.NonlinearDummyFiber.correlation_two_fibers' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.NonlinearDummyFiber.correlation_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Independent kernel replay NonlinearDummyFiber: 0
+replaying NonlinearDummyFiber
+Compile NonlinearDummyPrefix: 0
+'BeyondStrassen.NonlinearDummyPrefix.lift_prefix' does not depend on any axioms
+'BeyondStrassen.NonlinearDummyPrefix.original_prefix_and_tail' does not depend on any axioms
+'BeyondStrassen.NonlinearDummyPrefix.actual_prefix_fiber_transfer' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.NonlinearDummyPrefix.original_decoder_retained' does not depend on any axioms
+'BeyondStrassen.NonlinearDummyPrefix.old_decoder_retained' does not depend on any axioms
+'BeyondStrassen.NonlinearDummyPrefix.independent_target_retained' does not depend on any axioms
+'BeyondStrassen.NonlinearDummyPrefix.actual_prefix_correlation_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Independent kernel replay NonlinearDummyPrefix: 0
+replaying NonlinearDummyPrefix

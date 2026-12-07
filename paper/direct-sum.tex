@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.48em}
+\newcommand{\MC}{\operatorname{MC}}
+\begin{document}
+\begin{center}
+{\small RESEARCH ADDENDUM \quad 4 DECEMBER 2026}\\[.8em]
+{\LARGE Exact additivity for independent\\[.15em] binary $2\times2$ matrix products}
+\end{center}
+\textbf{Abstract.} If a circuit computes $s$ matrix products on disjoint eight-bit inputs, it needs exactly $7s$ two-input AND gates, even with unrestricted affine operations, fan-out and reuse of nonlinear intermediates. The proof explains how to remove an active matrix block when the last gate contributes to several products at once. Lean verifies the theorem for every natural $s$.
+
+\section*{The missing seventh gate}
+Write $C=AB$ over $\mathbb F_2$. \href{https://github.com/xennygrimmato/math/blob/5e237f677c/docs/mc222-note.pdf}{Tulsyan} proved the single-copy result and \href{https://doi.org/10.5281/zenodo.24783207}{Obuchi} gave a hand proof. It gives $\MC(C)=7$. The first six gates can be accounted for by private-variable elimination. Across several copies, the difficulty is that the last gate itself may contribute to every copy. An earlier argument gave $6s+1\le\MC\le7s$. The improvement here is to recover the entire remaining computation after the last gate has been removed. Reports \href{https://slopdealer.com/research/papers/mf-086/}{MF-086} and \href{https://slopdealer.com/research/papers/ml-051/}{ML-051} record the distinction between algebraic and unrestricted functional additivity and pose this question. Priority beyond the inspected sources is unverified.
+
+\textbf{Eliminating private bits.}
+Suppose a circuit computes a bit $b(U)+\sum_i c_i(U)v_i$, where $U$ is public, the $v_i$ are independent private inputs, and the coefficient functions are linearly independent modulo constants. At the first AND with an operand explicitly using any private input, solve for an occurring $v_i$ to make that operand zero. This substitution uses only public inputs, earlier public gate signals and the remaining private bits, so it is free at every subsequent use. Such a gate exists because an affine readout of public gates would have constant coefficients on the private inputs. The remaining coefficients have the form $c_j+\epsilon_jc_i$ and stay independent modulo constants. Repeat. Each pivot removes a gate. All original readouts continue to compute their original functions on the \emph{same} lifted assignment. Every assignment of the public variables survives. This substitution is related to Mirwald and Schnorr's proof for pairs of quadratic Boolean forms (\href{https://doi.org/10.1016/0304-3975(92)90235-8}{1992}, pp.~323--324).
+
+\textbf{Mask lemma.} For an arbitrary vector function $F(z)$, a fixed nonzero vector $d$, and two fresh independent $k$-bit blocks $x,y$,
+\[
+       \MC\bigl(F(z)+d(x\cdot y)\bigr)=\MC(F)+k.
+\]
+Choose an output with $d_j=1$. Eliminate its $k$ private bits $y$ by the preceding argument, retaining all readouts. The residual circuit computes $F(z)+d\bigl(x\cdot Y(x,z)\bigr)$ for some simultaneous substitution $Y$. Now set $x=0$. Whatever $Y$ is, every output reduces to $F(z)$ on all $z$. This proves the lower bound. Computing the dot product separately gives the upper bound.
+
+\newpage
+\section*{Peeling a matrix block}
+Consider a minimum circuit for several products. If at least one product is present the circuit has a last AND, and it occurs nontrivially in some output decoder. Choose such a matrix block $C$. Denote all the other outputs by $F(z)$, on inputs disjoint from $C$. The readout coefficients of the last gate form a nonzero matrix $D$ on $C$ and a vector $d$ on $F$.
+
+Allow an inner dimension $k$, and write $A$ by rows $a,b$ and $B$ by columns $c,e$. Thus $C_{12}=a\cdot e$, $C_{21}=b\cdot c$ and $C_{22}=b\cdot e$.
+
+\textit{Shared last gate, $d\ne0$.}
+Permute rows and columns so $D_{22}=1$. Set $q=C_{22}$ and $\epsilon=D_{12}+D_{21}$. The prefix preceding the last gate computes
+\[
+     f=C_{12}+C_{21}+\epsilon q,\qquad G=F+dq,
+\]
+because the readout coefficient of the removed gate is zero in each. Take $a,c$ as $2k$ private bits. Their coefficients in $f$ are the independent coordinates of $e,b$. Every coordinate of $G$ is public for this elimination. Hence the prefix needs $2k+\MC(G)$ gates. The mask lemma gives $\MC(G)=k+\MC(F)$. Counting the removed last gate gives at least $3k+1+\MC(F)$.
+
+\textit{Last gate confined to this block, $d=0$.}
+Choose invertible row and column transformations carrying $D$ to $E_{11}$ in rank one and to the exchange matrix in rank two. Each canonical matrix has zero bottom-right entry and equal off-diagonal entries. These are symmetries of matrix multiplication via the corresponding free linear substitutions on the inputs. In the new coordinates, $q$, $C_{12}+C_{21}$ and all of $F$ omit the final gate. Eliminate $a,c$ using $C_{12}+C_{21}$, preserving $q,F$. Next eliminate $e$ using $q=b\cdot e$, preserving $F$. This accounts for the same $3k+1$ gates in addition to the cost of $F$.
+
+\textbf{Direct-sum theorem.} For $k=2$, either case costs seven gates beyond an unrestricted circuit for all the other copies. Induct on $s$, starting at zero for the empty product list. Running $s$ independent Strassen circuits attains $7s$. The same written proof gives a lower bound $\sum_i(3k_i+1)$ for independent products with shapes $(2\times k_i)(k_i\times2)$, all $k_i\ge1$.
+
+\textbf{Seven-output test.} For two products $X,Y$, retain the three non-bottom-right entries of each and $X_{22}+Y_{22}$. The mixed-case prefix proof applies directly with $q=X_{22}$, $F=Y$, $d=E_{22}$, $\epsilon=0$. These seven outputs cost at least $4+2+7=13$. Computing both full products gives fourteen as an upper bound. Exactness at thirteen remains open in this work.
+
+\raggedright\textbf{Verification.} The Lean files \texttt{DirectSum.lean} and \texttt{SevenOutputs.lean} verify the two claims. The former's axiom list is \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Run \texttt{./verify.sh --full --lean} in the repository to reproduce the formal and finite checks. The auxiliary enumeration includes 432 cases whose one-level lower bound lacks an unrestricted transfer. The formal proof uses no such transfer.
+\end{document}

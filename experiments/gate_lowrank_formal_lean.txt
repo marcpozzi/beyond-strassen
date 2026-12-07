@@ -1,0 +1,18 @@
+Fresh output: /private/tmp/first-target-quotient-96lw73w_
+Compile FirstTargetQuotient: 0
+'BeyondStrassen.FirstTargetQuotient.quadratic_descent' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetQuotient.quadratic_completion_of_section' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetQuotient.program_descend_section' depends on axioms: [Quot.sound]
+'BeyondStrassen.FirstTargetQuotient.quadratic_fiber_form' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetQuotient.quadratic_constant_completion' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetQuotient.constant_completion_of_section' depends on axioms: [propext, Quot.sound]
+Kernel replay FirstTargetQuotient: 0
+replaying FirstTargetQuotient
+Compile FirstTargetQuotientTargets: 0
+'BeyondStrassen.FirstTargetQuotientTargets.target_quadratic' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetQuotientTargets.target_constant_completion_of_section' depends on axioms: [propext,
+ Quot.sound]
+Kernel replay FirstTargetQuotientTargets: 0
+replaying FirstTargetQuotientTargets
+The affine section and coordinate hypotheses remain explicit.
+No gate-nine/ten/eleven exclusion or matrix lower18 is proved by these modules.

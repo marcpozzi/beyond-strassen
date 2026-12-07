@@ -1,0 +1,183 @@
+Isotropic two-dummy erasure closes first-ten/raw-sixteen
+=======================================================
+
+Status: written mathematical proof, independently checked by the root
+agent. The generic two-gate erasure/guard transport is formalized in
+AuxiliaryPairErasure.lean using the already checked GuardedErasure
+theorem. The concrete F8 coordinate identification and the remaining
+scalar-correlation bridges are not yet an end-to-end Lean theorem.
+
+1. Program erasure with a full scalar and guarded protected outputs
+-----------------------------------------------------------------
+
+Let public coordinates be (x,w,l), and let a,b be private coordinates.
+Suppose a k-gate prefix supplies the scalar
+
+                  f=B(x,w,l)+a*w+b*l
+
+and any other list of readouts. Suppose the protected readouts, when
+w=l=0, depend only on x, independently of a,b. Then all protected
+readouts on that zero guard have a circuit using at most k-2 gates.
+
+Crucially, erase the private coordinates BEFORE imposing w=l=0. Take
+the earliest paid operand using a nonzero private linear combination.
+Every earlier paid signal is public. Change the private basis so this
+operand is a+U(public), set a=U(public), and delete its zero gate.
+The remaining private coefficient of f is still a nonconstant public
+linear form: the initial coefficient map (w,l) is surjective, and
+pivoting/removing one coordinate leaves a surjective one-bit coefficient
+map. Hence some remaining paid operand must use the remaining private
+coordinate. Otherwise all paid signals would be public and f's private
+dependence could only have a constant coefficient from free affine
+output terms, a contradiction. Erase that coordinate at its earliest
+paid occurrence as well.
+
+This gives a public-dependent nonlinear section (a,b)=v(x,w,l) and a
+(k-2)-gate circuit for EVERY original readout pulled back to the section.
+Only now restrict w=l=0. The protected outputs are independent of v on
+that guard, so they become the intended functions of x.
+
+This argument does not assume that raw rank automatically drops by one
+at each deletion. One gate can indeed read both private directions.
+The surviving scalar coefficient forces another paid occurrence after
+the first deletion; that is the extra information which prevents losing
+both directions at the cost of just one gate.
+
+Exact Lean connection:
+
+* GuardedErasure.eliminate_section, with n=2 and public coefficient map
+  c(x,w,l)=(w,l), returns k=2+r and a private section preserving the
+  entire supplied output list.
+* AuxiliaryPairErasure.erase_two_on_zero_guard restricts the public
+  guards to zero afterwards and transports an arbitrary protected pair.
+* AuxiliaryPairErasure.zero_guard_pair_lower_bound raises any supplied
+  lower bound for that zero-guard pair by two gates.
+
+These are generic unrestricted-program theorems. The second readout is
+allowed to be nonlinear away from the guard; no extra oracle is assumed.
+
+2. The actual seventeen-variable F8 pair supplies this guard
+-----------------------------------------------------------
+
+Represent the original eighteen-dimensional space as a six-dimensional
+symplectic space over F8, with nondegenerate alternating field pairing
+< , >. Two target polars can be normalized as
+
+             F(x,y)=Tr(<x,y>),
+             G(x,y)=Tr(alpha*<x,y>),
+
+where alpha generates F8 over F2. A hyperplane has the form
+
+             U={z:Tr(<e,z>)=0}
+
+for nonzero e. Its three target radicals are e, alpha^-1*e, and
+(1+alpha)^-1*e; they are independent over F2. All three restricted
+polars have rank sixteen.
+
+Suppose the first target f is available at gate ten with raw rank
+sixteen. Its prefix depends only on the quotient
+
+                         V=U/span_F2(e),
+
+because its omitted direction must be the radical of F. The induced
+first polar on V is nonsingular. Choose a last fresh coordinate t along
+e. The last gate and second target normalize as
+
+                 last=(t+u)L,        g=r+(t+u)L,
+
+with prefix-available u,r and raw-affine L. The t derivative forces L
+affine. Its homogeneous part is G(e,-). Any constant in L can be removed
+by changing the last paid signal by the free earlier signal u and raw
+t, and adjusting the free output readout. Thus take
+
+                 l=G(e,-)=Tr(alpha*<e,->).
+
+Define the second old guard
+
+                 w=F(alpha^-1 e,-)=Tr(alpha^-1*<e,->).
+
+Both descend to V. The three field elements 1,alpha,alpha^-1 are
+independent over F2 (otherwise alpha would satisfy a polynomial of
+degree at most two). Therefore, inside U, the two guard equations
+w=l=0 are equivalent to the single field equation
+
+                             <e,z>=0.
+
+This is the F8-orthogonal hyperplane e-perp, of dimension five over F8.
+Its common radical for all three pencil forms is the field line F8*e.
+After quotienting the already omitted binary direction e, the zero-guard
+subspace of V has dimension fourteen and common dummy plane
+
+                         D=(F8*e)/F2*e
+
+of binary dimension two. Its quotient is a four-dimensional symplectic
+F8 space: twelve binary variables on which all three target polars are
+nonsingular of rank twelve.
+
+3. The first scalar forces both private deletions
+-------------------------------------------------
+
+The plane D is isotropic for the nonsingular first form on V. It lies
+in the radical of that form restricted to w=l=0. Consequently the
+two coefficient forms F(d,-), for d in D, span exactly the two guard
+normals. Choose a private basis a,b of D dual to w,l, and choose twelve
+public regular coordinates x on the zero-guard quotient. Up to free
+affine corrections, the prefix's first scalar is exactly
+
+                        f=B(x,w,l)+a*w+b*l.
+
+The map (x,w,l) -> (w,l) is surjective. On w=l=0, f becomes the first
+regular twelve-variable target, independent of a,b. The prefix readout
+r becomes the second regular target there as well: the actual last
+product is zero because l=0. Although r may be nonlinear off the guard,
+its restriction is independent of the two dummy coordinates. Free
+affine corrections can remove the restrictions' linear terms along D.
+
+Apply the generic erasure theorem to the ten-gate prefix and its
+readout list [f,r]. It gives a circuit with eight gates for the regular
+twelve-variable pair. This contradicts its lower bound of nine.
+
+Therefore the first-ten/raw-sixteen branch is excluded WITHOUT any
+assumption on the raw increment of gate ten. The earlier last-increment
+one and two proofs are independent subcase checks, not needed premises
+for this uniform conclusion.
+
+4. Why the regular twelve-variable pair needs nine gates
+--------------------------------------------------------
+
+Every nonzero component has rank twelve. In an eight-gate circuit one
+component is available by gate seven, because the sum of two outputs
+whose first occurrence is at gate eight is already available earlier.
+Rank twelve needs at least six scalar gates.
+
+At first target six, optimal scalar rigidity supplies six raw-affine
+products. The complementary target rank sum is twenty-four, so every
+available decoder has error polar rank at least six and correlation
+at most 1/8. Two suffix gates amplify by at most four, insufficient for
+exact agreement.
+
+At first target seven, the general nonsingular surplus-one theorem
+supplies full-XOR reference leaves with budgets (0,7),(1,6),(2,4), or an
+earlier-target reorder. The inequality
+
+                    24-4d <= 2*rank(error)+2*b
+
+forces even error rank at least four on every leaf. Thus correlation
+is at most 1/4, and the single remaining gate can at most double it.
+This again falls short of exact agreement. The regular pair therefore
+needs at least nine gates.
+
+5. Scope of the auxiliary conclusion
+------------------------------------
+
+This finishes the previously remaining first-ten/raw-sixteen case of
+the eleven-gate full-cube hyperplane problem. The first-ten/raw-seventeen
+case is handled by the separate late-target proof; the first-eight and
+first-nine cases follow from scalar optimality and the independently
+reviewed surplus-one/one-unused-direction classifications. Hence the
+actual seventeen-variable hyperplane pair has written lower bound12.
+
+That auxiliary full-cube result is not itself the original twelve-gate
+zero-product-promise exclusion. Other promise cases and the concrete
+formal coordinate/correlation bridges remain. No unrestricted matrix
+lower bound18 or complete Lean two-output theorem is asserted here.

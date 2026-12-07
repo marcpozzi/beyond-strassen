@@ -1,0 +1,43 @@
+{
+  "scope": "n=4,k=3, all gate functions modulo preceding affine closure",
+  "A_only_necessary_condition_checked": true,
+  "statistics": {
+    "first_products": 35,
+    "second_products": 100,
+    "successful_prefixes": 89,
+    "failed_A_necessary": 1,
+    "failed_both": 1
+  },
+  "counterexample": {
+    "w1": 51,
+    "w2": 1286,
+    "target": 30856,
+    "last_operands": [
+      15420,
+      21913
+    ],
+    "anf_wires": [
+      [
+        0,
+        2,
+        8,
+        10
+      ],
+      [
+        1,
+        2,
+        5,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      [
+        3,
+        12
+      ]
+    ]
+  },
+  "general_dichotomy_proved": false
+}

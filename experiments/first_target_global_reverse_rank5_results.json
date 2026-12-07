@@ -1,0 +1,11 @@
+{
+  "scope": "Exact formal expansion-mass screen; feedback-rank theorem for arbitrary gate counts remains unproved",
+  "skeletons": 1048576,
+  "decoder_cases": 33554432,
+  "output": "rank=0 max=1024 denominator=1024 full_decoder_max=1024 decoder=31 gates=(0,0)(0,0)(0,0)(0,0)(0,0)\nrank=1 max=768 denominator=1024 full_decoder_max=768 decoder=30 gates=(0,0)(1,0)(0,0)(0,0)(0,0)\nrank=2 max=640 denominator=1024 full_decoder_max=640 decoder=29 gates=(0,0)(1,0)(2,0)(0,0)(0,0)\nrank=3 max=544 denominator=1024 full_decoder_max=544 decoder=27 gates=(0,0)(0,0)(2,1)(4,0)(0,0)\nrank=4 max=432 denominator=1024 full_decoder_max=432 decoder=23 gates=(0,0)(0,0)(2,0)(4,1)(8,0)\n",
+  "independent_uniform_seed_checks": 128,
+  "uniform_seed_check_seed": 20261205,
+  "source_sha256": {
+    "experiments/first_target_global_reverse_rank5.cpp": "18b5327a1346f0724db27fb6ed3ca6191dfa8d30b983ac4188904cbc5a1b50b7"
+  }
+}

@@ -1,0 +1,8 @@
+# Exact 35-plane single-column oracle dichotomy: MC(A x | oracle(p(A), q(A)))
+# Exhaustive over all reduced first gates and arbitrary-depth unrestricted 3-gate circuits.
+O06 rep=(a, d) planes=18 distinct_G1=2345 exact_MC=3
+O03 rep=(c, d) planes=3 distinct_G1=2345 exact_MC=4
+O04 rep=(b, d) planes=3 distinct_G1=2345 exact_MC=4
+O05 rep=(c, a+d) planes=9 distinct_G1=2345 exact_MC=4
+O07 rep=(b+c, a+b+d) planes=2 distinct_G1=2345 exact_MC=4
+TOTAL planes=35 mc3=18 mc4=17

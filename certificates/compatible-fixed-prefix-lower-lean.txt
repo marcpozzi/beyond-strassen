@@ -1,0 +1,19 @@
+Lean 4.36.0: fixed-prefix unrestricted suffix lower bound.
+
+Command: /Users/marcospozzi/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean -o /private/tmp/bs17-build/CompatibleFixedPrefixLower.olean CompatibleFixedPrefixLower.lean
+'BeyondStrassen.CompatibleFixedPrefixLower.matrix_oracle_identity' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleFixedPrefixLower.free_weighted_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.CompatibleFixedPrefixLower.promise_full_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.CompatibleFixedPrefixLower.no_four_gate_suffix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.CompatibleFixedPrefixLower.suffix_lower_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Exit: 0
+
+Command: /Users/marcospozzi/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker -v CompatibleFixedPrefixLower
+replaying CompatibleFixedPrefixLower
+
+Exit: 0

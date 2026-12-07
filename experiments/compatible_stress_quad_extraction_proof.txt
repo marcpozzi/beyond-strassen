@@ -1,0 +1,101 @@
+Quadratic product extraction on one zero-product promise
+
+Status: the following is an analytic proof. Its quadratic weight and normal-
+form classification is not yet formalized in Lean. The separate Lean module
+CompatibleQuadraticExtraction checks the four-cell counting argument, its
+algebraic extraction consequence under an explicit low-weight hypothesis,
+and the product-gluing identity. This result does NOT control circuits with
+nonquadratic intermediate wires, so it does not prove the12-gate bound.
+
+Let V=F2^n and Omega={s*t=0}, with independent affine forms s,t. XOR is
+written +. Affine input changes and translation let s,t be the first two
+homogeneous coordinates. Write the remaining coordinates as z in F2^m,
+where m=n-2. Affine input functions are free.
+
+LEMMA1 (a small quadratic cell is a product).
+If a function q on Omega has a degree-at-most-two extension and
+
+                 |{x in Omega:q(x)=1}| <= |Omega|/4,
+
+then q agrees on Omega with a product of two affine input functions.
+Equivalently it has a quadratic completion of polar rank at most two.
+
+PROOF. Its three fibers q00(z),q10(z),q01(z) have the same alternating
+polar form B, because substituting s,t changes only affine terms in z.
+Write r=rank(B), an even number. Measure each fiber's weight as a fraction
+of2^m. The assumption says their three weights sum to at most3/4.
+
+Recall the elementary quadratic weight calculation. A quadratic with polar
+rank2h can be put into the form sum_(i=1)^h a_i*b_i plus an affine function.
+If its affine term depends nontrivially on a radical coordinate, its weight
+is1/2. Otherwise its signed bias is plus or minus2^(-h), by multiplying the
+two-variable bias of a_i*b_i (and absorbing supported linear shifts).
+Its possible weights are therefore1/2 or(1 +/-2^(-h))/2. This calculation
+includes arbitrary affine constants and linear terms.
+
+If r>=4, every fiber has weight at least3/8. Their sum is at least9/8,
+contradicting the upper bound3/4.
+
+If r=2, every fiber has weight at least1/4, so all three must have weight
+exactly1/4. Choose independent linear a(z),b(z) with B=a wedge b. Any
+quadratic having this polar differs from a*b by an affine function.
+Weight1/4 excludes every nonzero radical-coordinate term. It also forces
+the remaining constant to match the supported linear shifts. Thus each
+fiber is precisely
+
+       qi(z)=(a(z)+alpha_i)*(b(z)+beta_i), i=00,10,01.
+
+Interpolate the shifts by affine functions of s,t:
+
+ alpha(s,t)=alpha00+s*(alpha10+alpha00)+t*(alpha01+alpha00),
+ beta(s,t) =beta00 +s*(beta10 +beta00) +t*(beta01 +beta00).
+
+Then(a+alpha(s,t))*(b+beta(s,t)) agrees with all three fibers, as required.
+The omitted11 fiber is unrestricted; its value determines the completion.
+
+If r=0, the three fibers are affine. A nonconstant affine fiber has weight
+1/2 and the constant-one fiber has weight1. The total bound3/4 excludes
+constant-one fibers and permits at most one nonconstant fiber. If all are
+zero, take the zero product. Otherwise call the unique nonzero fiber L(z).
+The required product is s*L if that fiber is10, t*L if it is01, and
+(1+s+t)*L if it is00. These formulas hold on exactly the three promised
+fibers. This also covers m=0 or1, when rank two may be impossible. QED.
+
+LEMMA2 (extract one affine product from a quadratic product).
+Let F,G and H=F*G be functions on Omega, each with a quadratic extension.
+Then there are affine a,b and constants e,d,c such that
+
+                     H=a*b+e*F+d*G+c on Omega.
+
+PROOF. The four Boolean cell indicators
+
+              H, H+F, H+G, 1+H+F+G
+
+partition Omega. All four are quadratic on Omega. Their weights sum to
+|Omega|, so one has weight at most|Omega|/4. Lemma1 says this indicator is
+one affine product. Rearranging gives the asserted identity. QED.
+
+COROLLARY (flatten every semantically quadratic circuit).
+Suppose every paid intermediate wire of an unrestricted circuit is
+quadratic ON Omega. The operands of each gate are then quadratic on Omega,
+being affine combinations of raw inputs and preceding quadratic wires.
+Lemma2 replaces its product H=F*G by one raw-affine product a*b, with the
+correction e*F+d*G+c already free before the gate. The signal spans after
+the old and replacement gates are identical, so all later factors and
+output decoders remain available. Repeat in circuit order. The resulting
+circuit has no more gates and every AND takes only original affine inputs.
+This preserves all outputs simultaneously, not just two of them.
+
+No assertion here says that an arbitrary circuit computing quadratic
+outputs has only quadratic intermediate wires. The earlier optimal-prefix
+counterexample shows that assumption would be false on this promise.
+The corollary applies precisely when semantic quadraticity of every wire
+is supplied; it does not remove nonlinear defects that later cancel.
+
+INDEPENDENT STRESS CHECK.
+compatible_stress_quad_extraction.py selects110 quadratic first factors on
+eight inputs, covering ranks2,4,6,8 and different incidences with the promise
+plane. For each, a high-degree linear system enumerates every quadratic G
+whose product F*G is quadratic modulo s*t. All9,274,356 eligible G pass the
+rank-two-completion conclusion of Lemma2. This finite check supports, but is
+not needed for, the analytic proof above.

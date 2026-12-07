@@ -1,0 +1,3 @@
+circuits=65536 nonsingular_quadratic_outputs=6144 all_present=2496 one_hole=3648
+checked_decoder_leaves=146304 dispensable_outputs=1920
+PASS: adjacent lambda-zero classification, reference full-XOR, decoder spans, budgets, and codimensions.

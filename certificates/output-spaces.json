@@ -1,0 +1,38 @@
+[
+  {
+    "invertibles": 0,
+    "representative": [
+      1,
+      2,
+      3
+    ],
+    "size": 6
+  },
+  {
+    "invertibles": 1,
+    "representative": [
+      1,
+      8,
+      9
+    ],
+    "size": 18
+  },
+  {
+    "invertibles": 2,
+    "representative": [
+      2,
+      9,
+      11
+    ],
+    "size": 9
+  },
+  {
+    "invertibles": 3,
+    "representative": [
+      9,
+      14,
+      7
+    ],
+    "size": 2
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-05",
+  "python": "3.12.10",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+  "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "files": {
+    "certificates/option-b-existing-lean-replay.txt": "acff7aad1c086fee438814ad242d16eae65b4ad94602e929ef81af94ab327980",
+    "certificates/three-by-three-frontier-compact.json": "109337bfdd24c73a2d905ef732c1adb96dacc4af6b8822354e2b0d19f84df5d7",
+    "certificates/three-by-three-frontier-verified.json": "e5ce24d548b6d18813f3221ccdea0147a949d798590193c6abb98a0067a7a357",
+    "certificates/three-by-three-lower-compact.json": "8eaec79290b9e0c512bf574ed43d9053710d978146ec1c9ec0c26287bb8b2775",
+    "certificates/three-by-three-lower-run.txt": "86f718535503340c88b2ea69271ff365d949dd0ca480e09529cbe93efe057adb",
+    "certificates/three-by-three-lower-verified.json": "cf4e4c931e7c038046692d633ed4fb9b6f624c8a0df1a046b784c242db4cc8f6",
+    "certificates/three-by-three-lower.json": "d0a6a4f2d0e42643b598c8053e2b26d319a5e3d24ca278f8167682c3472e9513",
+    "certificates/three-by-three-tests.txt": "fec5c2dbaff4e9913cd60d9024db9ac5076d2f160db7168f9bfc6475b71d81f0",
+    "certificates/three-by-three-upper-21.json": "97b6a7b73c6e336692512595f32793c5c0bed5d0204bfed8d2f1e982c8da875d",
+    "certificates/three-by-three-upper-verified.json": "2adbffb6aba0789bf7ea4c1e42331747f48dfa4babe852aeb4454733b9cd6d7c",
+    "experiments/three_by_three_certificate.py": "df7596c3666958514458deb1c47428a990dfbc4d12efdd00493c2036160c1e9c",
+    "experiments/three_by_three_lower.cpp": "188e760f70cc77a5ef02d8844bf0772164a4510123b981e740cc2ac0c6c2ef4d",
+    "experiments/three_by_three_upper.py": "b38b3e6f033068ced1a3640e408af6b4b1839eb8ee7dd7c1146d896c541a0a3a",
+    "paper/three-by-three-option-b.md": "f86bdae32895c5c35ceff78e37d51880e6e52463bbe8a3a09b315a433c26a4aa",
+    "tests/test_three_by_three.py": "9556878c6157e06e351a0453fbe3da32805c8dc45350e1ca2e689e834b541f99"
+  }
+}

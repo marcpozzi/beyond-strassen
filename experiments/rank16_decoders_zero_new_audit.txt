@@ -1,0 +1,56 @@
+Independent audit of the terminal-zero structural argument
+
+The written argument in rank16_structure_zero_new.txt was independently
+checked by the decoder agent. No mathematical gap remains identified in
+the one-zero pattern. This statement is a mathematical review, not Lean
+verification and not a proof of the remaining two-one pattern.
+
+The audit independently re-derived:
+* The triangular Boolean coordinate permutation x=t+N D(t).
+* The quadratic, cubic, and quartic coefficient identities Q, C, H.
+* The rank update test sum chi=0 in the all-diagonal case.
+* The local implication c'_i=c_i for i<j with c_j nonzero, which is
+  sufficient to force pairwise parallel old-wire coefficient vectors.
+* Both exact circuit forms after that classification.
+* The hole-source identity wL=0 and its two affine branches.
+* The decoder-dependent selector, compression, and absorption formulas.
+
+One essential missing statement was identified during review and corrected
+in the structural note: the correlation criterion requires the scalar q
+to equal the XOR of ALL reference products, modulo affine terms. Mere
+simultaneous span membership of q and the decoder is insufficient. The
+constructed trees do satisfy the stronger property. In particular, on
+the all-diagonal shallow branch K_m=1, the sum of the retained actual
+products differs from q by Q_m+H*(sum_late K_j+b), which is affine there.
+
+The companion C++ audit enumerates every normalized three-block triangular
+chart. It independently evaluates circuits on all 64 raw inputs and tests
+all final operand pairs and all scalar readouts. It does not rely on the
+structural equations to select successful circuits. For every genuinely
+quadratic nonsingular scalar, it then verifies the proposed coefficient
+equations, classifications, and exact signal identities. It additionally
+constructs the actual decoder-specific reference trees and checks their
+full-sum identity and decoder affine-span inclusions by exact binary
+linear algebra on truth tables.
+
+Results:
+  64 triangular charts;
+  8,404,992 unordered final-operand pairs;
+  27,168 nonsingular quadratic scalar cases;
+  26,082 scalar cases first appearing at the fourth gate in the given order;
+  7,008 all-diagonal cases and 20,160 one-hole cases;
+  374,208 exact decoder/leaf checks passed.
+
+The unused-hole cases use the separate earlier-target reordering argument,
+rather than a reference tree. The reported leaf checks include all other
+cases and verify affine codimensions, the full-sum condition, and reference
+counts after adding five independent padding products. In particular the
+padded budgets are at most (depth,products)=(0,9),(1,8),(2,6).
+
+Reproduce from the repository root:
+  clang++ -std=c++17 -O3 experiments/rank16_decoders_zero_new_audit.cpp -o /private/tmp/rank16-decoder-zero-audit
+  /private/tmp/rank16-decoder-zero-audit
+
+This finite audit is evidence for the algebraic argument, not an exhaustive
+classification of eight-block circuits. It does not establish the full
+rank-sixteen first-target-nine case, gates ten or eleven, or matrix lower18.

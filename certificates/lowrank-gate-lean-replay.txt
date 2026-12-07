@@ -1,0 +1,83 @@
+All 55 prior pinned Lean sources are unchanged.
+Fresh compilation directory: /private/tmp/lowrank-gate-replay-qmymzoj3
+Compile FirstTargetGlobalReverseMass: 0
+'BeyondStrassen.FirstTargetGlobalReverseMass.mass_le' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetGlobalReverseMass.mass_eq_max_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay FirstTargetGlobalReverseMass: 0
+replaying FirstTargetGlobalReverseMass
+Compile FirstTargetReverseSemantics: 0
+'BeyondStrassen.FirstTargetReverseSemantics.eval_add' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetReverseSemantics.program_has_realization' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetReverseSemantics.realization_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetReverseSemantics.saturation_no_feedback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetReverseSemantics.program_saturation_no_feedback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetReverseSemantics.program_saturation_preserves_decoders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay FirstTargetReverseSemantics: 0
+replaying FirstTargetReverseSemantics
+Compile FirstTargetQuotient: 0
+'BeyondStrassen.FirstTargetQuotient.quadratic_descent' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetQuotient.quadratic_completion_of_section' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetQuotient.program_descend_section' depends on axioms: [Quot.sound]
+'BeyondStrassen.FirstTargetQuotient.quadratic_fiber_form' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetQuotient.quadratic_constant_completion' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetQuotient.constant_completion_of_section' depends on axioms: [propext, Quot.sound]
+Kernel replay FirstTargetQuotient: 0
+replaying FirstTargetQuotient
+Compile FirstTargetQuotientTargets: 0
+'BeyondStrassen.FirstTargetQuotientTargets.target_quadratic' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetQuotientTargets.target_constant_completion_of_section' depends on axioms: [propext,
+ Quot.sound]
+Kernel replay FirstTargetQuotientTargets: 0
+replaying FirstTargetQuotientTargets
+Compile FirstTargetElevenOneFresh: 0
+'BeyondStrassen.FirstTargetElevenOneFresh.promise_agreement_iff' depends on axioms: [propext]
+'BeyondStrassen.FirstTargetElevenOneFresh.normalize_two_fresh_coefficients' does not depend on any axioms
+'BeyondStrassen.FirstTargetElevenOneFresh.arbitrary_multiplier_agrees' depends on axioms: [propext]
+Kernel replay FirstTargetElevenOneFresh: 0
+replaying FirstTargetElevenOneFresh
+Compile FirstTargetFixedPrefixSharp: 0
+'BeyondStrassen.FirstTargetFixedPrefixSharp.kernel_pair_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetFixedPrefixSharp.free_weighted_bound_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay FirstTargetFixedPrefixSharp: 0
+replaying FirstTargetFixedPrefixSharp
+Compile FirstTargetDependentExtras: 0
+'BeyondStrassen.FirstTargetDependentExtras.dependent_extra_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetDependentExtras.dependent_extra_suffix_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetDependentExtras.switched_decoder_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay FirstTargetDependentExtras: 0
+replaying FirstTargetDependentExtras
+Compile FirstTargetFixedNonlinear: 0
+'BeyondStrassen.FirstTargetFixedNonlinear.suffix_lower_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.FirstTargetFixedNonlinear.optimal_five_suffix_no_feedback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetFixedNonlinear.original_dependent_suffix_lower_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetFixedNonlinear.original_switched_suffix_lower_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetFixedNonlinear.three_gate_replacement_identity' does not depend on any axioms
+Kernel replay FirstTargetFixedNonlinear: 0
+replaying FirstTargetFixedNonlinear
+The actual fixed-prefix nonlinear-family suffix exclusions are checked.
+The full low-raw-rank classification and gates ten/eleven remain open.
+UNPROVED: universal promise13, unrestricted pair14, matrix lower18.

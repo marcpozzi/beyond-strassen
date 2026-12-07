@@ -1,0 +1,38 @@
+{
+  "scope": "fixed8 prefix only; all four suffix gates permit arbitrary affine feedback; no general12-gate exclusion",
+  "status": "UNKNOWN",
+  "prefix_indices": [
+    1,
+    2,
+    3,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "promise_operands": [
+    278,
+    98304
+  ],
+  "suffix_gates": 4,
+  "positive_control": false,
+  "normalizations": [
+    "zero operand constants via triangular wire changes",
+    "canonical operand plane via ab+a=a(a+b)",
+    "last gate used or replaced by zero"
+  ],
+  "rounds": [
+    {
+      "iteration": 0,
+      "truth_rows": 348,
+      "variables": 35337,
+      "clauses": 133714,
+      "status": "UNKNOWN",
+      "cnf_sha256": "39bf4b1faedd755bc4b4904e7cae4b7082a3476093a35c7d46ce9dadf9cad579",
+      "seconds": 300.2196796250064,
+      "solver_returncode": 0
+    }
+  ],
+  "source_sha256": "2e866490f06b82122840198e4c80cf84e11abf8c13dff980aeb444d031af4aed"
+}

@@ -1,0 +1,52 @@
+# Surplus-1 Rigidity & 3x3 Orbit Lifts Pure-Kernel Replay Receipt
+lean_version: Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+modules_verified: 11
+
+## Exported Theorem Axioms
+'BeyondStrassen.SurplusOneRigidity.semisingular_pair_lower_r_plus_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.SurplusOneRigidity.nonsingular_pair_lower_r_plus_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.SurplusOneRigidity.pair_123_174_lower12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.SurplusOneRigidity.orbit191_94_266_lower12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.SurplusOneRigidity.gf8_triple_95_161_267_lower13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.SurplusOneRigidity.pair_176_272_lower8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.SurplusOneRigidity.pair_176_272_upper9' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.SurplusOneRigidity.pair_92_140_lower10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.SurplusOneRigidity.orbit28_lower11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.SurplusOneRigidity.orbit76_lower14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.SurplusOneRigidity.r4_nonsingular_pair_upper6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+## leanchecker -v Replay Log
+replaying Restriction
+replaying PrivateVariables
+replaying GuardedErasure
+replaying HardPair
+replaying CompatibleGlobalDualNorm
+replaying ThreeByThreeLowerCore
+replaying ThreeByThreeLowerModel
+replaying ThreeByThreeLowerDecode
+replaying ThreeByThreeLowerSymmetry
+replaying OptimalQuadraticPairLower
+replaying SurplusOneRigidity
+
+## SHA-256 Source & Certificate Checksums
+f369e6a6ff145f53b84ef6f55643d721668402158d074cefcc4b27faf14caf3c  lean/Restriction.lean
+d5af101a0d781f5018320d3136a983141c471be2eedf342bf1633bad4f8b2181  lean/PrivateVariables.lean
+70581a23315658efa4a2e3966bc8d34461290e7c14824faf8f0f4f0677633785  lean/GuardedErasure.lean
+4c27632d4482088ad7ddc69f666c3b80643f471db6956f6081a37626e132a35a  lean/HardPair.lean
+d6be54c81acdfe630c00decc504c39062a6bd9b06c12f7f9a6badba80b244728  lean/CompatibleGlobalDualNorm.lean
+9dc39f01f1d5c9cdf1c363db416f4ccea6034999875d032289821625790215cd  lean/ThreeByThreeLowerCore.lean
+6eeff49706c5d9a574ed4a6cfd79495a8e5ab761efe2296ec7e78f94edb34259  lean/ThreeByThreeLowerModel.lean
+bcf6013ad848c728265d20b4b4ccc10795e9af82b292fdad674582d306c391b9  lean/ThreeByThreeLowerDecode.lean
+ce52fffd7a4c15d015180aa00e5af8db0a899b16b5e123af02fefa2ed526303b  lean/ThreeByThreeLowerSymmetry.lean
+a436b9f2187cf5de70dbbb4b3a09c417523ea9d89fb6cf3681365494a8e26e0a  lean/OptimalQuadraticPairLower.lean
+5c231f53aca1c57026dbd4d36e4ee07f7c472b0f34626ff4b9bee208854b9375  lean/SurplusOneRigidity.lean
+0d8ab378692cf522309e4e1deba8d85a03c5c324c3926224da795c1b8d2667f0  certificates/three-by-three-lower19-sensitivity.json
+56b65929a5a3089d863654cc3fd015c1b087683525e09529db264a8e02d51c82  experiments/three_by_three_lower19_sensitivity.py

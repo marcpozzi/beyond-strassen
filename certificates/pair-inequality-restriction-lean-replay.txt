@@ -1,0 +1,2 @@
+'BeyondStrassen.PairRestrictionUpper12.upper12' depends on axioms: [propext, Quot.sound]
+replaying PairRestrictionUpper12

@@ -1,0 +1,185 @@
+Nonadjacent gate-nine resolution and further late-target progress
+Date: 2026-12-05
+
+CURRENT RESULT AND LIMIT
+
+The remaining gate-nine/raw-rank-sixteen case is now excluded by a complete
+written argument, independently reviewed. Combined with the earlier raw17
+and raw18 cases, the written first-target-at-nine exclusion is complete.
+The broad structural classification and the target rank/correlation bridges
+are not yet formalized end to end in Lean.
+
+The auxiliary full-cube pair on seventeen variables now also has a complete
+written lower bound of twelve. This does NOT supply the missing lower bound
+of thirteen on the original zero-product promise.
+
+The unrestricted eighteen-gate matrix lower bound is STILL UNPROVED.
+General first-target-ten and first-target-eleven circuits remain open.
+The checked unconditional matrix bounds remain 17 <= MC <= 21.
+
+1. The nonadjacent obstruction: one helper survives every peel
+
+A last intervening two-fresh gate and final one-fresh gate can be written
+  g=(X+u)(Y+v),       w=X(t+A+alpha*g).
+Quadraticity and nonsingularity force alpha=0, u affine, and A+v affine.
+With T=t+Y+A+v and h'=u(Y+v), the exact identities are
+  q=R+h'+XT,         g=h'+X(Y+v),         w=XT+X(Y+v).
+The switched term X(Y+v) cannot be dropped: it may be needed by the second
+output. Iterating the reduction retains it through ONE common nonlinear
+helper A, because successive helpers differ only by raw affine functions.
+The other peeling case makes the intervening gate genuinely raw affine
+and permits moving it to independent padding.
+
+The complete retained tail becomes a family of leaves (a_j+A)b_j. Their
+partner sum is the temporary terminal partner B; their raw-product sum is
+dB plus independent hyperbolic products. A stronger coordinate invariant
+controls all raw forms and survives every helper rebase.
+
+Two branches reorder the actual original gates into the already solved
+one-zero or adjacent-two-one patterns. The remaining branch has a two-query
+tree. After the first query the common helper lies in the old quadratic
+span. Query the chosen decoder's partner sum; then BOTH selected and
+complementary groups have constant partner sums. Compressing each group
+saves two products. The full first target remains the XOR of ALL reference
+products, and the chosen decoder is retained. Restoring padding gives the
+required (codimension, reference-count) budgets (0,9), (1,8), (2,6).
+
+The established rank/correlation argument gives promised correlation at most
+16384; three further gates reach at most131072, below196608. Thus the
+remaining nine-plus-three circuits are excluded in writing.
+
+Main proof: nonadjacent_structure_shared_fan.txt.
+Independent review: nonadjacent_decoders_audit.txt.
+Supporting exact audits verify the fan invariant through eight leaves and
+1,792 coordinate embeddings, and independently certify every decoder of
+160 normalized smallest nonadjacent charts. All2,560 chart/decoder cases
+have explicit raw-affine factors and full-XOR corrections; independent
+certificate replay verifies all2,368 distinct leaves.
+
+2. A gate-ten branch is now excluded
+
+If the first gate-ten readout is globally quadratic and nonsingular of
+rank18, the same structural theorem applies with k=10. Reference budgets
+are (0,10), (1,9), (2,7). The safe completed-rank total is32, giving residual
+rank at least6 on every leaf. The promised prefix correlation is therefore
+at most32768, and two suffix gates reach at most131072<196608.
+
+This is proved in nonadjacent_gate10_nonsingular.txt and independently
+reviewed. It does not cover rank16 completions or nonquadratic global
+readouts that agree with the target only on the promise.
+
+3. The auxiliary full-cube eleven-gate problem is now excluded
+
+A previously established late-target reduction leads to an eleven-gate
+FULL-CUBE circuit for the actual hyperplane pair on seventeen variables.
+The three scalar polars have rank16 and independent one-dimensional
+radicals. This auxiliary problem must not be confused with every original
+twelve-gate promise circuit.
+
+First-target-eight/nine cases are excluded by scalar optimality and the
+new nine-gate decoder bounds. For first-target-ten with raw prefix rank17,
+choose a coordinate along the first scalar's radical and normalize away
+its constant derivative by a free affine correction. There is a section
+on which the other two scalars remain nonsingular rank16.
+
+On both nonlinear graphs t=u(z)+delta, the first gate using t becomes free.
+The earlier paid prefix really computes u before that substitution; u is
+not granted as an initial oracle. This leaves actual nine-gate programs
+with all old decoders preserved. Their full-cube correlation bound1/8
+increases only to1/4 when the transformed target adds u*ell. Averaging the
+two graphs gives the same1/4 bound for the original ten-prefix, and its
+one remaining gate can reach only1/2. This excludes that branch.
+
+Proof: nonadjacent_late_dummy_fiber.txt.
+Independent review: nonadjacent_decoders_dummy_fiber_audit.txt.
+
+There is an independent written exclusion when the first-ten prefix has
+raw rank16 and its tenth gate adds TWO directions. Both final gates can be made
+raw-affine while retaining the output family. The old nine-gate pair splits,
+by the actual F8 geometry, into a regular twelve-variable pair and one
+common private product ab. A common private product costs an additional
+gate; the regular rank12 pair needs at least nine. Thus that nine-gate
+old pair is impossible.
+
+Proof: nonadjacent_structure_late_two_fresh.txt.
+The exact geometry audit checks all8,192 eligible repair subspaces for
+each of the three target choices on a representative hyperplane; the F8
+hyperbolic-plane argument proves the general statement without relying
+on transitivity of the finite sample.
+
+A stronger final argument now covers ALL first-ten/raw16 prefixes, without
+an assumption on their last raw increment. The actual F8 geometry supplies
+two public guards w,l and an isotropic plane of two private coordinates
+a,b. After free affine corrections, the first scalar is
+  B(x,w,l) + a*w + b*l.
+The coefficient map (w,l) is surjective. The existing private-section theorem
+therefore deletes two gates while preserving every readout along a public-
+dependent nonlinear section. Restrict w=l=0 only AFTER that erasure. The
+last gate is zero there, and both protected outputs become the regular
+twelve-variable pair independently of the section. Ten prefix gates would
+then give eight gates for a pair requiring nine, a contradiction.
+
+The uniform proof is nonadjacent_structure_late_isotropic_erasure.txt.
+AuxiliaryPairErasure.lean checks the generic erasure/guard transport. Together
+with the raw17 case and the earlier first-target cases, this excludes ALL
+eleven-gate full-cube circuits for the actual hyperplane pair. Its concrete
+field-coordinate and scalar-correlation bridges remain written mathematics.
+
+The regular12 lower-nine corollary is also written separately in
+nonadjacent_late_regular12.txt. Its padding proof uses precisely the
+established nine-gate/rank16 scalar theorem, without assuming a new
+unrestricted two-output normalization theorem.
+
+4. What the seven new Lean modules actually prove
+
+* NonadjacentPeel.lean: exact peeling identities; retention of the switched
+  intermediate; preservation of every decoder on either branch; invariance
+  of the common-helper fan under affine rebasing.
+* FanGroupCompression.lean: two nonempty fixed-partner-sum groups save two
+  products, with raw-affine factors, exact full target XOR, preserved selected
+  decoder, and an explicit product-count equality.
+* NonlinearDummyFiber.lean: exact deletion on a nonlinear graph, target
+  translation, two-graph signed-sum identity, and correlation transfer.
+* NonlinearDummyPrefix.lean: composition with the ACTUAL paid earlier prefix,
+  preserving its helper and every original decoder. The scalar correlation
+  estimate remains an explicit premise, not a concealed theorem.
+* PairInversePencil.lean: actual q123/q174/q213 inverse-polar matrix checks;
+  seven inverse witnesses prove independence of their three inverse images
+  for EVERY nonzero eighteen-dimensional normal. Interpreting these as
+  hyperplane radicals is the separate geometric step.
+* CommonPrivateProduct.lean: an unconditional circuit theorem for arbitrary
+  public functions and a nonempty target family on a nonempty domain.
+  Any k-gate circuit computing every f(x)+ab yields an actual (k-1)-gate
+  circuit computing ALL the original f(x), simultaneously. This is stronger
+  than a conditional lower-bound wrapper and has both nonemptiness premises.
+* AuxiliaryPairErasure.lean: an actual program loses two gates while retaining
+  a protected pair on the zero guard, after a nonlinear private section.
+  The second readout may be arbitrary away from the guard. The actual field
+  geometry supplying the hypotheses is explicitly outside this theorem.
+
+5. Verification, rejected shortcuts, and remaining work
+
+Reproducer: python3 experiments/nonadjacent_progress_lean_check.py
+Receipt: certificates/nonadjacent-progress-lean-replay.txt
+Manifest: certificates/nonadjacent-progress-manifest.json
+
+Seven new modules and ten support modules are freshly compiled and
+independently kernel-replayed. All66 previously pinned Lean source files
+are checked unchanged. Other unchanged imports use the previously checked
+dependency cache. Printed axiom dependencies are limited to propext,
+Classical.choice, and Quot.sound. No proof placeholder or new axiom is used.
+
+A bounded spectral alternative found no small counterexample to a proposed
+Walsh-peak inequality, but did not prove it. The superficially similar
+Fourier-L1 inequality is false. These probes are recorded separately in
+nonadjacent_late_walsh_findings.txt and supply no lower-bound conclusion.
+The previously audited gap in the cited general two-output normalization
+argument has not been repaired or assumed away.
+
+General gates ten and eleven in the ORIGINAL promise problem remain
+unresolved, as do the full structural and geometric Lean bridges. The
+auxiliary full-cube eleven-gate problem is excluded in writing, including
+all raw16 last-increment cases; this is a separate problem and does not
+complete the original promise argument. None of the checked modules is an unconditional
+proof of matrix lower18. The broad classification cannot be replaced by
+an unproved hypothesis in the claimed final theorem.

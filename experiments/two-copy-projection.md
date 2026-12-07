@@ -1,0 +1,25 @@
+# A separate two-copy proof by deleting the last two gates
+
+**Referee correction.** The 432 all-invertible cases in the auxiliary two-copy enumeration use a disputed application of Mirwald–Schnorr Theorem 4.6. The combinatorial counts reproduce, but this route does not independently prove fourteen. The Lean all-copy theorem uses private-variable elimination and is unaffected.
+
+For the seven-bit target highlighted in the question, twelve AND gates are impossible. This proof also rules out thirteen AND gates for the full two-copy target. It uses a small finite computation on masks of output bits and the single-copy results. The general proof for arbitrarily many copies uses guarded elimination instead.
+
+Pack two 2×2 binary output matrices into an eight-bit vector. A scalar output observation is a mask paired with this vector by entrywise dot product. Write D for the direction cleared by the last-gate cut on the full output. The cut leaves all observations perpendicular to D. For D with one diagonal entry active in each block, the seven observations are the six unaffected entries and the XOR of the two active entries. Permuting rows and columns moves the active entries to any desired corners.
+
+If a k-gate circuit produces these seven observations, removing its last gate leaves all observations perpendicular to both D and a second mask E. Indeed, the coefficient of that gate is a linear functional on the seven-dimensional observation space (fix decoders for a basis), and any such functional extends to one on the eight-dimensional space. If E is 0 modulo D, the entire target is still available and one may discard any additional observation direction to reduce to the same two-dimensional annihilator setting.
+
+In each mixed terminal case, up to independent row/column changes and block exchange, D=0x11, 0x19 or 0x99. Here 1 is a rank-one coefficient and 9 the identity matrix. For every independent second mask E, the verifier searches for scalar combinations f,h of both blocks annihilating both D and E. Each of the following certificates proves that the (k−1)-gate prefix already needs at least twelve gates.
+
+1. **Two mixed-rank pencils.** In each block, f and f+h have invertible coefficient matrices and h has rank one. The reduction in [the observation classification](../paper/output-spaces.md) sends the pair to trace and upper-right entry independently in each block. On summing across the two blocks, f is a dot product with eight private coordinates and h is a public sum of four disjoint products. Eliminating private inputs gives a lower bound of twelve.
+2. **Two entirely invertible pencils.** In each block all three of f,h,f+h are invertible. Each total scalar needs eight gates, since it is equivalent to a dot product on eight disjoint pairs. The two-output theorem of Mirwald–Schnorr gives an optimal one-level program for the pair. Each useful product in this program occurs in exactly two of the three output combinations. Thus twice the cost is at least 24. This certificate uses [Mirwald–Schnorr, Theorem 4.6](https://doi.org/10.1016/0304-3975(92)90235-8).
+3. **One pure direction.** In every remaining case E or E+D has zero low nibble. Put X in the low nibble, Y in the high nibble, and V=span(D,E). The projection of V to X has dimension one, and its intersection with pure Y has dimension one. Thus V-perpendicular contains three independent purely X outputs costing six. Its projection to Y consists of the three observations annihilating the pure Y direction. These contain a hard trace/upper-right pair after rotating Y. Each Y observation lifts to a target by adding an X-only output. Remove four Y-private gates using the lifted trace while retaining the three pure X outputs and the lifted upper-right entry. Remove two further Y gates using that lifted upper-right entry, which is the two-term dot product plus an arbitrary X-only offset. Six gates remain necessary for the X outputs.
+
+| D | Mixed pair | Entirely invertible | Pure direction | E covered |
+|---|---:|---:|---:|---:|
+| 0x11 | 254 | 0 | 0 | 254 |
+| 0x19 | 238 | 8 | 8 | 254 |
+| 0x99 | 254 | 0 | 0 | 254 |
+
+Counts refer to masks; E and E+D describe the same two-dimensional space. Reproduce from the repository root with `python3 experiments/two_copy_masks.py`. The verifier tests rank by the binary determinant and tests orthogonality by exact bit parity. Its input domain contains only 256 eight-bit masks. It enumerates every ordered pair of four-bit matrices of each stated type independently per block. The rank-(1,1) lower bound uses only the first certificate.
+
+Hence every mixed seven-output projection requires at least thirteen ANDs. For a direction supported on just one block, the seven outputs include the entire other product and a hard pair on the affected block. Removing four and then two private coordinates of that pair while preserving the full product gives the same thirteen bound. One more last gate is needed for the unrestricted eight-output target. Computing the products separately attains fourteen. This proof makes no claim that any given mixed seven-output projection attains thirteen.

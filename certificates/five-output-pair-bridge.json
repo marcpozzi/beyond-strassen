@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-05",
+  "model": "unrestricted Boolean XOR-AND, constants and XOR free",
+  "five_output_basis": [
+    12,
+    53,
+    66,
+    151,
+    259
+  ],
+  "pair_masks": [
+    123,
+    174
+  ],
+  "pair_decoders": [
+    7,
+    11
+  ],
+  "third_mask": 213,
+  "third_decoder": 12,
+  "polar_ranks": [
+    18,
+    18,
+    18
+  ],
+  "scalar_costs": [
+    9,
+    9,
+    9
+  ],
+  "pair_gate_count_inequality": "27 <= 2*k",
+  "external_mathematical_input": {
+    "name": "Mirwald--Schnorr two-output quadraticization theorem",
+    "statement": "Every pair of quadratic Boolean functions has an optimal depth-one XOR-AND circuit.",
+    "original_doi": "10.1016/0304-3975(92)90235-8",
+    "original_theorem": "4.6",
+    "primary_confirmation": "https://arxiv.org/pdf/1407.6169",
+    "verified_by_this_script": false,
+    "proof_reconstruction_status": "unresolved; private-support inference has a checked counterexample"
+  },
+  "unrestricted_bounds_below_are_conditional": true,
+  "unconditionally_lean_verified_full_matrix_lower_bound": 17,
+  "literature_assisted_unrestricted_pair_lower_bound": 14,
+  "division_space_basis": [
+    123,
+    174,
+    271
+  ],
+  "division_space_nonzero_masks": [
+    123,
+    174,
+    213,
+    271,
+    372,
+    417,
+    474
+  ],
+  "division_space_hyperplanes_checked": 7,
+  "literature_assisted_unrestricted_five_output_lower_bound": 15,
+  "literature_assisted_unrestricted_full_matrix_lower_bound": 18,
+  "existing_upper_bound": 21,
+  "lean_formalized_lower18": false,
+  "lean_formalized_lower17": true,
+  "structural_certificate_sha256": "c960fa0c8508a9f4d3963796ff6a766478e6646d8746aba183f5c06a84b65d5d",
+  "structural_receipt_sha256": "26d3861df5a97290e3e77626da8bf29aed7fbe1475ffb10a5696e069b96bc533",
+  "checker_sha256": "0534a43cbea7b11815831c8e96725fb4b099e6d2f969a614d01fcd38425f26aa"
+}

@@ -1,0 +1,138 @@
+All rank-preserving promise planes: first target at nine gates
+
+Status: mathematical proof, jointly audited with the root and pair-specific
+agents. This closes the rank-preserving first-nine case on paper. The complete
+argument is not yet an end-to-end Lean theorem. The formal reverse-mass maximum
+lemma alone does not formalize the three-quarter threshold or the rank steps.
+
+Hypotheses
+
+Let q,g be quadratic Boolean functions on F2^18 with polar ranks
+rank(q)=rank(g)=rank(q+g)=18. Let p=s*t for two independent affine forms.
+Assume rank(q+p)=18. On Omega={p=0}, suppose a nine-AND prefix computes q and
+three more ANDs suffice to compute g. XOR, constants, and affine input forms
+are free; all paid intermediates and all reuse are unrestricted.
+
+Conclusion: such a twelve-AND circuit does not exist.
+
+1. The original affine free base forces the fan classification
+
+For any affine l, the signed sum of (-1)^(q+l) over Omega is
+
+  (S(q+l)+S(q+p+l))/2.
+
+Both full-cube quadratic Gauss sums have magnitude512, so the promised signed
+sum has magnitude at most512. Omega has196608 elements. Reverse phase expansion
+of the nine-gate prefix therefore has absolute mass T>=196608/512=384, which
+is (3/4)*2^9. The three-quarter theorem in
+first_target_global_reverse_rigidity.txt forces the paid dependency skeleton
+to be depth one or a single-source fan. This uses only the ORIGINAL affine
+free signals: no simultaneous A/B split, no common Lagrangian, and no public
+oracle enlargement is required.
+
+2. The raw operand span has dimension18
+
+Separate all18 raw affine operand parts from paid-wire dependencies. Their
+linear parts span V in the dual input space. The global output is a function
+of these forms plus its final free affine decoder correction.
+
+Suppose nonzero v annihilates V. For x and x+v both in Omega, the derivative
+q(x+v)+q(x) must be a fixed constant. If the two linear normals of p both
+annihilate v, their promise domain is translation invariant, so this affine
+derivative is constant on Omega. Omega affinely spans the whole space, hence
+B_q(v,-)=0, contradicting nondegeneracy.
+
+Otherwise Omega intersect (Omega+v) is an affine hyperplane, whose normal is
+B_p(v,-). This can be checked in the three cases (s(v),t(v))=(1,0),(0,1),(1,1):
+the intersections have respectively normals t,s,s+t. Constancy of the affine
+q-derivative on that hyperplane forces B_q(v,-) to be zero or B_p(v,-). The
+first option contradicts nondegeneracy of q; the second puts v in the radical
+of q+p, also impossible. Thus V has dimension18 and the18 raw operand forms
+are an affine coordinate system.
+
+3. A quadratic prefix is already impossible
+
+If the prefix is depth one, all nine wires are quadratic. The exact scalar
+quadratic-oracle extraction theorem replaces the arbitrary three-gate suffix
+by at most three products of affine input forms while retaining the first
+output. This gives a depth-one twelve-gate pair on Omega. Its coherent
+quadratic completions have polar-rank sum at least50 for ANY nonsingular
+18-dimensional pencil: their added-p bits are epsilon,eta,epsilon+eta, so
+at least one is zero and its rank remains18; each other rank is at least16
+because the added polar form has rank2. The established depth-one inequality
+sum ranks<=4k therefore excludes k=12. No orbit certificate or additional
+concrete target premise is needed for this step.
+
+4. Independent raw ports give a three-variable cubic defect
+
+For the fan case, call the central gate ab. Every other gate is
+
+  (x_i+epsilon_i ab)(y_i+eta_i ab),  i=1,...,8,
+
+where a,b,x_i,y_i are the18 independent raw affine port coordinates and
+at least one fan coefficient epsilon_i or eta_i is nonzero. Every noncentral
+gate occurs in the q readout. Expanding and using (ab)^2=ab gives the global
+prefix output, up to its free affine correction, as
+
+  C = Q0 + ab*c,             Q0=sum_i x_i*y_i,
+  c = constant + sum_i (epsilon_i y_i + eta_i x_i).
+
+The linear part of c is nonzero and independent of a,b. Since C agrees with
+the quadratic q on Omega, C+q=p*h for some affine h. To see the degree claim,
+use affine coordinates in which p is the product of two coordinate bits;
+a degree-three polynomial vanishing whenever either bit is zero is divisible
+by their product, with affine quotient.
+
+Comparing cubic parts gives a nonzero equality
+
+  a wedge b wedge c = s wedge t wedge h.
+
+Thus P=span(s_linear,t_linear) is a two-plane in span(a,b,c).
+
+5. A central-gate slice exists by dimension alone
+
+The two-plane P lies in the three-space span(a,b,c). It therefore intersects
+the central operand plane span(a,b) in a nonzero direction ell. This uses
+only dimensions2+2>3; no isotropy or additional rank-preservation argument
+is needed at this stage.
+
+For every nonzero normal ell in P, one affine hyperplane ell=constant is
+contained in Omega. If ell is one original promise operand normal, take its
+zero hyperplane; if it is their sum, use the corresponding sum-value-one
+hyperplane. This remains true with arbitrary affine offsets.
+
+On this chosen ell hyperplane, ab becomes affine: fixing a, b, or a+b always
+has that effect over F2. The central gate is consequently free, and all eight
+other prefix gates become products of affine forms.
+
+This slicing argument applies to any independent-port, single-source fan
+whose output has a quadratic completion on the promise, including rank-drop
+promises whenever another argument supplies that fan normal form. In the
+present theorem, rank preservation was needed in Sections1--2 to obtain the
+fan classification and independent ports, not for this plane intersection.
+
+6. The restricted suffix is impossible
+
+We now have a full17-dimensional affine cube, an eight-gate quadratic prefix
+computing q, and an arbitrary three-gate suffix computing g. Restriction of
+any nonsingular18-dimensional alternating form to a hyperplane has rank16,
+so q,g,q+g all have rank16 on this cube.
+
+Exact scalar quadratic-oracle extraction converts the three-gate suffix into
+at most three affine products. Therefore both restricted targets have a
+depth-one circuit with at most11 gates. The usual two-output depth-one polar
+rank inequality gives
+
+  48 = rank(q)+rank(g)+rank(q+g) <= 4*11 =44,
+
+a contradiction. This proves the fan branch for any nonsingular pencil under
+the stated rank-preserving hypothesis. Together with the general coherent-completion rank obstruction in the
+depth-one branch, it closes all rank-preserving first-nine cases for every
+nonsingular18-dimensional pencil.
+
+Remaining scope
+
+This does not settle rank-dropping first-nine promise planes or first-target
+positions ten and eleven. It also does not promote the written scalar oracle
+extraction and rank arguments to Lean automatically. Those bridges remain
+explicit formalization tasks.

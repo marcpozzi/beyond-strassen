@@ -1,0 +1,4 @@
+gates=3 variables=6 pairs_checked=140448 min_peak_product=4096 proposed_min=4096 output_masks=1,6 gates=(1,2,0,0)(4,8,0,0)(16,32,0,0)
+max_entropy_sum=12 proposed_max=12 output_masks=1,6 gates=(1,2,0,0)(4,8,0,0)(16,32,0,0)
+gates=4 variables=8 pairs_checked=843360 min_peak_product=65536 proposed_min=65536 output_masks=1,14 gates=(1,2,0,0)(4,8,0,0)(16,32,0,0)(64,128,0,0)
+max_entropy_sum=16 proposed_max=16 output_masks=1,14 gates=(1,2,0,0)(4,8,0,0)(16,32,0,0)(64,128,0,0)

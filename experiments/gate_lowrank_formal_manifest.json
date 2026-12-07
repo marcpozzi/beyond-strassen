@@ -1,0 +1,18 @@
+{
+  "new_modules": [
+    "FirstTargetQuotient",
+    "FirstTargetQuotientTargets"
+  ],
+  "freshly_compiled_and_kernel_replayed": true,
+  "actual_target_quadratic_bridge": true,
+  "affine_section_and_constant_completion": true,
+  "raw_rank_geometric_section_existence_formalized": false,
+  "first_target_case_exclusion_proved": false,
+  "unconditional_matrix_lower18_proved": false,
+  "files": {
+    "lean/FirstTargetQuotient.lean": "c6c3d8fb6f739225a43e9884011bd23f5fab9e2cc54d8e20545a0375d8e30b0a",
+    "lean/FirstTargetQuotientTargets.lean": "c2ee7e0a6f9d97b4a08febc5258bf5731629028a0f401175cecb8f44b2528b16",
+    "experiments/gate_lowrank_formal_lean.txt": "500b47a922ab23f9064f9444f42498bfca3299a6dcb07bb46713eea352b1f8c3",
+    "experiments/gate_lowrank_formal_check.py": "8e73e6b786dd508127040eb7e15ea43a38df90bdd42bf2cb7e6fea1189e28012"
+  }
+}

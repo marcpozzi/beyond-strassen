@@ -1,0 +1,25 @@
+{
+  "scope": "Compatible-completion rank inequality for k<=4 on at most6 inputs",
+  "inequality": "min_e_d (rank(f+e*p)+rank(g+d*p)+rank(f+g+(e xor d)*p)) <= 4*k",
+  "finite_pencil_reduction": {
+    "alternating_second_matrices": 32768,
+    "nonsingular_pencils": 5760,
+    "irreducible_cubic_counts": [
+      2880,
+      2880
+    ],
+    "normal_planes_per_pencil": 651,
+    "zero_drop_planes_per_pencil": 63,
+    "zero_drop_planes": 362880,
+    "checked_bilinear_transports": 362880
+  },
+  "oracle_receipt_sha256": "b7f7878acbd5ef1935f8dcb3428597c4213f570b3daf9a4bef119b42057e9643",
+  "lean_formalized": false,
+  "arbitrary_input_four_gate_bound_proved": false,
+  "twelve_gate_bound_proved": false,
+  "source_sha256": {
+    "experiments/compatible_stress_six_pencil.cpp": "c4b14953b02862cf03bcbe75cd3a1d3e828fb88cde75eb3032e2fdaf6a40859e",
+    "experiments/compatible_stress_six_check.py": "20a0a3dffeec2d095fb418194739545361f1d0cd9cea177dd6a06544fcf0085a",
+    "experiments/compatible_stress_six_findings.txt": "4f09a2d4479db488628245715feef3531f72682837deca2d363cab8d46bd6cbb"
+  }
+}

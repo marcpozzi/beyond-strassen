@@ -1,0 +1,55 @@
+{
+  "scope": "quadratic pairs on six inputs with one zero-product promise and at most three unrestricted gates",
+  "proves_promise13": false,
+  "lean_proof": false,
+  "first_gate_orbit_sizes": [
+    30,
+    15,
+    560
+  ],
+  "results": [
+    {
+      "found": false,
+      "orbit": 0,
+      "second_classes": 1982,
+      "nonquadratic_second_classes": 1442,
+      "linear_systems": 505410,
+      "right_hand_sides": 1010820,
+      "solutions": 18779904,
+      "nontrivial_quadratic_returns": 17394480
+    },
+    {
+      "found": false,
+      "orbit": 1,
+      "second_classes": 1982,
+      "nonquadratic_second_classes": 1442,
+      "linear_systems": 505410,
+      "right_hand_sides": 1010820,
+      "solutions": 18779904,
+      "nontrivial_quadratic_returns": 17394480
+    },
+    {
+      "found": false,
+      "orbit": 2,
+      "second_classes": 2251,
+      "nonquadratic_second_classes": 1692,
+      "linear_systems": 574005,
+      "right_hand_sides": 1148010,
+      "solutions": 17239296,
+      "nontrivial_quadratic_returns": 15844776
+    }
+  ],
+  "positive_control": {
+    "assignments": 48,
+    "completion_ranks": [
+      4,
+      6
+    ],
+    "gate_count": 3,
+    "scope": "nonlinear cancellation at equality, not a counterexample"
+  },
+  "source_sha256": {
+    "experiments/pair_promise13_structure_small_counterexample.cpp": "69e4895645924fdc4107096b6e4bc12f863bad5aba19edd8bf27a59f9abdcc93",
+    "experiments/pair_promise13_structure_small_check.py": "2ae1dfc6c10ee423b545e7919c7bfddd4d244197d8daa25ec29ba0b58b1462b4"
+  }
+}

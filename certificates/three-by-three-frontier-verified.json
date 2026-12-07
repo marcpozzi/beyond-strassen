@@ -1,0 +1,13 @@
+{
+  "verified_lower_bound": 17,
+  "nodes": 140,
+  "edges": 1381,
+  "certificate_sha256": "109337bfdd24c73a2d905ef732c1adb96dacc4af6b8822354e2b0d19f84df5d7",
+  "model": "unrestricted Boolean XOR-AND",
+  "lean_formalized": false,
+  "terminal_hyperplanes": {
+    "annihilator_rank_1_lower_17": 49,
+    "annihilator_rank_2_lower_17": 294,
+    "annihilator_rank_3_lower_16": 168
+  }
+}

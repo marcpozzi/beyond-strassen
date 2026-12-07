@@ -1,0 +1,14 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Fresh module builds, followed by a kernel replay of each module.
+'PrivateVariables.eliminate_private' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.firstGateRestriction' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.lastCut' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.decode' does not depend on any axioms
+'BeyondStrassen.Matrix.strassen_correct' does not depend on any axioms
+'BeyondStrassen.Matrix.normalize_spec' does not depend on any axioms
+'BeyondStrassen.Matrix.transport_product' depends on axioms: [propext]
+'BeyondStrassen.HardPair.lower' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.MatrixLower.unrestricted_lower' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.MatrixExact.exact_multiplicative_complexity' depends on axioms: [propext, Quot.sound]
+'HyperplaneWitnesses.verified' depends on axioms: [propext]
+All seven project modules passed. Seconds: 30.29

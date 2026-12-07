@@ -1,0 +1,38 @@
+{
+  "status": "SAT",
+  "scope": "zero-cell ideal relaxation only, not an XOR/AND circuit",
+  "bad_points": 42,
+  "primary_variables": 48,
+  "variables": 1101,
+  "clauses": 4099,
+  "products": [
+    [
+      3,
+      27
+    ],
+    [
+      3,
+      24
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "common_zeros": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    40,
+    48,
+    56
+  ],
+  "independently_checked_assignments": 64,
+  "source_sha256": "4498b6a0161047f658186e1b2d49559efb1471c60d91cf9a85b1d951e9b6de75"
+}

@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-05",
+  "new_modules": [
+    "PrivateVariablesAffineSpan",
+    "ZeroProductCompletion",
+    "pair_promise13_restriction_rebase",
+    "PairPromiseSingleHiddenIdentity",
+    "PairPromisePublicLower10"
+  ],
+  "new_modules_clean_compiled_and_kernel_replayed": true,
+  "previous_module_sources_unchanged": 32,
+  "unrestricted_A_only_representative_pair_lower": 10,
+  "unrestricted_A_only_representative_scalar_lower": 9,
+  "exact_promise_extension_semantics_lean_checked": true,
+  "affine_operand_rebasing_lean_checked": true,
+  "single_hidden_gate_identities_lean_checked": true,
+  "single_hidden_normal_form_fully_lean_formalized": false,
+  "nine_orbit_classification_fully_lean_formalized": false,
+  "universal_unrestricted_promise13_proved": false,
+  "unrestricted_pair_lower14_proved": false,
+  "unconditional_matrix_lower18_proved": false,
+  "full_matrix_bounds": [
+    17,
+    21
+  ],
+  "remaining_premise": "BeyondStrassen.ThreeByThreeLower.PairZeroProductLower13",
+  "files": {
+    "lean/PrivateVariablesAffineSpan.lean": "286a851e42c80ae1aed0481580bf7c739e6e648b3b4f6e020e6e5a340931d5a1",
+    "lean/ZeroProductCompletion.lean": "84fb63309d4b7c099431973a563d9ea6e2fdb1ca3a892bbc546b2bdd8352c79e",
+    "lean/pair_promise13_restriction_rebase.lean": "c243fc063fc769413776f07e480cc2396a25deb9984009e2887f5c0022809097",
+    "lean/PairPromiseSingleHiddenIdentity.lean": "a314ec8ffeced40043f98c54c122d0ec9a69f914570612d6b6dd8be3b48a8835",
+    "lean/PairPromisePublicLower10.lean": "84fd25213e8c6c641cd9013fc5d05208cbe63571db266cc70c55860dfe4edc47",
+    "certificates/pair-promise13-lean-replay.txt": "a4e65126ff07c8caf152099fb35df5ca38a80dfc66c6809f60717cc68a715aa3",
+    "experiments/pair_promise13_lean_check.py": "22ea1c119861fe92c3ccb9193319dc5a99ba4ee6e62ddddd263edee79033825a",
+    "experiments/pair_promise13_restriction_findings.md": "bc57ee04745fac9dd84640833611ff4108e0be97d5e1830f6e4381678537698a",
+    "experiments/pair_promise13_countermodel_normalform.txt": "93b9621812f30ce089ad27e73c3ddd88653822882a128bb8756179bf624fddec",
+    "certificates/pair-promise13-restriction-orbits.json": "ed7918994041e1425c83ebb878229a8f63b6e21ecceb3a369164af82275178f4",
+    "certificates/pair-promise13-restriction-suffix.json": "b94622d54ada5ae064de5eb20558f0d685ac27b4871103d8f285fe5fa1031c97",
+    "experiments/pair_promise13_structure_small_results.json": "720605d94a415dcdaca5c8ff01df54fe2b750fd69787c3d90677665214242139",
+    "experiments/pair_promise13_structure_ideal_sat_results.json": "e8260b8eff0273af8d015f17b2ad25a9cbdbb5c12173ea0c1b2e384f7bb6a003"
+  }
+}

@@ -1,0 +1,150 @@
+The omitted-output case for a rank-drop, raw-rank18 nine-gate prefix
+
+Status: written proof, not yet an end-to-end Lean theorem. Combined with
+first_target9_star_suffix.txt, this excludes first-target-at-nine candidates
+of raw rank18 on a rank-drop promise. Raw ranks16/17 remain separate.
+
+Use the structural classification in first_target9_fourier.txt. The scalar
+decoder omits exactly one gate w. Every earlier gate is a raw affine
+product. Every later feedback gate has its two rows dependent and a
+common nonzero feedback vector e_w or e_w+e_p. There are at most two
+parent labels p, where p=-1 denotes e_w alone.
+
+Throughout, Qrest sums the raw products of unaffected gates. Free affine
+output corrections are absorbed into the quadratic target. All named raw
+coordinates and source-pair factors are independent. A nonempty family
+of leaves has a nonconstant affine sum z of its feedback linear forms,
+independent of the source/center raw pairs.
+
+Two elementary facts will be used repeatedly:
+
+* A quadratic vanishing on an independent affine-product promise p=0 is
+  either0 or p.
+* The linear-factor space of z*(ab+cd) is span(z); that of
+  a*z*(cd+ef) is span(a,z). Indeed the alternating2-form ab+cd has rank4,
+  so wedging it with any nonzero1-form in its four-dimensional support
+  is injective. Additional directions cannot cancel these components.
+
+A polynomial vanishing on the two promise hyperplanes has both independent
+promise normals as factors of its highest homogeneous part. Thus a cubic
+with only one linear factor cannot agree with a quadratic on such a
+promise. A quartic whose factor space has dimension two pins the promise
+normal plane exactly.
+
+1. No later feedback
+
+Only the omitted gate may be nonquadratic. The other eight gates are
+quadratic and already decode the first target. Move the omitted gate
+after those eight, preserving all dependencies. Equivalently regard it
+and the three final gates as a four-gate suffix over a quadratic prefix.
+Scalar extraction yields a depth-one12 circuit, contrary to the coherent
+rank-sum lower bound. This is the previously excluded first-at-eight case.
+
+2. One later parent label
+
+Write P for that parent's raw product, or P=0 when the label is -1.
+The omitted gate has the form W=a(b+J), after an invertible affine change
+inside its raw operand pair. All later feedback uses W+P, and the prefix
+readout is
+
+  C=Qrest+P+(W+P)z,                                         (1)
+
+with other raw source products included in Qrest when necessary.
+
+If J=0 and P is nonzero, the cubic part is z*(ab+P), with only one linear
+factor. Therefore no quadratic target can agree with it on a promise.
+This includes any parent later than w, since that forces J=0.
+
+If J=P=0, this is an ordinary forward fan with its central output omitted:
+C=Qrest+ab*z=Qrest+ab+ab*(z+1). The affine shift of z puts the first-target
+readout into the forward-fan normal form. Its available prefix family is
+still the same center and leaf products, so the suffix exclusion in
+first_target9_star_suffix.txt applies unchanged.
+
+If P=0 and J=R is a nonzero earlier raw product cd, then
+
+  C=Qrest+R+a(b+R)z.
+
+The quartic R*a*z has factor space span(c,d,a,z), so p is independent of b.
+Differentiating in b yields az+affine, forcing the promise plane to be
+span(a,z). Differentiating in both c,d yields 1+az+theta, where theta is
+the cd coefficient of the quadratic target. This must equal p. An
+independent affine product on a,z has weight1; hence theta=1 and p=az.
+On this promise C=Qrest+R. Quadratic gluing makes q=Qrest+R+delta*az,
+which is independent of b, contrary to nondegeneracy.
+
+Suppose P is nonzero and J=P. Then
+
+  C=Qrest+P+abz+P(a+1)z.
+
+The quartic support and derivative in b again force the promise plane to
+be span(a,z). Differentiating in the two factors of P gives
+1+(a+1)z+theta. Its required weight1 forces p=(a+1)z. On the promise,
+C=Qrest+P+bz. Thus
+
+  q=Qrest+P+bz+delta*(a+1)z.
+
+The a and b directions couple only through the same form z. The nonzero
+translation direction e_a+delta*e_b lies in the polar radical, a
+contradiction.
+
+The only remaining possibility is J=P+R with P,R distinct earlier raw
+products. Now
+
+  C=Qrest+P+R+abz+P(a+1)z+Raz.
+
+The top quartic (P+R)*a*z has factor space exactly span(a,z), so this is
+the promise plane. Differentiating in the factors of P and R produces,
+respectively, 1+(a+1)z+theta_P and 1+az+theta_R, both vanishing on p=0.
+Their difference is z plus a constant, which cannot vanish on the three
+allowed (a,z) cells. This is impossible.
+
+These cases exhaust a single parent: the feedback classification permits
+J=0 or a single raw source for parent -1; for parent p<w it permits only
+J=0,P,P+R; and for p>w it forces J=0.
+
+3. Two distinct later parent labels
+
+Let the labels be p<q, with p possibly -1. The omitted gate W=ab has no
+feedback. Gate q is the unique gate with label p and can be normalized to
+
+  V=c(d+W+P),
+
+where P=0 for p=-1 and otherwise P is an independent raw product. The
+other feedback gates use W+V. Therefore the first-target readout is
+
+  C=Qrest+P+Wz+V(1+z).                                      (2)
+
+If P is nonzero, the top quartic (W+P)*c*z has factor space exactly
+span(c,z), so p has that normal plane. Differentiate (2) in the two
+factors of W, and then in the two factors of P. The results after the
+quadratic target is subtracted are
+
+  z+c+cz+theta_W,       1+c+cz+theta_P.
+
+Both must vanish on the promise, but their difference is z plus a
+constant. This cannot vanish on three of the four (c,z) cells.
+
+If P=0, the top quartic W*c*z has support span(a,b,c,z), which excludes d.
+Differentiating in d gives c(1+z)+affine and pins the promise plane to
+span(c,z). The second derivative in a,b gives z+c+cz+theta. The
+weight-one condition forces theta=1 and
+
+  p=(1+c)(1+z).
+
+On this promise (2) agrees with Qrest+ab+d(1+z). Quadratic gluing yields
+
+  q=Qrest+ab+d(1+z)+delta*(1+c)(1+z).
+
+Here c,d couple to the other variables only through z. The nonzero
+translation e_c+delta*e_d belongs to its polar radical, contradicting
+nondegeneracy.
+
+4. Scope of the combined exclusion
+
+Every omitted-output pattern is either impossible for a nondegenerate
+quadratic first target, reduces to the already excluded first-at-eight
+case, or is a forward fan covered by the three-gate suffix proof.
+Together with the full-output classification, this excludes raw-rank18
+nine-gate prefixes on all rank-drop promises. It does not classify
+raw-rank16/17 prefixes, and does not settle first-target positions10/11.

@@ -1,0 +1,31 @@
+Verified unchanged source hashes for all 27 previously replayed dependencies.
+Compiled QuadraticPairUnrestricted
+'BeyondStrassen.ThreeByThreeLower.pair_unrestricted_lower10' depends on axioms: [propext, Quot.sound]
+replaying QuadraticPairUnrestricted
+Compiled QuadraticPairPromise
+'BeyondStrassen.Restriction.firstGateZeroProduct' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ThreeByThreeLower.pair_lower14_of_zeroProductLower13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.ThreeByThreeLower.three_by_three_lower18_of_zeroProductLower13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.ThreeByThreeLower.matrix_lower18_of_zeroProductLower13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying QuadraticPairPromise
+Compiled QuadraticScalarSurplusIdentity
+'BeyondStrassen.QuadraticScalarSurplusIdentity.hidden_sum_identity' does not depend on any axioms
+'BeyondStrassen.QuadraticScalarSurplusIdentity.return_identity' does not depend on any axioms
+'BeyondStrassen.QuadraticScalarSurplusIdentity.circuit_identity' does not depend on any axioms
+replaying QuadraticScalarSurplusIdentity
+Compiled PairRestrictionUpper12
+'BeyondStrassen.PairRestrictionUpper12.upper12' depends on axioms: [propext, Quot.sound]
+replaying PairRestrictionUpper12
+Compiled PairUpper14
+'BeyondStrassen.PairUpper14.model_depthOne14' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.PairUpper14.depthOne_exact14' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.PairUpper14.model_upper14' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.PairUpper14.upper14' depends on axioms: [propext, Quot.sound]
+replaying PairUpper14
+UNPROVED: the unrestricted pair inequality, pair lower14, and unconditional matrix lower18.

@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-05",
+  "new_modules": [
+    "PairInteractingFeedback",
+    "pair_interacting_suffix_normalization",
+    "PromiseOptimalNonquadratic"
+  ],
+  "new_modules_clean_compiled_and_kernel_replayed": true,
+  "previous_module_sources_unchanged": 37,
+  "arbitrary_feedback_two_gate_tail_reduction_lean_checked": true,
+  "simultaneous_replacement_circuit_claimed": false,
+  "coherent_completion_inequality_finite_checked_up_to_gates": 3,
+  "coherent_completion_inequality_lean_formalized": false,
+  "fixed_prefix_four_gate_suffix_search_status": "UNKNOWN",
+  "universal_unrestricted_promise13_proved": false,
+  "unrestricted_pair_lower14_proved": false,
+  "unconditional_matrix_lower18_proved": false,
+  "full_matrix_bounds": [
+    17,
+    21
+  ],
+  "remaining_premise": "BeyondStrassen.ThreeByThreeLower.PairZeroProductLower13",
+  "files": {
+    "lean/PairInteractingFeedback.lean": "521e1b1d2c6f747e30a180a9b01b7a712a0cb9e09adac3fe810dd907185bff1d",
+    "lean/pair_interacting_suffix_normalization.lean": "c1d82398bcec64efc78edd6f7bf7334515dadc35940aa7f7bbdcc3bb1d476b63",
+    "lean/PromiseOptimalNonquadratic.lean": "be627baf44699efce6b58e45f0b7340814a9cc3d4d47fd4ac68ac135c3c6ef7e",
+    "experiments/pair_interacting_findings.md": "e1817d3cc70fb5b1fb8a0933f250ed1fc88b5d465cd198b733793134e562a639",
+    "experiments/pair_interacting_suffix_findings.md": "da274151557949083934a96e23c4ae7feea1f7dcf12371a433e0c48b710a469e",
+    "experiments/pair_interacting_suffix_search.py": "2e866490f06b82122840198e4c80cf84e11abf8c13dff980aeb444d031af4aed",
+    "experiments/pair_interacting_suffix_algebra.py": "08e86949995a60f5faa3d2432562ef8aa0b97020a8d7f254dd9c6f80cda78979",
+    "certificates/pair-interacting-suffix-normalized.json": "a998da4aeb7fb1511a1fd4f58d2296f6fbf580fefb6cdba5b95e47419a3dd48b",
+    "certificates/pair-interacting-suffix-normalized-positive.json": "dd9a6b263662b8785766add053d9e8aadef1f1cdf918a6129b674fa7595ec97a",
+    "certificates/pair-interacting-suffix-algebra.json": "20256ae98a4e6134b9a66e26fadd99f27da1ac347f09a3585de4080583f3889c",
+    "experiments/pair_interacting_structure_check.py": "b2f94df83f07dbc25ceffe6b5ccdc43ea6a9baaab0ba8bb9a8df456985ef33d7",
+    "experiments/pair_interacting_structure_full_three_gate.cpp": "f7a3913532568abfb1b3c39f0e029b6127d86b1bb82a2feb22e5277c630112d9",
+    "experiments/pair_interacting_structure_results.json": "9194516ccd7e06d4e822d96c6b7e7c6a83606bd2bc8e7e36c22ab532dd1cd3e8",
+    "experiments/pair_interacting_structure_reduction.txt": "8d735c84ee767005d0e6e9cb3ee0a3f14c0b9797cd4e92098c0d5e1f7fb19788",
+    "experiments/pair_interacting_structure_coherent_check.py": "f5531c5f2c1f3a9567bf42ca917faae7471bb36c5304a435f925bca3119dc157",
+    "experiments/pair_interacting_structure_coherent_three_gate.cpp": "9370e8ff70ab98826cdbb091d9c0563638e563df123f70642d0239283d50424d",
+    "experiments/pair_interacting_structure_coherent_results.json": "c1eded91338dd2a7c0a2e7a0387ba7f513dd364f9c410bb1a0cfdeb91d75a665",
+    "experiments/pair_interacting_structure_coherent_reduction.txt": "acf59faa07c73b64be52170f274a70fb225f018795d073a4431df1156c91c466",
+    "certificates/pair-interacting-lean-replay.txt": "935fe6f11fc27e42b54252a0ee168fbfea42c825b7e87109413a8644e224d2b4",
+    "experiments/pair_interacting_lean_check.py": "9807f2bafe288d097a3cb4dcd184fe081b2aa9ac0adb453452aea36ae800e602",
+    "experiments/promise_optimal_nonlinear_prefix.py": "f688fe7c11e9b9b95a9d3e4c5d37faf046eba73cf1ad0f42814a033411e2d4a4",
+    "certificates/promise-optimal-nonlinear-prefix.json": "2aee4adaa54aadbff7840ec310515d15c8773b70683a2df86245c09a95226626",
+    "experiments/pair_promise13_private_oracle.cpp": "96db2a67e73a10137bfd026d72648e911f1b51084ed4903cc1864cf707949493",
+    "experiments/pair_promise13_private_oracle_check.py": "64688317b776debf84cd545a52a8abaed7b53f210f199037ae441aebcbd7a29e",
+    "certificates/pair-promise13-private-oracle.json": "c032948389e673e49eb770928828d4f4e75c656de5d03e7b5ef9c897606f3420"
+  }
+}

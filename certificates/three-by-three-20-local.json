@@ -1,0 +1,72 @@
+{
+  "quadratic_gate_dimension": 21,
+  "distinct_nonzero_readout_columns": 21,
+  "no_fixed_19_gate_completion_with_one_extra": true,
+  "three_to_two_candidate_subsets": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      3,
+      4,
+      5
+    ],
+    [
+      3,
+      6,
+      7
+    ],
+    [
+      4,
+      6,
+      8
+    ],
+    [
+      5,
+      7,
+      8
+    ],
+    [
+      9,
+      10,
+      11
+    ],
+    [
+      9,
+      12,
+      13
+    ],
+    [
+      10,
+      12,
+      14
+    ],
+    [
+      11,
+      13,
+      14
+    ],
+    [
+      15,
+      16,
+      17
+    ],
+    [
+      15,
+      18,
+      19
+    ],
+    [
+      16,
+      18,
+      20
+    ],
+    [
+      17,
+      19,
+      20
+    ]
+  ]
+}

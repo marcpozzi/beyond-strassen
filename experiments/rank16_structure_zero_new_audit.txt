@@ -1,0 +1,4 @@
+circuits=8519680 nonsingular_quadratic_outputs=27280 all_ones=7120 one_hole=20160
+all_ones_source_counts=1072,4356,1416,276,
+checked_decoder_leaves=378160 dispensable_outputs=16128
+PASS: Q/C/H, source classification, every constructed target full-XOR and decoder leaf span.

@@ -1,0 +1,126 @@
+All 61 prior pinned Lean sources are unchanged.
+Fresh compilation directory: /private/tmp/rank16-progress-replay-fkksondd
+Unchanged other dependencies: existing checked /private/tmp/bs17-build cache.
+Compile Restriction: 0
+'BeyondStrassen.Restriction.firstGateRestriction' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.lastCut' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.decode' does not depend on any axioms
+Independent kernel replay Restriction: 0
+replaying Restriction
+Compile BooleanPolynomialNormalize: 0
+'BeyondStrassen.BooleanPolynomialNormalize.xor_cancel_left' does not depend on any axioms
+Independent kernel replay BooleanPolynomialNormalize: 0
+replaying BooleanPolynomialNormalize
+Compile FirstTargetGlobalReverseMass: 0
+'BeyondStrassen.FirstTargetGlobalReverseMass.mass_le' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetGlobalReverseMass.mass_eq_max_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Independent kernel replay FirstTargetGlobalReverseMass: 0
+replaying FirstTargetGlobalReverseMass
+Compile CompatibleGlobalDualNorm: 0
+'BeyondStrassen.CompatibleGlobalDualNorm.add_wire_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.CompatibleGlobalDualNorm.program_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.CompatibleGlobalDualNorm.correlation_gate' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleGlobalDualNorm.correlation_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Independent kernel replay CompatibleGlobalDualNorm: 0
+replaying CompatibleGlobalDualNorm
+Compile FirstTargetReverseSemantics: 0
+'BeyondStrassen.FirstTargetReverseSemantics.eval_add' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetReverseSemantics.program_has_realization' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetReverseSemantics.realization_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetReverseSemantics.saturation_no_feedback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetReverseSemantics.program_saturation_no_feedback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetReverseSemantics.program_saturation_preserves_decoders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Independent kernel replay FirstTargetReverseSemantics: 0
+replaying FirstTargetReverseSemantics
+Compile FirstTargetDependentExtras: 0
+'BeyondStrassen.FirstTargetDependentExtras.dependent_extra_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetDependentExtras.dependent_extra_suffix_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetDependentExtras.switched_decoder_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Independent kernel replay FirstTargetDependentExtras: 0
+replaying FirstTargetDependentExtras
+Compile FirstTargetFixedPrefixSharp: 0
+'BeyondStrassen.FirstTargetFixedPrefixSharp.kernel_pair_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetFixedPrefixSharp.free_weighted_bound_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Independent kernel replay FirstTargetFixedPrefixSharp: 0
+replaying FirstTargetFixedPrefixSharp
+Compile FirstTargetFixedNonlinear: 0
+'BeyondStrassen.FirstTargetFixedNonlinear.suffix_lower_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.FirstTargetFixedNonlinear.optimal_five_suffix_no_feedback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetFixedNonlinear.original_dependent_suffix_lower_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetFixedNonlinear.original_switched_suffix_lower_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetFixedNonlinear.three_gate_replacement_identity' does not depend on any axioms
+Independent kernel replay FirstTargetFixedNonlinear: 0
+replaying FirstTargetFixedNonlinear
+Compile Rank16ActiveTrees: 0
+'BeyondStrassen.Rank16ActiveTrees.core1_program' does not depend on any axioms
+'BeyondStrassen.Rank16ActiveTrees.core2_program' does not depend on any axioms
+'BeyondStrassen.Rank16ActiveTrees.core1_shallow_preserves_decoders' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Rank16ActiveTrees.core1_deep_preserves_decoders' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Rank16ActiveTrees.core2_shallow_preserves_decoders' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Rank16ActiveTrees.core2_deep_preserves_decoders' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Rank16ActiveTrees.core1_output_identity' depends on axioms: [Quot.sound]
+'BeyondStrassen.Rank16ActiveTrees.core2_output_identity' depends on axioms: [Quot.sound]
+'BeyondStrassen.Rank16ActiveTrees.core1_deep_output_identity' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Rank16ActiveTrees.core2_deep_output_identity' depends on axioms: [propext, Quot.sound]
+Independent kernel replay Rank16ActiveTrees: 0
+replaying Rank16ActiveTrees
+Compile Rank16NestedOracle: 0
+'BeyondStrassen.Rank16NestedOracle.nested_decoder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.Rank16NestedOracle.original_nested_suffix_lower_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Independent kernel replay Rank16NestedOracle: 0
+replaying Rank16NestedOracle
+Compile Rank16FixedCores: 0
+'BeyondStrassen.Rank16FixedCores.core1_family' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Rank16FixedCores.core2_family' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Rank16FixedCores.fixedCore1_with_padding' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Rank16FixedCores.fixedCore2_with_padding' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Rank16FixedCores.original_core1_suffix_lower_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.Rank16FixedCores.original_core2_suffix_lower_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Independent kernel replay Rank16FixedCores: 0
+replaying Rank16FixedCores
+Compile LateTargetsTwoSources: 0
+'BeyondStrassen.LateTargetsTwoSources.leaf_expansion' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.LateTargetsTwoSources.every_decoder_expands' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.LateTargetsTwoSources.source_affine_on_normal_fiber' depends on axioms: [propext, Quot.sound]
+Independent kernel replay LateTargetsTwoSources: 0
+replaying LateTargetsTwoSources
+Compile SmallQuadraticProduct: 0
+'BeyondStrassen.SmallQuadraticProduct.factorization' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.SmallQuadraticProduct.one_product_mod_affine' depends on axioms: [propext, Quot.sound]
+Independent kernel replay SmallQuadraticProduct: 0
+replaying SmallQuadraticProduct
+Actual fixed-core q174 suffix lower bounds are kernel checked.
+General one-zero classification and independent-source exclusion are written proofs.
+OPEN: general two-one pattern, gates ten/eleven, matrix lower eighteen.

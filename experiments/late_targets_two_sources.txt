@@ -1,0 +1,171 @@
+Two quadratic feedback sources: a new twelve-gate exclusion
+
+STATUS. This is a written mathematical proof, not a new Lean endpoint.
+It excludes the entire two-source depth-two class described below. It also
+excludes larger classes with an unrestricted suffix. It does not classify
+all remaining circuits at first-target positions nine, ten, or eleven.
+
+SETUP. On V=F2^18 let f,g,f+g have nonsingular alternating polars, all of
+rank18. Let Omega={p=s*t=0}, with s,t affine and independent homogeneous
+parts. XOR, constants, and affine input functions are free.
+
+Consider a prefix with two distinguished paid wires
+
+    u=a*b,                  v=c*d,
+
+whose operands are raw affine input functions. Every other prefix gate has
+operands that are affine combinations of raw inputs, u, and v only. The two
+sources do not depend on each other. A leaf can precede either source when
+its corresponding feedback coefficient is zero. A later unrestricted suffix
+is allowed where explicitly stated below.
+
+For the main argument assume u,v are nonaffine. Their homogeneous operand
+planes are A=span(a,b) and B=span(c,d), both dimension2. Let C=A+B and let
+P be the homogeneous promise plane span(s,t).
+
+1. A codimension-two slice which frees both sources is fatal
+
+Suppose an affine subspace H of codimension at most two is contained in
+Omega and both u|H and v|H are affine. Delete both source gates. Every other
+prefix gate is now a product of raw affine functions on H, and every
+original prefix signal is preserved. If the first target is available
+after the prefix, scalar quadratic-oracle extraction converts ANY remaining
+suffix for the second target to the same number of raw-affine products.
+
+Thus a total circuit with at most twelve gates would yield a depth-one
+pair on H with at most ten products. Each of the three original rank18
+polars restricts to rank at least14, since codimension two can lose at most
+four ranks. The depth-one rank sum bound would give
+
+    42 <= rank(f|H)+rank(g|H)+rank((f+g)|H) <= 4*10=40.
+
+This contradiction allows fully nonlinear interactions in the suffix.
+
+2. Intersecting source planes are excluded without a degree condition
+
+If A intersects B nontrivially, choose a nonzero normal ell in that
+intersection. Fix an affine level of ell. Both source products become
+affine: fixing one nonzero direction in an operand plane fixes one operand
+or the XOR of the two operands. Choose a promise operand whose homogeneous
+normal is independent of ell, and impose that operand equal to zero.
+Such an operand exists because P has dimension two. The resulting nonempty
+codimension-two affine space H is contained in Omega and frees both sources.
+Section1 excludes the prefix followed by any suffix fitting the total
+twelve-gate budget.
+
+If one source is already affine, it is free without a restriction. Fix one
+operand of the other source and one independent promise operand to zero;
+the same argument applies. If both are affine, the entire prefix is already
+quadratic and the existing quadratic-prefix exclusion applies.
+
+3. Disjoint source planes: exact output shape
+
+Now suppose A intersects B trivially, so dim C=4. Each leaf expands as
+
+ (x+alpha*u+beta*v)(y+gamma*u+delta*v)
+   = x*y
+     +u*(alpha*y+gamma*x+alpha*gamma)
+     +v*(beta*y+delta*x+beta*delta)
+     +(alpha*delta+beta*gamma)*u*v.
+
+This is an exact Boolean identity, using u^2=u and v^2=v. Consequently
+every free prefix decoder has form
+
+    F=Q+u*L+v*M+epsilon*u*v,                         (3.1)
+
+where Q is quadratic, L,M are affine, and epsilon is one bit. In particular
+the full-domain first-target readout has degree at most four.
+
+4. A nonquadratic promised readout forces P to meet C
+
+Suppose (3.1) agrees with the quadratic first target f on Omega and is not
+quadratic on the full cube. As a Boolean polynomial, F+f vanishes whenever
+s=0 or t=0. In affine coordinates s,t, its squarefree ANF is therefore
+divisible by s*t. The quotient has degree at most two, and degree at most
+one if F has degree at most three.
+
+If epsilon=1, the homogeneous quartic part is the nonzero decomposable
+four-form
+
+    a wedge b wedge c wedge d.
+
+Its divisibility by the two promise normals implies P is contained in C.
+Indeed each promise normal wedges to zero with this decomposable form,
+whose annihilator is exactly its four-dimensional support C.
+
+If epsilon=0, the nonzero cubic part is
+
+    T=a wedge b wedge L + c wedge d wedge M.
+
+Divisibility by p makes T a decomposable three-form with support D of
+dimension three, containing P. Independently, T lies in Lambda^2 C wedge V:
+every summand contains at least two factors from C. For a decomposable
+three-form with support D, this implies dim(D intersection C)>=2. To verify
+this elementary filtration fact, extend a basis of D intersection C to
+bases of D and C; the component with exactly dim(D intersection C) factors
+in C is nonzero. Membership in Lambda^2 C wedge V requires at least two.
+Since P is a two-plane in D, P intersects C nontrivially.
+
+Thus every nonquadratic first readout in this two-source prefix has
+
+    P intersection C != {0}.                       (4.1)
+
+5. The intersection supplies the required slice
+
+Choose nonzero ell in P intersection C and write uniquely ell=ell_A+ell_B,
+where ell_A belongs to A and ell_B belongs to B. Every nonzero promise
+normal has an affine hyperplane wholly contained in Omega: use s=0, t=0,
+or s+t=1, with the appropriate affine constants.
+
+If both ell_A and ell_B are nonzero, impose one affine level of each so
+that their sum equals the promised level of ell. Their normals are
+independent. On this codimension-two affine space both products u,v become
+affine, and the space is contained in Omega. If one component is zero,
+fix the other to the promised level and impose any nonzero direction of
+the remaining source plane. The same conclusions hold.
+
+Section1 therefore excludes ANY two-source prefix with a nonquadratic
+full-domain first readout, followed by an arbitrary suffix within a total
+of twelve gates. This applies to first-target positions ten and eleven
+as well as nine. It is particularly relevant when the prefix raw rank is
+eighteen; deficient raw rank already forces a quadratic scalar completion.
+
+6. Entire two-source circuits: the quadratic-output alternative also fails
+
+Suppose the entire at-most-twelve-gate circuit has this two-source shape.
+If either complete output is nonquadratic, Sections4--5 apply. Otherwise
+both complete outputs are quadratic on the full cube.
+
+For either such output, epsilon in (3.1) must be zero, because the quartic
+four-form is nonzero. Vanishing of its cubic part then forces L's
+homogeneous part to lie in A, and M's homogeneous part to lie in B.
+In coordinates a,b,c,d, the mixed cubic coefficients are separately the
+four independent monomials abc,abd,acd,bcd; coefficients outside C are
+separately independent as well. Thus no cancellation between the two
+source terms can avoid these conditions. Consequently u*L is a constant
+multiple of u, and v*M a constant multiple of v.
+
+Replace u and v by zero INSIDE all leaves, keep the two raw source gates,
+and adjust their two output readout coefficients. This preserves both
+complete outputs with the same number of raw-affine products. Internal
+signals need not be preserved because there is no further suffix.
+
+The resulting two quadratic outputs agree with f,g on Omega, hence are
+f+eta*p and g+theta*p for constant bits eta,theta. Their sum completes
+f+g with bit eta+theta. At least one completion bit is zero; its rank is18,
+and each other completed rank is at least16. Thus their coherent rank sum
+is at least50, exceeding the maximum48 for twelve depth-one products.
+
+CONCLUSIONS.
+
+* No complete twelve-gate circuit whose paid feedback comes only from two
+  raw-affine source products computes the promised pair.
+* A two-source prefix with intersecting source planes is impossible even
+  with an arbitrary suffix within twelve total gates.
+* A two-source prefix with a nonquadratic full-domain first readout is
+  likewise impossible with an arbitrary suffix.
+
+This does not cover source gates depending on each other, feedback through
+three or more independent source products, or a quadratic first readout
+followed by a suffix outside the two-source shape. No unrestricted pair14
+or matrix18 theorem follows from this class exclusion alone.

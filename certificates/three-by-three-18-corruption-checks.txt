@@ -1,0 +1,4 @@
+Root audit: all three deliberate corruptions were rejected.
+inflated bound
+missing cut branch
+invalid symmetry operation

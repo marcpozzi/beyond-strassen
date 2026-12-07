@@ -1,0 +1,59 @@
+Independent audit of adjacent terminal one-new gates
+
+The complete written note rank16_structure_adjacent_two_one.txt was
+reviewed independently. No mathematical gap remains identified in its
+adjacent two-one exclusion. This is not Lean verification and does not
+address the nonadjacent two-one pattern.
+
+For lambda=1, the change c<-L preserves the old coordinates and changes
+U only by an old affine term. The expansion
+  q=q_old+eUW+cd+cP, P=A+(e+1)W+UW
+is exact. Quadraticity makes P affine, and hyperbolic splitting makes
+q_old+eUW nonsingular on the old variables. For e=1 it differs from the
+available old decoder q_old+A only by affine P. Optimal scalar rigidity
+therefore applies in both e cases. The P identity then places UW in the
+old affine/paid span. On c=0 and c=1 every signal is retained, and the
+scalar is the full XOR of the old optimal products modulo affine.
+The alpha=0 reordering into the one-zero pattern is also valid.
+
+For lambda=0, the derivative argument forcing alpha=0, e=1 and independent
+raw-affine W,L is valid. Independently re-derived C2/H2 imply the stated
+common-helper or exceptional-source forms. The all-present symplectic
+pairing equals one, giving pairwise parallel helper coefficient vectors.
+The exceptional-source annihilator follows by exact Boolean coefficient
+comparison, including the dispensable-source alternative.
+
+All decoder-specific reference identities were checked. In the shared
+(1,1) case, unequal terminal coefficients absorb both terminal products
+into the two late groups after the selector query. Equal coefficients use
+cW+dL=(c+d)W+dK, one group compression, and the extra product (c+d)W.
+The target remains the XOR of ALL references modulo affine. Constant
+selector queries use the stated shallower natural reference list. The
+symplectic or hole-vector arguments establish independence of the two
+queries in every nonconstant case.
+
+The separate C++ audit was written without importing the structure
+agent's checker. It enumerates all two-old-block normalized charts and
+all independent affine choices of W,L, all old paid coefficients U,A,
+and all old scalar readouts. It independently checks quadraticity and
+polar rank from truth tables before applying the classification.
+
+Results:
+  215,040 candidate scalar readouts;
+  6,144 nonsingular quadratic cases;
+  2,496 all-present cases and 3,648 one-hole cases;
+  1,920 dispensable-source cases;
+  146,304 decoder/leaf checks passed.
+
+Each leaf check verifies its exact codimension, the padded 9/8/6 reference
+budget, q equal to the XOR of all references modulo affine, and the actual
+decoder's membership in their affine span. The successful-case counts
+agree exactly with the independently authored structure-agent audit.
+
+Reproduce from repository root:
+  clang++ -std=c++17 -O3 experiments/rank16_decoders_adjacent_audit.cpp -o /private/tmp/rank16-decoder-adjacent-audit
+  /private/tmp/rank16-decoder-adjacent-audit
+
+This finite audit supports the written argument; it is not a proof of
+all seven-old-block cases. No formal or previously pinned Lean source
+was changed during this audit.

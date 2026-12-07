@@ -1,0 +1,1031 @@
+{
+  "scope": "All recorded orbit representatives and all first pencil targets with rank-drop completion. Exact quotient algebra only; no gate-eleven exclusion.",
+  "cases": [
+    {
+      "promise_orbit": 2,
+      "normal_pair": [
+        1,
+        512
+      ],
+      "first_target": 174,
+      "other_target": 213,
+      "K": [
+        73,
+        2560
+      ],
+      "other_completion": 0,
+      "last_product_normals": [
+        2048,
+        64
+      ],
+      "quotient_basis": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        128,
+        256,
+        512,
+        1024,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536,
+        131072
+      ],
+      "first_polar": [
+        768,
+        6144,
+        49152,
+        256,
+        5120,
+        40960,
+        2048,
+        16384,
+        9,
+        1,
+        16,
+        66,
+        18,
+        32,
+        132,
+        36
+      ],
+      "other_polar": [
+        256,
+        5120,
+        40960,
+        512,
+        2048,
+        16384,
+        3072,
+        24576,
+        1,
+        8,
+        66,
+        80,
+        2,
+        132,
+        160,
+        4
+      ],
+      "rank_profile": [
+        16,
+        16,
+        16
+      ],
+      "operator_minpoly_bits": 49,
+      "local_minpoly_bits": 7,
+      "F8_and_local_invariant_dimensions": [
+        12,
+        4
+      ]
+    },
+    {
+      "promise_orbit": 3,
+      "normal_pair": [
+        1,
+        1024
+      ],
+      "first_target": 123,
+      "other_target": 174,
+      "K": [
+        65,
+        3072
+      ],
+      "other_completion": 0,
+      "last_product_normals": [
+        2048,
+        72
+      ],
+      "quotient_basis": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        128,
+        256,
+        512,
+        1024,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536,
+        131072
+      ],
+      "first_polar": [
+        256,
+        3072,
+        24576,
+        768,
+        7168,
+        57344,
+        1024,
+        8192,
+        9,
+        8,
+        82,
+        18,
+        16,
+        164,
+        36,
+        32
+      ],
+      "other_polar": [
+        512,
+        6144,
+        49152,
+        256,
+        5120,
+        40960,
+        2048,
+        16384,
+        8,
+        1,
+        16,
+        66,
+        18,
+        32,
+        132,
+        36
+      ],
+      "rank_profile": [
+        16,
+        16,
+        16
+      ],
+      "operator_minpoly_bits": 49,
+      "local_minpoly_bits": 7,
+      "F8_and_local_invariant_dimensions": [
+        12,
+        4
+      ]
+    },
+    {
+      "promise_orbit": 4,
+      "normal_pair": [
+        1,
+        1536
+      ],
+      "first_target": 123,
+      "other_target": 174,
+      "K": [
+        1,
+        3072
+      ],
+      "other_completion": 1,
+      "last_product_normals": [
+        2560,
+        73
+      ],
+      "quotient_basis": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536,
+        131072
+      ],
+      "first_polar": [
+        3072,
+        24576,
+        768,
+        7168,
+        57344,
+        256,
+        1024,
+        8192,
+        36,
+        4,
+        73,
+        9,
+        8,
+        146,
+        18,
+        16
+      ],
+      "other_polar": [
+        6144,
+        49152,
+        0,
+        5120,
+        40960,
+        768,
+        2048,
+        16384,
+        32,
+        32,
+        8,
+        65,
+        9,
+        16,
+        130,
+        18
+      ],
+      "rank_profile": [
+        16,
+        14,
+        16
+      ],
+      "operator_minpoly_bits": 44,
+      "local_minpoly_bits": 4,
+      "F8_and_local_invariant_dimensions": [
+        12,
+        4
+      ]
+    },
+    {
+      "promise_orbit": 4,
+      "normal_pair": [
+        1,
+        1536
+      ],
+      "first_target": 174,
+      "other_target": 213,
+      "K": [
+        9,
+        2560
+      ],
+      "other_completion": 1,
+      "last_product_normals": [
+        2048,
+        65
+      ],
+      "quotient_basis": [
+        1,
+        2,
+        4,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536,
+        131072
+      ],
+      "first_polar": [
+        256,
+        6144,
+        49152,
+        5120,
+        40960,
+        512,
+        2048,
+        16384,
+        1,
+        32,
+        8,
+        66,
+        10,
+        16,
+        132,
+        20
+      ],
+      "other_polar": [
+        512,
+        5120,
+        40960,
+        2048,
+        16384,
+        768,
+        3072,
+        24576,
+        32,
+        33,
+        66,
+        72,
+        2,
+        132,
+        144,
+        4
+      ],
+      "rank_profile": [
+        16,
+        16,
+        16
+      ],
+      "operator_minpoly_bits": 49,
+      "local_minpoly_bits": 7,
+      "F8_and_local_invariant_dimensions": [
+        12,
+        4
+      ]
+    },
+    {
+      "promise_orbit": 5,
+      "normal_pair": [
+        278,
+        98304
+      ],
+      "first_target": 123,
+      "other_target": 174,
+      "K": [
+        4,
+        172032
+      ],
+      "other_completion": 0,
+      "last_product_normals": [
+        196608,
+        134
+      ],
+      "quotient_basis": [
+        1,
+        2,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536
+      ],
+      "first_polar": [
+        768,
+        55296,
+        1792,
+        63488,
+        49152,
+        256,
+        2048,
+        32768,
+        37,
+        5,
+        4,
+        74,
+        10,
+        8,
+        26,
+        154
+      ],
+      "other_polar": [
+        1536,
+        45056,
+        1280,
+        10240,
+        16384,
+        512,
+        36864,
+        32768,
+        4,
+        33,
+        5,
+        8,
+        66,
+        10,
+        16,
+        194
+      ],
+      "rank_profile": [
+        16,
+        16,
+        14
+      ],
+      "operator_minpoly_bits": 39,
+      "local_minpoly_bits": 5,
+      "F8_and_local_invariant_dimensions": [
+        12,
+        4
+      ]
+    },
+    {
+      "promise_orbit": 5,
+      "normal_pair": [
+        278,
+        98304
+      ],
+      "first_target": 174,
+      "other_target": 213,
+      "K": [
+        36,
+        81920
+      ],
+      "other_completion": 0,
+      "last_product_normals": [
+        229376,
+        290
+      ],
+      "quotient_basis": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        131072
+      ],
+      "first_polar": [
+        1536,
+        28672,
+        49152,
+        1280,
+        26624,
+        512,
+        4096,
+        16384,
+        8,
+        33,
+        9,
+        16,
+        66,
+        18,
+        150,
+        4
+      ],
+      "other_polar": [
+        1280,
+        59392,
+        49152,
+        512,
+        4096,
+        768,
+        6144,
+        32768,
+        33,
+        40,
+        1,
+        66,
+        80,
+        2,
+        6,
+        134
+      ],
+      "rank_profile": [
+        16,
+        16,
+        14
+      ],
+      "operator_minpoly_bits": 39,
+      "local_minpoly_bits": 5,
+      "F8_and_local_invariant_dimensions": [
+        12,
+        4
+      ]
+    },
+    {
+      "promise_orbit": 5,
+      "normal_pair": [
+        278,
+        98304
+      ],
+      "first_target": 213,
+      "other_target": 123,
+      "K": [
+        256,
+        45056
+      ],
+      "other_completion": 0,
+      "last_product_normals": [
+        32768,
+        420
+      ],
+      "quotient_basis": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        65536,
+        131072
+      ],
+      "first_polar": [
+        1280,
+        26624,
+        49152,
+        512,
+        20480,
+        16384,
+        768,
+        6144,
+        65,
+        72,
+        1,
+        130,
+        144,
+        2,
+        54,
+        4
+      ],
+      "other_polar": [
+        768,
+        6144,
+        16384,
+        1792,
+        14336,
+        49152,
+        256,
+        2048,
+        73,
+        9,
+        8,
+        146,
+        18,
+        16,
+        36,
+        32
+      ],
+      "rank_profile": [
+        16,
+        16,
+        14
+      ],
+      "operator_minpoly_bits": 39,
+      "local_minpoly_bits": 5,
+      "F8_and_local_invariant_dimensions": [
+        12,
+        4
+      ]
+    },
+    {
+      "promise_orbit": 6,
+      "normal_pair": [
+        16,
+        16384
+      ],
+      "first_target": 123,
+      "other_target": 174,
+      "K": [
+        18,
+        16384
+      ],
+      "other_completion": 1,
+      "last_product_normals": [
+        28672,
+        2
+      ],
+      "quotient_basis": [
+        1,
+        2,
+        4,
+        8,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        32768,
+        65536,
+        131072
+      ],
+      "first_polar": [
+        768,
+        6144,
+        24576,
+        1792,
+        57344,
+        256,
+        2048,
+        8192,
+        41,
+        9,
+        8,
+        66,
+        2,
+        148,
+        20,
+        16
+      ],
+      "other_polar": [
+        1536,
+        2048,
+        49152,
+        1280,
+        40960,
+        512,
+        4096,
+        16384,
+        8,
+        33,
+        9,
+        2,
+        64,
+        16,
+        132,
+        20
+      ],
+      "rank_profile": [
+        16,
+        16,
+        16
+      ],
+      "operator_minpoly_bits": 49,
+      "local_minpoly_bits": 7,
+      "F8_and_local_invariant_dimensions": [
+        12,
+        4
+      ]
+    },
+    {
+      "promise_orbit": 6,
+      "normal_pair": [
+        16,
+        16384
+      ],
+      "first_target": 213,
+      "other_target": 123,
+      "K": [
+        146,
+        28672
+      ],
+      "other_completion": 1,
+      "last_product_normals": [
+        4096,
+        128
+      ],
+      "quotient_basis": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        32768,
+        65536,
+        131072
+      ],
+      "first_polar": [
+        1280,
+        2048,
+        40960,
+        512,
+        4096,
+        16384,
+        768,
+        24576,
+        65,
+        72,
+        1,
+        2,
+        16,
+        132,
+        160,
+        4
+      ],
+      "other_polar": [
+        768,
+        6144,
+        24576,
+        1792,
+        6144,
+        57344,
+        256,
+        8192,
+        73,
+        9,
+        8,
+        18,
+        18,
+        164,
+        36,
+        32
+      ],
+      "rank_profile": [
+        16,
+        14,
+        16
+      ],
+      "operator_minpoly_bits": 44,
+      "local_minpoly_bits": 4,
+      "F8_and_local_invariant_dimensions": [
+        12,
+        4
+      ]
+    },
+    {
+      "promise_orbit": 7,
+      "normal_pair": [
+        18,
+        118784
+      ],
+      "first_target": 174,
+      "other_target": 213,
+      "K": [
+        52,
+        16384
+      ],
+      "other_completion": 1,
+      "last_product_normals": [
+        159744,
+        16
+      ],
+      "quotient_basis": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        32768,
+        65536,
+        131072
+      ],
+      "first_polar": [
+        1536,
+        30720,
+        49152,
+        1280,
+        24576,
+        512,
+        4096,
+        16384,
+        8,
+        33,
+        9,
+        2,
+        66,
+        18,
+        150,
+        4
+      ],
+      "other_polar": [
+        1280,
+        24576,
+        40960,
+        512,
+        57344,
+        768,
+        6144,
+        24576,
+        33,
+        40,
+        1,
+        64,
+        64,
+        150,
+        146,
+        20
+      ],
+      "rank_profile": [
+        16,
+        14,
+        16
+      ],
+      "operator_minpoly_bits": 44,
+      "local_minpoly_bits": 4,
+      "F8_and_local_invariant_dimensions": [
+        12,
+        4
+      ]
+    },
+    {
+      "promise_orbit": 7,
+      "normal_pair": [
+        18,
+        118784
+      ],
+      "first_target": 213,
+      "other_target": 123,
+      "K": [
+        258,
+        12288
+      ],
+      "other_completion": 1,
+      "last_product_normals": [
+        90112,
+        146
+      ],
+      "quotient_basis": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        512,
+        1024,
+        2048,
+        4096,
+        16384,
+        32768,
+        65536,
+        131072
+      ],
+      "first_polar": [
+        1280,
+        24576,
+        40960,
+        512,
+        30720,
+        16384,
+        768,
+        2048,
+        65,
+        72,
+        1,
+        144,
+        16,
+        22,
+        50,
+        4
+      ],
+      "other_polar": [
+        768,
+        8192,
+        24576,
+        1792,
+        12288,
+        57344,
+        256,
+        22528,
+        73,
+        9,
+        8,
+        128,
+        144,
+        54,
+        164,
+        32
+      ],
+      "rank_profile": [
+        16,
+        16,
+        16
+      ],
+      "operator_minpoly_bits": 49,
+      "local_minpoly_bits": 7,
+      "F8_and_local_invariant_dimensions": [
+        12,
+        4
+      ]
+    },
+    {
+      "promise_orbit": 8,
+      "normal_pair": [
+        1,
+        3584
+      ],
+      "first_target": 213,
+      "other_target": 123,
+      "K": [
+        9,
+        2048
+      ],
+      "other_completion": 0,
+      "last_product_normals": [
+        2048,
+        8
+      ],
+      "quotient_basis": [
+        1,
+        2,
+        4,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536,
+        131072
+      ],
+      "first_polar": [
+        512,
+        5120,
+        40960,
+        2048,
+        16384,
+        768,
+        3072,
+        24576,
+        32,
+        33,
+        66,
+        72,
+        2,
+        132,
+        144,
+        4
+      ],
+      "other_polar": [
+        768,
+        3072,
+        24576,
+        7168,
+        57344,
+        256,
+        1024,
+        8192,
+        33,
+        1,
+        74,
+        10,
+        8,
+        148,
+        20,
+        16
+      ],
+      "rank_profile": [
+        16,
+        16,
+        16
+      ],
+      "operator_minpoly_bits": 49,
+      "local_minpoly_bits": 7,
+      "F8_and_local_invariant_dimensions": [
+        12,
+        4
+      ]
+    }
+  ],
+  "histogram": [
+    {
+      "ranks": [
+        16,
+        14,
+        16
+      ],
+      "minimal_polynomial_bits": 44,
+      "count": 3
+    },
+    {
+      "ranks": [
+        16,
+        16,
+        14
+      ],
+      "minimal_polynomial_bits": 39,
+      "count": 3
+    },
+    {
+      "ranks": [
+        16,
+        16,
+        16
+      ],
+      "minimal_polynomial_bits": 49,
+      "count": 6
+    }
+  ],
+  "unrestricted_lower12_proved": false
+}

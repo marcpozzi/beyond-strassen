@@ -1,0 +1,101 @@
+{
+  "scope": "Counterexample to the joint Walsh-L1 product bound for arbitrary outputs",
+  "n": 4,
+  "gate_count": 2,
+  "gates": [
+    "F=a*b",
+    "G=c*(d+F)"
+  ],
+  "output_anf_masks": [
+    [
+      3
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      3,
+      7,
+      12
+    ]
+  ],
+  "output_degrees": [
+    2,
+    3,
+    3
+  ],
+  "walsh_spectra": [
+    [
+      8,
+      8,
+      8,
+      -8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      8,
+      0,
+      0,
+      0,
+      8,
+      0,
+      0,
+      0,
+      4,
+      4,
+      4,
+      -4,
+      -4,
+      -4,
+      -4,
+      4
+    ],
+    [
+      4,
+      4,
+      4,
+      -4,
+      4,
+      4,
+      4,
+      -4,
+      8,
+      0,
+      0,
+      0,
+      -8,
+      0,
+      0,
+      0
+    ]
+  ],
+  "walsh_l1_norms": [
+    "2",
+    "3",
+    "3"
+  ],
+  "norm_product": "18",
+  "proposed_bound": 16,
+  "quadratic_control_norms": [
+    "2",
+    "2",
+    "4"
+  ],
+  "refutes_quadratic_pair_inequality": false,
+  "source_sha256": {
+    "experiments/compatible_stress_joint_spectral.cpp": "41d2ca9f4f295a3e88aa5115007c56e9988802be6d165f9407c77dbeef24839b",
+    "experiments/compatible_stress_joint_spectral_check.py": "3a0955730c2354d9f5d4ac2e9fb3f69a369f8cf286d09ff68a939679dc2e8bce"
+  }
+}

@@ -1,0 +1,104 @@
+First-target-at-eleven: two genuinely fresh last operands are affine
+
+Status. This is a structural reduction, not an exclusion of every
+11+1 circuit. The finite Boolean fiber-recovery step is Lean-checked in
+FirstTargetElevenFresh.lean. The raw-span/polar-rank bridge and F8 block
+interpretation below remain written mathematical arguments.
+
+Assume a twelve-gate circuit on Omega={s*t=0} computes the fixed pair,
+and one original pencil target f is decoded after the first eleven gates.
+Let U be the span of the homogeneous original-input parts of all operands
+of that prefix. Write pi:V -> F2^r for its quotient map. Prefix paid wires
+are arbitrary functions of pi(x); their degrees are unrestricted.
+
+The complete pair has full raw-input rank eighteen. The last gate adds at
+most two directions, so r>=16. Focus on r=16.
+
+1. The promise directions complement U
+
+The first target has the form a(x)+H(pi(x)), where a is an arbitrary affine
+output correction and need not be supported in U. If the promise normal
+plane P were contained in U, sectioning and quadratic gluing would make
+f supported in U up to affine terms, contradicting its polar rank eighteen.
+
+Choose a promise normal outside U and a linear section of pi in its zero
+hyperplane. It shows H is quadratic on the entire sixteen-dimensional
+quotient. Quadratic gluing gives
+
+    f + delta*p = a + H composed with pi.
+
+The bit delta must be one, since delta=0 would again bound rank(f) by16.
+Put K=ker(pi), which has dimension two. For e in K,
+
+    B_f(e,-) = B_p(e,-) = s(e)*t + t(e)*s.
+
+Nonsingularity of B_f makes e -> (s(e),t(e)) injective on K, hence an
+isomorphism K -> F2^2. Thus P intersects U trivially. Coordinates can be
+chosen as sixteen z coordinates spanning U together with the promise
+coordinates s,t. All three promised fibers 00,10,01 contain every z.
+
+2. Fiber differences recover the last operands
+
+All prefix wires are functions of z. Pair raw-span rigidity forces the
+last two raw operands to have independent images modulo U. Therefore they
+have the form
+
+    a*s+b*t+u(z),  c*s+d*t+v(z),       a*d+b*c=1.
+
+The last target decoder also contains an arbitrary old function r(z) and
+possibly an affine function of s,t. Absorb that affine correction into the
+quadratic target; it does not affect the argument. Write Q00,Q10,Q01 for
+its three z-fibers. Define Ds=Q10+Q00 and Dt=Q01+Q00. Since the target is
+quadratic, Ds and Dt are affine in z. Direct expansion gives
+
+    Ds = c*u+a*v+a*c,
+    Dt = d*u+b*v+b*d.
+
+The invertible two-by-two system yields
+
+    u = b*(Ds+a*c)+a*(Dt+b*d),
+    v = d*(Ds+a*c)+c*(Dt+b*d).
+
+Thus u and v are affine; both complete last operands are raw-affine.
+The old decoder r then also has a quadratic extension in z.
+
+FirstTargetElevenFresh.affine_operands_of_matched_fibers formalizes this
+recovery for arbitrary old functions u,v,r, an explicit invertible fresh
+coefficient matrix, and affine fiber differences in an arbitrary Aff family.
+It has no hidden gate-count premise. The claimed target-specific hypotheses
+implying those assumptions have not been incorporated into that Lean theorem.
+
+3. The resulting smaller pair is real, not a contradiction
+
+Let F=B_f and G be the other original polar. The completion F+p has radical
+K and rank sixteen. Choose epsilon so H=G+epsilon*p restricts nondegenerately
+to K. This is always possible because p|K is the nonzero alternating form
+on a two-dimensional binary space. For a basis k1,k2 of K with H(k1,k2)=1,
+there is exactly one rank-two alternating form C matching H on K:
+
+    C = H(k1,-) wedge H(k2,-).
+
+Then H+C has radical containing K and rank rank(H)-2. The other completed
+pencil member is F+G+(1+epsilon)*p+C. It has the same radical containment
+and loses two ranks from F+G+(1+epsilon)*p. One of these last two originals
+has completion bit zero, so at least one quotient rank is sixteen. The
+other is fourteen or sixteen. The quotient pair has rank profile
+
+    (16,16,16), or a permutation of (16,16,14).
+
+An eleven-gate prefix would compute this pair on sixteen variables.
+Its rank-sum depth-one bound is twelve, but applying that bound to an
+unrestricted prefix would assume precisely the missing kind of theorem.
+
+For this target's F8 pencil, the two generators of K span a nondegenerate
+six-dimensional F2 block over F8: their F8 symplectic pairing has trace one
+and therefore is nonzero. The twelve-dimensional F8-orthogonal complement
+is unchanged by both rank-two repairs. Thus the quotient consists of two
+unchanged F8 blocks and a four-dimensional local pencil, whose profiles are
+(4,4,4) or (4,4,2). No unrestricted block-additivity theorem is available.
+
+Conclusion. A genuinely nonlinear last operand in the gate-eleven case
+requires prefix raw span seventeen or eighteen. The raw-span-sixteen case
+has an affine last gate and reduces to the stated sixteen-variable pair,
+but is not yet excluded. No thirteen-gate promise lower bound or eighteen-
+gate matrix lower bound follows from this lemma alone.

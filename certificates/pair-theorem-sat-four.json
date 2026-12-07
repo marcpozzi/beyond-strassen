@@ -1,0 +1,19 @@
+{
+  "status": "UNKNOWN",
+  "solver_returncode": 0,
+  "external_timeout": false,
+  "seconds": 90.01894695799274,
+  "time_limit_seconds": 90,
+  "variables": 4891,
+  "clauses": 17797,
+  "inputs": 6,
+  "gates": 4,
+  "truth_rows": 64,
+  "operand_model": "all original inputs, all previous gates, and constants; arbitrary fixed XOR coefficients",
+  "readout_model": "free affine readouts from all inputs and gates",
+  "symmetry_breaking": "only lexicographic operand ordering, justified by AND commutativity",
+  "positive_control": false,
+  "lean_proof": false,
+  "cnf_sha256": "b67940234ec20e723840ad4a88884873affae492fcda23481bd9653ab84cda09",
+  "source_sha256": "bf36ef955b44b74afdcf3013aac3f2187fd7902ec663d5b17318b79b2f71acd4"
+}

@@ -1,0 +1,82 @@
+A-only oracle model: a precise possible next direction
+
+Status: the universal 14-gate upper construction and the depth-one lower
+bound below are elementary mathematical proofs. The unrestricted 14-gate
+lower bound in this enlarged model is UNPROVED. No new exhaustive search
+or Lean theorem is asserted here.
+
+Give every Boolean function of A in F2^9 to the circuit for free, together
+with the nine B coordinates and free XOR/NOT. The target labels are
+alpha(A), beta(A) in F2^9, so the two outputs are alpha(A).B and beta(A).B.
+For q123,q174, each of alpha, beta, alpha+beta is an invertible linear map.
+After a free coordinate change the coefficient graph is
+
+    S = {(A,T A): A in F2^9},  with T and T+I invertible.
+
+1. A universal 14-gate upper bound
+
+For any two B coordinates b,c and arbitrary public coefficient functions
+u_r(A),v_r(A), r=1,2, compute three products
+
+    w = b*c,
+    w_r = (b+v_r(A))*(c+u_r(A)).
+
+Then w+w_r+u_r(A)*v_r(A) = u_r(A)*b+v_r(A)*c.
+The last term is free because it depends only on A. Four disjoint pairs
+of B coordinates therefore cost 12 gates and compute their contributions
+to both outputs. The remaining B coordinate costs two gates. Thus EVERY
+pair of A-dependent B-linear forms has cost at most 14 in this model.
+This construction does not exploit the F8 structure of the target pencil.
+
+2. The depth-one model still needs 14
+
+Here a gate has operands u_i(B)+c_i(A), v_i(B)+d_i(A), where u_i,v_i are
+fixed B-linear forms and c_i,d_i are arbitrary public functions. Allow its
+output to contribute to either or both target decoders.
+
+For each of the three nonzero output combinations, let I be the gates
+used by its decoder. Its B-quadratic part is sum_(i in I) u_i wedge v_i,
+which must vanish since the target is B-linear. Hence the map
+
+    B -> (u_i(B),v_i(B))_(i in I)
+
+has isotropic image in the standard symplectic space F2^(2|I|). Its image
+has dimension at most |I|. Consequently the span of all these raw B forms
+has dimension at most |I|. Apart from a fixed affine B-output correction,
+every attained coefficient label belongs to that span.
+
+Each target label ranges over all F2^9, so each of the three combinations
+must use at least nine gates. Every gate appears in exactly two of the
+three nonzero output combinations, unless unused. Therefore 2k>=27 and
+k>=14. This allows arbitrary nonlinear public selectors and cancellation
+of B-quadratic terms; it only forbids paid-wire feedback into operands.
+
+3. Exact unrestricted obstruction
+
+Normalize each paid wire to vanish at B=0 by subtracting its public-only
+value. For a fixed circuit skeleton, every gate then has the form
+
+    w = u*v + c(A)*u + d(A)*v,
+
+where u,v are fixed XOR combinations of raw B coordinates and preceding
+normalized wires. The two selector functions c,d are arbitrary. The global
+XOR coefficients and the two final readouts are fixed across A.
+
+Let R_skeleton be the set of coefficient pairs (a,b) for which some choice
+of these public selector bits makes BOTH final readouts B-linear with
+coefficients a,b. Intermediate B-functions need not be linear or quadratic.
+Because all public functions are free, selectors may be chosen independently
+at each A. Thus the skeleton computes the target exactly when
+
+    S is a subset of R_skeleton.
+
+A sufficient structural theorem would say that, for k=13 and nine B bits,
+R_skeleton contains no nine-dimensional linear subspace on which all three
+projections (a,b)->a,b,a+b are injective. The precise target-specific version
+need only exclude the graph of the actual block-F8 operator T.
+
+This is the missing theorem, not a consequence of counting selector bits.
+Feedback makes the B-polar parts depend on earlier selectors and can create
+higher-degree intermediate functions. The fixed isotropic-space argument
+in Section2 then no longer applies. Likewise, the checked six-public-state
+one-block result gives no additive bound across three F8 blocks.

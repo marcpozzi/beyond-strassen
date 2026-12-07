@@ -1,0 +1,53 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Fresh copy of all source dependencies, empty local module cache.
+Each module built with lean -o, followed by an explicit leanchecker replay.
+
+Module PrivateVariables SHA256 d5af101a0d781f5018320d3136a983141c471be2eedf342bf1633bad4f8b2181
+'PrivateVariables.eliminate_private' depends on axioms: [propext, Quot.sound]
+Module Restriction SHA256 f369e6a6ff145f53b84ef6f55643d721668402158d074cefcc4b27faf14caf3c
+'BeyondStrassen.Restriction.firstGateRestriction' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.lastCut' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.decode' does not depend on any axioms
+Module Strassen SHA256 e65208f311f699594f5ea089a785fae2450b64c927f1069fa7170e8e8cb9ed04
+'BeyondStrassen.Matrix.strassen_correct' does not depend on any axioms
+'BeyondStrassen.Matrix.normalize_spec' does not depend on any axioms
+'BeyondStrassen.Matrix.transport_product' depends on axioms: [propext]
+Module HardPair SHA256 4c27632d4482088ad7ddc69f666c3b80643f471db6956f6081a37626e132a35a
+'BeyondStrassen.HardPair.lower' depends on axioms: [propext, Quot.sound]
+Module MatrixLower SHA256 fff7056870cf733f92e9ff8b680027f65fcc73af1824be872af2233b991e88e6
+'BeyondStrassen.MatrixLower.unrestricted_lower' depends on axioms: [propext, Quot.sound]
+Module MatrixExact SHA256 a0281183a4f787deffdb92323e597959fe1534cb3240af4be7958f68b2a5e2c3
+'BeyondStrassen.MatrixExact.exact_multiplicative_complexity' depends on axioms: [propext, Quot.sound]
+Module GuardedErasure SHA256 70581a23315658efa4a2e3966bc8d34461290e7c14824faf8f0f4f0677633785
+'PrivateVariables.eliminate_section' depends on axioms: [propext, Quot.sound]
+'PrivateVariables.peel_six' depends on axioms: [propext, Quot.sound]
+Module CopyTerminal SHA256 5242b0d4c3e532e2858fc7ee54c127a6f0fc8185d7c247a1e9be76e2bce18482
+'BeyondStrassen.CopyTerminal.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.CopyTerminal.pureRotate' depends on axioms: [propext, Quot.sound]
+Module CopySplit SHA256 ef9617e2f9b32a497b83c8f58f1cf844b56f77c5a78cb1ee4b74f10e3841420e
+Module CopyPeel SHA256 69a7ef6f309166cd641b4b3abe89e95a746109f6c3d9f6728e9cc056b7a731b7
+'BeyondStrassen.CopyPeel.peelMixed' depends on axioms: [propext, Quot.sound]
+Module CopyPure SHA256 d9c53fc11d44659e9a723c26919747e21c0791f0497a28a0c10c81af64a7966f
+'BeyondStrassen.CopyPure.normalize_prefix' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CopyPure.peelPure' depends on axioms: [propext, Quot.sound]
+Module CopyIndex SHA256 aa1026254335be4acf970425f7edb6b96589a4ad6dc059d545036716fbcca319
+Module CopyUpper SHA256 58bb564875ab8454f36006b27f7d16c18cda35cb677c133b7e75fd3a5d9ef44e
+'BeyondStrassen.CopyUpper.independent_upper' depends on axioms: [propext, Quot.sound]
+Module DirectSum SHA256 4335a70ecbfc0201aff81b27a18ee2c7b7919afb46796438876cf73c632b55c8
+'BeyondStrassen.DirectSum.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying DirectSum
+replaying CopyUpper
+replaying CopyIndex
+replaying CopyPure
+replaying CopyPeel
+replaying CopySplit
+replaying CopyTerminal
+replaying GuardedErasure
+replaying MatrixExact
+replaying MatrixLower
+replaying HardPair
+replaying Strassen
+replaying Restriction
+replaying PrivateVariables
+Passed in 13.5 s.

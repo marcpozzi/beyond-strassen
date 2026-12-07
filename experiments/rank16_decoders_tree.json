@@ -1,0 +1,453 @@
+{
+  "scope": "Exact affine decision-tree bound for one active six-input scalar core.\n\nAll 16 core decoders (and hence all 512 decoders after five disjoint padding\nproducts) are considered. This is a sufficient correlation certificate for\nthis specified family, not a classification of every nine-gate prefix.\n",
+  "cost_unit_denominator": 4096,
+  "strict_success_threshold": 384,
+  "decoder_costs": [
+    128,
+    128,
+    256,
+    256,
+    256,
+    256,
+    256,
+    256,
+    256,
+    256,
+    256,
+    256,
+    128,
+    128,
+    256,
+    256
+  ],
+  "maximum_cost": 256,
+  "strictly_excluded_by_this_tree_bound": true,
+  "stats": {
+    "states": 26387,
+    "quadratic_leaves": 352620
+  },
+  "trees": [
+    {
+      "stop": true,
+      "codim": 0,
+      "ranks": [
+        0,
+        6
+      ],
+      "reference_products": 8,
+      "residual_rank_lower": 10
+    },
+    {
+      "stop": true,
+      "codim": 0,
+      "ranks": [
+        2,
+        4
+      ],
+      "reference_products": 8,
+      "residual_rank_lower": 10
+    },
+    {
+      "normal": 1,
+      "zero": {
+        "stop": true,
+        "codim": 1,
+        "ranks": [
+          0,
+          4
+        ],
+        "reference_products": 7,
+        "residual_rank_lower": 8
+      },
+      "one": {
+        "stop": true,
+        "codim": 1,
+        "ranks": [
+          2,
+          4
+        ],
+        "reference_products": 8,
+        "residual_rank_lower": 8
+      }
+    },
+    {
+      "normal": 1,
+      "zero": {
+        "stop": true,
+        "codim": 1,
+        "ranks": [
+          0,
+          4
+        ],
+        "reference_products": 7,
+        "residual_rank_lower": 8
+      },
+      "one": {
+        "stop": true,
+        "codim": 1,
+        "ranks": [
+          2,
+          4
+        ],
+        "reference_products": 8,
+        "residual_rank_lower": 8
+      }
+    },
+    {
+      "normal": 5,
+      "zero": {
+        "normal": 8,
+        "zero": {
+          "stop": true,
+          "codim": 2,
+          "ranks": [
+            0,
+            2
+          ],
+          "reference_products": 6,
+          "residual_rank_lower": 8
+        },
+        "one": {
+          "stop": true,
+          "codim": 2,
+          "ranks": [
+            2,
+            0
+          ],
+          "reference_products": 6,
+          "residual_rank_lower": 8
+        }
+      },
+      "one": {
+        "stop": true,
+        "codim": 1,
+        "ranks": [
+          2,
+          4
+        ],
+        "reference_products": 8,
+        "residual_rank_lower": 8
+      }
+    },
+    {
+      "normal": 5,
+      "zero": {
+        "normal": 8,
+        "zero": {
+          "stop": true,
+          "codim": 2,
+          "ranks": [
+            2,
+            0
+          ],
+          "reference_products": 6,
+          "residual_rank_lower": 8
+        },
+        "one": {
+          "stop": true,
+          "codim": 2,
+          "ranks": [
+            0,
+            2
+          ],
+          "reference_products": 6,
+          "residual_rank_lower": 8
+        }
+      },
+      "one": {
+        "stop": true,
+        "codim": 1,
+        "ranks": [
+          4,
+          2
+        ],
+        "reference_products": 8,
+        "residual_rank_lower": 8
+      }
+    },
+    {
+      "normal": 5,
+      "zero": {
+        "normal": 8,
+        "zero": {
+          "stop": true,
+          "codim": 2,
+          "ranks": [
+            2,
+            0
+          ],
+          "reference_products": 6,
+          "residual_rank_lower": 8
+        },
+        "one": {
+          "stop": true,
+          "codim": 2,
+          "ranks": [
+            0,
+            2
+          ],
+          "reference_products": 6,
+          "residual_rank_lower": 8
+        }
+      },
+      "one": {
+        "stop": true,
+        "codim": 1,
+        "ranks": [
+          2,
+          4
+        ],
+        "reference_products": 8,
+        "residual_rank_lower": 8
+      }
+    },
+    {
+      "normal": 5,
+      "zero": {
+        "normal": 8,
+        "zero": {
+          "stop": true,
+          "codim": 2,
+          "ranks": [
+            0,
+            2
+          ],
+          "reference_products": 6,
+          "residual_rank_lower": 8
+        },
+        "one": {
+          "stop": true,
+          "codim": 2,
+          "ranks": [
+            2,
+            0
+          ],
+          "reference_products": 6,
+          "residual_rank_lower": 8
+        }
+      },
+      "one": {
+        "stop": true,
+        "codim": 1,
+        "ranks": [
+          4,
+          2
+        ],
+        "reference_products": 8,
+        "residual_rank_lower": 8
+      }
+    },
+    {
+      "normal": 5,
+      "zero": {
+        "normal": 8,
+        "zero": {
+          "stop": true,
+          "codim": 2,
+          "ranks": [
+            0,
+            2
+          ],
+          "reference_products": 6,
+          "residual_rank_lower": 8
+        },
+        "one": {
+          "stop": true,
+          "codim": 2,
+          "ranks": [
+            2,
+            0
+          ],
+          "reference_products": 6,
+          "residual_rank_lower": 8
+        }
+      },
+      "one": {
+        "stop": true,
+        "codim": 1,
+        "ranks": [
+          2,
+          4
+        ],
+        "reference_products": 8,
+        "residual_rank_lower": 8
+      }
+    },
+    {
+      "normal": 5,
+      "zero": {
+        "normal": 8,
+        "zero": {
+          "stop": true,
+          "codim": 2,
+          "ranks": [
+            2,
+            0
+          ],
+          "reference_products": 6,
+          "residual_rank_lower": 8
+        },
+        "one": {
+          "stop": true,
+          "codim": 2,
+          "ranks": [
+            0,
+            2
+          ],
+          "reference_products": 6,
+          "residual_rank_lower": 8
+        }
+      },
+      "one": {
+        "stop": true,
+        "codim": 1,
+        "ranks": [
+          4,
+          2
+        ],
+        "reference_products": 8,
+        "residual_rank_lower": 8
+      }
+    },
+    {
+      "normal": 5,
+      "zero": {
+        "normal": 8,
+        "zero": {
+          "stop": true,
+          "codim": 2,
+          "ranks": [
+            2,
+            0
+          ],
+          "reference_products": 6,
+          "residual_rank_lower": 8
+        },
+        "one": {
+          "stop": true,
+          "codim": 2,
+          "ranks": [
+            0,
+            2
+          ],
+          "reference_products": 6,
+          "residual_rank_lower": 8
+        }
+      },
+      "one": {
+        "stop": true,
+        "codim": 1,
+        "ranks": [
+          2,
+          4
+        ],
+        "reference_products": 8,
+        "residual_rank_lower": 8
+      }
+    },
+    {
+      "normal": 5,
+      "zero": {
+        "normal": 8,
+        "zero": {
+          "stop": true,
+          "codim": 2,
+          "ranks": [
+            0,
+            2
+          ],
+          "reference_products": 6,
+          "residual_rank_lower": 8
+        },
+        "one": {
+          "stop": true,
+          "codim": 2,
+          "ranks": [
+            2,
+            0
+          ],
+          "reference_products": 6,
+          "residual_rank_lower": 8
+        }
+      },
+      "one": {
+        "stop": true,
+        "codim": 1,
+        "ranks": [
+          4,
+          2
+        ],
+        "reference_products": 8,
+        "residual_rank_lower": 8
+      }
+    },
+    {
+      "stop": true,
+      "codim": 0,
+      "ranks": [
+        4,
+        2
+      ],
+      "reference_products": 8,
+      "residual_rank_lower": 10
+    },
+    {
+      "stop": true,
+      "codim": 0,
+      "ranks": [
+        6,
+        0
+      ],
+      "reference_products": 8,
+      "residual_rank_lower": 10
+    },
+    {
+      "normal": 1,
+      "zero": {
+        "stop": true,
+        "codim": 1,
+        "ranks": [
+          4,
+          0
+        ],
+        "reference_products": 7,
+        "residual_rank_lower": 8
+      },
+      "one": {
+        "stop": true,
+        "codim": 1,
+        "ranks": [
+          4,
+          2
+        ],
+        "reference_products": 8,
+        "residual_rank_lower": 8
+      }
+    },
+    {
+      "normal": 1,
+      "zero": {
+        "stop": true,
+        "codim": 1,
+        "ranks": [
+          4,
+          0
+        ],
+        "reference_products": 7,
+        "residual_rank_lower": 8
+      },
+      "one": {
+        "stop": true,
+        "codim": 1,
+        "ranks": [
+          4,
+          2
+        ],
+        "reference_products": 8,
+        "residual_rank_lower": 8
+      }
+    }
+  ],
+  "source_sha256": "0a0455c27f1ca60866369a7fc851dcedc35f1d4225cee435e52126d7b8b27561",
+  "matrix_lower18_proved": false
+}

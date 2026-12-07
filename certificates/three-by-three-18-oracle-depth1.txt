@@ -1,0 +1,6 @@
+q=0 multisets=1 cancel=1 max_rank=0 rank_plus_remaining=5 witness=
+q=1 multisets=49 cancel=0 max_rank=0 rank_plus_remaining=4 witness=
+q=2 multisets=1225 cancel=49 max_rank=2 rank_plus_remaining=5 witness=(1,1)(1,1)
+q=3 multisets=20825 cancel=98 max_rank=4 rank_plus_remaining=6 witness=(1,1)(2,1)(3,1)
+q=4 multisets=270725 cancel=1764 max_rank=6 rank_plus_remaining=7 witness=(1,1)(2,1)(4,1)(7,1)
+q=5 multisets=2869685 cancel=8183 max_rank=7 rank_plus_remaining=7 witness=(1,1)(1,2)(2,3)(4,3)(7,3)

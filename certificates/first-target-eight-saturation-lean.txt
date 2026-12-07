@@ -1,0 +1,26 @@
+Command: /Users/marcospozzi/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean -o /private/tmp/first-target-build/FirstTargetEightSaturation.olean FirstTargetEightSaturation.lean
+'BeyondStrassen.FirstTargetEightSaturation.promise_full_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.FirstTargetEightSaturation.eight_gate_agreement_no_feedback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetEightSaturation.eight_gate_promise_no_feedback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetEightSaturation.scalar_kernel_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.FirstTargetEightSaturation.scalar_target_model' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.FirstTargetEightSaturation.scalar_initial_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetEightSaturation.scalar_eight_gate_promise_no_feedback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.FirstTargetEightSaturation.q_eight_gate_promise_no_feedback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Exit: 0
+
+Command: /Users/marcospozzi/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker -v FirstTargetEightSaturation
+replaying FirstTargetEightSaturation
+Exit: 0
+
+Lean source SHA256: 9121911d633359af33d33530cb00145d6e78f96a25bb3822ea852e4162f67e3b

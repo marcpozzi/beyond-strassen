@@ -1,0 +1,7 @@
+'BeyondStrassen.CompatibleQuadraticExtraction.four_cells_partition' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleQuadraticExtraction.small_cell' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleQuadraticExtraction.gate_extraction_of_low_weight' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.CompatibleQuadraticExtraction.three_fiber_product_gluing' does not depend on any axioms
+replaying CompatibleQuadraticExtraction
+Lean source SHA256: d2f522533f73fc4dfcdb8c36564d12328e0188156e2ba022ebbce9309352715d
+The quadratic weight classification is NOT formalized; LowWeightProducts remains explicit.

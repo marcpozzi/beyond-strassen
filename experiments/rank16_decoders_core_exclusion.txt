@@ -1,0 +1,123 @@
+Two active quartic scalar cores are excluded by corrected affine trees
+
+Status. This is a written exclusion of the indicated nonlinear nine-gate
+prefix families and every arbitrary three-gate suffix. It is NOT a
+classification of all raw-rank-sixteen prefixes. The exact trees and all-
+decoder preservation are now Lean checked, but the rank/correlation argument
+below is written mathematics, not yet a Lean endpoint. The sufficient correlation argument is the previously proved
+complementary-subset argument; the new content is the exact common trees
+for both active examples that defeated the lifting shortcut.
+
+Setup: q0=f+p is the rank-sixteen full quadratic completion of the first
+scalar target on eighteen original variables. The original polars of
+f,g,f+g are nonsingular, and p is a product of independent affine inputs.
+Suppose q0, modulo an affine correction, is one of the six-variable forms
+below plus five disjoint raw products. All sixteen raw directions are
+independent. Arbitrary affine coordinate changes and affine output terms
+are allowed. The first nine paid wires are the four displayed core wires
+and five padding products, in any valid interleaving.
+
+Core I
+
+  w0=ab; w1=c*w0; w2=d*(e+w1); w3=(a+c+d)*(f+w1).
+  q0_core=w0+w2+w3=ab+de+(a+c+d)*f.
+
+The failed previous tree queried c and then d. Query L=a+c instead.
+
+* L=1: w1=abc=ab(a+1)=0. The three remaining wires are the raw products
+  ab, de, (a+c+d)*f, and q0_core is their XOR. With padding this is a
+  codimension-one leaf with eight reference products.
+
+* L=0: c=a, so w1=w0. Now query d=delta. The wires become
+
+    w0=ab, w1=ab, w2=delta*(e+ab), w3=delta*(f+ab).
+
+  Thus the whole core signal space is span{ab} plus affine functions, and
+  q0_core=ab+delta*(e+f). With padding these are codimension-two leaves
+  with six reference products.
+
+Core II
+
+  w=A*B; h=(A+w)*(C+w)=A*C*(1+B);
+  u=(D+h)*(E+h);
+  v=(F+h)*(A+B+C+D+E+F+h).
+  q0_core=w+u+v=AB+DE+F*(A+B+C+D+E+F).
+
+Here query L=A+B+C. The identity h*L=0 gives:
+
+* L=1: h=0. The three remaining wires AB, DE,
+  F*(A+B+C+D+E+F) are raw products and their XOR is q0_core. Again
+  this gives eight reference products on a codimension-one leaf.
+
+* L=0: C=A+B, so h=A+w. Query K=D+E+1.
+  If K=0, then D+E=1, hence u=v=0 and q0_core=w.
+  If K=1, then D=E, hence u=D+h, v=F+h and q0_core=w+D+F.
+  The whole core signal space is span{w} plus affine functions in both
+  cases. With padding these leaves have six reference products and
+  codimension two.
+
+The queries in both trees are independent when the second is used. Their
+leaves partition the full eighteen-variable input cube, including points
+outside the promise. Every available prefix decoder lies in the span of
+the reference products plus raw affine functions on each leaf. The first
+completed scalar is the sum of ALL those reference products, modulo an
+affine term; this full-sum property is essential.
+
+Uniform second-target bound
+
+Fix any prefix decoder a and a leaf of codimension d with b reference
+products. Write a as their subset XOR, modulo affine terms. For either
+completion bit epsilon, set R=g+a+epsilon*p. The complementary subset
+expresses the same R against f+g+(epsilon+1)*p. One completion bit is zero,
+so rank subadditivity and restriction give
+
+  34-4d <= rank(g+epsilon*p) + rank(f+g+(epsilon+1)*p)
+          <= 2 rank(R) + 2b.
+
+Here the ranks are after restriction to the leaf. Our two possibilities
+are (d,b)=(1,8) and (2,6). In either case rank(R)>=7, hence rank(R)>=8
+by evenness of alternating rank. Both completed quadratic signed sums
+are therefore bounded by the full affine leaf size divided by sixteen.
+The exact identity
+
+  2*1_(p=0)*chi_(g+a)=chi_(g+a)+chi_(g+a+p)
+
+gives the same promised correlation bound, whether or not the restricted
+promise remains nondegenerate. Sum over all leaves to obtain
+
+  |sum_(p=0) (-1)^(g+a)| <= 2^18/16 = 16384.
+
+The bound holds for every decoder, including arbitrary affine corrections
+and all five padding coefficients. Three unrestricted AND gates can raise
+this bound by at most eight, whereas the successful second target would
+require correlation 196608. Since 8*16384=131072<196608, no such suffix
+exists for either specified prefix family.
+
+Verification
+
+rank16_decoders_core_check.py checks the two complete nine-gate circuits on
+all 65536 raw assignments, all 512 paid decoders, and all three tree leaves.
+It verifies exact reference-product reconstruction and the target's full-
+sum decomposition, plus the full sixteen-variable target ranks. It also checks actual first
+appearance at gate nine, by exact affine-span membership for every prefix
+(including all raw input functions and the constant). It is a literal
+identity audit of the written theorem, not an exhaustive circuit exclusion.
+
+rank16_decoders_tree.py is an independent search over all 26387 affine
+subspaces of F2^6 and all 16 core decoders for Core I. It found the trees
+above automatically (some simpler decoders need fewer queries). Its
+maximum normalized full-cube correlation bound is 1/16. The direct checker
+is sufficient to reproduce the displayed certificate without rerunning
+that search.
+
+Lean scope
+
+lean/Rank16ActiveTrees.lean proves actual four-AND Program witnesses for
+both cores, the scalar quadratic identities, and four preservation theorems
+(one shallow and one deep for each core). The preservation theorems quantify
+over an arbitrary base family, arbitrary restrictions, and every affine
+decoder of all four core signals. Thus arbitrary padding signals and affine
+corrections are retained. It does not assume those reference products are
+the fixed eight products of an existing target-oracle theorem. It therefore
+does not silently assert a new oracle lower bound or the full eighteen-gate
+result. Lean's independent kernel checker accepts the module.

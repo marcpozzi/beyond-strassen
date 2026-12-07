@@ -1,0 +1,21 @@
+{
+  "scope": "Six-variable finite audit of exact two-source expansion, cubic support geometry, and affine slices; written general proof remains separate.",
+  "gate_boolean_identities": 256,
+  "affine_linear_part_pairs": 4096,
+  "zero_cubic_pairs": 16,
+  "distinct_cubic_polynomials": 256,
+  "nonzero_cubic_annihilator_dimension_histogram": {
+    "0": 96,
+    "1": 120,
+    "3": 39
+  },
+  "promise_planes_checked": 273,
+  "affine_slice_checks_with_offsets": 17472,
+  "quartic_annihilator_is_source_support": true,
+  "universal_circuit_classification_proved": false,
+  "unconditional_matrix_lower18_proved": false,
+  "files": {
+    "experiments/late_targets_two_sources_check.py": "a74df4ef51027d67106632a400e3d0168ea051998fed82752bcb758cc6a226e7",
+    "experiments/late_targets_two_sources.txt": "3e8b367141c2524b0292d54c85482be2cd28a0c0dbcf12f8f4caeeee2b80f617"
+  }
+}

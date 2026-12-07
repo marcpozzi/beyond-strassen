@@ -1,0 +1,193 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Compiling Restriction
+'BeyondStrassen.Restriction.firstGateRestriction' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.lastCut' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.Restriction.decode' does not depend on any axioms
+Compiling PrivateVariables
+'PrivateVariables.eliminate_private' depends on axioms: [propext, Quot.sound]
+Compiling GuardedErasure
+'PrivateVariables.eliminate_section' depends on axioms: [propext, Quot.sound]
+'PrivateVariables.peel_six' depends on axioms: [propext, Quot.sound]
+Compiling HardPair
+'BeyondStrassen.HardPair.lower' depends on axioms: [propext, Quot.sound]
+Compiling ThreeByThreeLowerCore
+'BeyondStrassen.ThreeByThreeLowerCore.eliminate' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ThreeByThreeLowerCore.cut' depends on axioms: [propext, Quot.sound]
+Compiling ThreeByThreeLowerModel
+'BeyondStrassen.ThreeByThreeLower.q_xor' depends on axioms: [propext, Quot.sound]
+Compiling ThreeByThreeLowerReduction
+'BeyondStrassen.ThreeByThreeLower.three_by_three_private_row' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ThreeByThreeLower.three_by_three_lower17_of_bottom14' depends on axioms: [propext, Quot.sound]
+Compiling ThreeByThreeLowerDecode
+'BeyondStrassen.ThreeByThreeLower.program_decode_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.ThreeByThreeLower.program_hp' depends on axioms: [propext, Quot.sound]
+Compiling ThreeByThreeLowerElimination
+ThreeByThreeLowerElimination.lean:32:15: warning: This simp argument is unused:
+  and_neg_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [neg_and_id, Bool.xor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'BeyondStrassen.ThreeByThreeLower.step1' depends on axioms: [propext, Quot.sound]
+ThreeByThreeLowerElimination.lean:77:27: warning: This simp argument is unused:
+  neg_and_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [and_neg_id, Bool.xor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'BeyondStrassen.ThreeByThreeLower.step2' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ThreeByThreeLower.step3' depends on axioms: [propext, Quot.sound]
+ThreeByThreeLowerElimination.lean:175:15: warning: This simp argument is unused:
+  and_neg_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [neg_and_id, Bool.xor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'BeyondStrassen.ThreeByThreeLower.step4' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ThreeByThreeLower.step5' depends on axioms: [propext, Quot.sound]
+ThreeByThreeLowerElimination.lean:273:27: warning: This simp argument is unused:
+  neg_and_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [and_neg_id, Bool.xor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'BeyondStrassen.ThreeByThreeLower.step7' depends on axioms: [propext, Quot.sound]
+ThreeByThreeLowerElimination.lean:322:27: warning: This simp argument is unused:
+  neg_and_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [and_neg_id, Bool.xor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'BeyondStrassen.ThreeByThreeLower.step8' depends on axioms: [propext, Quot.sound]
+ThreeByThreeLowerElimination.lean:371:27: warning: This simp argument is unused:
+  neg_and_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [and_neg_id, Bool.xor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'BeyondStrassen.ThreeByThreeLower.step11' depends on axioms: [propext, Quot.sound]
+ThreeByThreeLowerElimination.lean:420:27: warning: This simp argument is unused:
+  neg_and_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [and_neg_id, Bool.xor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'BeyondStrassen.ThreeByThreeLower.step15' depends on axioms: [propext, Quot.sound]
+Compiling ThreeByThreeLowerSymmetry
+'BeyondStrassen.ThreeByThreeLower.q_move' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ThreeByThreeLower.program_word' depends on axioms: [propext, Quot.sound]
+Compiling ThreeByThreeLowerCertificate
+'BeyondStrassen.ThreeByThreeLower.bottom_two_rows_lower14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.ThreeByThreeLower.three_by_three_lower17_bits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Strassen
+'BeyondStrassen.Matrix.strassen_correct' does not depend on any axioms
+'BeyondStrassen.Matrix.normalize_spec' does not depend on any axioms
+'BeyondStrassen.Matrix.transport_product' depends on axioms: [propext]
+Compiling MatrixLower
+'BeyondStrassen.MatrixLower.unrestricted_lower' depends on axioms: [propext, Quot.sound]
+Compiling CopyTerminal
+'BeyondStrassen.CopyTerminal.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.CopyTerminal.pureRotate' depends on axioms: [propext, Quot.sound]
+Compiling MatrixExact
+'BeyondStrassen.MatrixExact.exact_multiplicative_complexity' depends on axioms: [propext, Quot.sound]
+Compiling CopyUpper
+'BeyondStrassen.CopyUpper.independent_upper' depends on axioms: [propext, Quot.sound]
+Compiling GeneralSharingUpper
+'BeyondStrassen.GeneralSharingUpper.column_with_pregates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.GeneralSharingUpper.general_rect_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.GeneralSharingUpper.general_shared_batch_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.GeneralSharingUpper.three_by_three_upper_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.GeneralSharingUpper.three_by_three_batch_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.GeneralSharingUpper.four_by_four_upper_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.GeneralSharingUpper.four_by_four_batch_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling ThreeByThreeLowerInterface
+'BeyondStrassen.ThreeByThreeLower.rectangular_to_bits' depends on axioms: [propext, Quot.sound]
+Compiling ThreeByThreeLower
+'BeyondStrassen.ThreeByThreeLower.three_by_three_lower17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeyondStrassen.ThreeByThreeLower.three_by_three_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling BooleanPolynomialNormalize
+'BeyondStrassen.BooleanPolynomialNormalize.xor_cancel_left' does not depend on any axioms
+Compiling QuadraticPairScalars
+'BeyondStrassen.ThreeByThreeLower.trace_scalar_lower9' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ThreeByThreeLower.scalar123_lower9' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ThreeByThreeLower.scalar174_lower9' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ThreeByThreeLower.scalar213_lower9' depends on axioms: [propext, Quot.sound]
+Compiling QuadraticPairCounting
+'BeyondStrassen.QuadraticPairCounting.compile_readout' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.QuadraticPairCounting.depthOne_pair_bound' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.QuadraticPairCounting.depthOne_pair_uniform_bound' depends on axioms: [propext, Quot.sound]
+Compiling QuadraticPairLower14
+'BeyondStrassen.ThreeByThreeLower.pair_depthOne_lower14' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.ThreeByThreeLower.pair_lower14_of_quadraticization' depends on axioms: [propext, Quot.sound]
+Compiling QuadraticPairLowerAudit
+'BeyondStrassen.QuadraticPairLowerAudit.pencil_nondegenerate' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.QuadraticPairLowerAudit.no_private_direction' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.QuadraticPairLowerAudit.five_product_decomposition' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.QuadraticPairLowerAudit.polar_kernel_counts' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.QuadraticPairLowerAudit.sharedDual_is_polar_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.QuadraticPairLowerAudit.firstDual_is_polar_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.QuadraticPairLowerAudit.secondDual_is_polar_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BeyondStrassen.QuadraticPairLowerAudit.shared_disjoint_first' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.QuadraticPairLowerAudit.shared_disjoint_second' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.QuadraticPairLowerAudit.shared_not_disjoint_joint' depends on axioms: [propext, Quot.sound]
+'BeyondStrassen.QuadraticPairLowerAudit.joint_support_full' depends on axioms: [propext, Quot.sound]
+Compiling ThreeByThreeLower18Elimination
+Compiling ThreeByThreeLower18Certificate
+'BeyondStrassen.ThreeByThreeLower.three_by_three_lower18_of_pair14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling ThreeByThreeLower18
+BeyondStrassen.ThreeByThreeLower.three_by_three_lower18_of_quadraticization (h : PairQuadraticization) {k : Nat}
+  (p : Program k (rectInputsN 3 3) (rectOutputsN 3 3)) : 18 ≤ k
+'BeyondStrassen.ThreeByThreeLower.three_by_three_lower18_of_quadraticization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying Restriction
+replaying PrivateVariables
+replaying GuardedErasure
+replaying HardPair
+replaying ThreeByThreeLowerCore
+replaying ThreeByThreeLowerModel
+replaying ThreeByThreeLowerReduction
+replaying ThreeByThreeLowerDecode
+replaying ThreeByThreeLowerElimination
+replaying ThreeByThreeLowerSymmetry
+replaying ThreeByThreeLowerCertificate
+replaying Strassen
+replaying MatrixLower
+replaying CopyTerminal
+replaying MatrixExact
+replaying CopyUpper
+replaying GeneralSharingUpper
+replaying ThreeByThreeLowerInterface
+replaying ThreeByThreeLower
+replaying BooleanPolynomialNormalize
+replaying QuadraticPairScalars
+replaying QuadraticPairCounting
+replaying QuadraticPairLower14
+replaying QuadraticPairLowerAudit
+replaying ThreeByThreeLower18Elimination
+replaying ThreeByThreeLower18Certificate
+replaying ThreeByThreeLower18
+All 27 module sources remained unchanged during compilation and kernel replay.
+Verified: unconditional lower17, depth-one pair14, and conditional lower18.
+NOT proved: PairQuadraticization or the unrestricted pair14 premise.

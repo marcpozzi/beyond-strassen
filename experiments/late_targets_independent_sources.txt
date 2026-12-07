@@ -1,0 +1,175 @@
+Independent quadratic feedback sources: exclusion for any number of sources
+
+STATUS. Written proof, with a separate finite-dimensional exterior-algebra
+audit. This is not a Lean endpoint and does not prove the unrestricted
+pair13 or matrix18 claim. It strictly extends the disjoint two-source
+whole-circuit exclusion in late_targets_two_sources.txt.
+
+THEOREM. Let f,g be quadratic Boolean functions on F2^18, with the three
+alternating polars of f,g,f+g all nonsingular. Let Omega={s*t=0}, where s,t
+are affine functions with independent homogeneous parts. No circuit with
+at most twelve paid products computes (f,g) on Omega if it has this shape:
+
+  * Some paid gates are sources u_i=a_i*b_i, with raw affine operands.
+  * All 2m homogeneous operand normals a_i,b_i are independent.
+  * Every other gate has operands affine in the raw inputs and the u_i.
+  * Outputs are arbitrary affine decoders of all raw inputs and gates.
+
+Thus leaves may interact through products of distinct sources, but no leaf
+feeds another leaf and no source depends on another source. This is a
+whole-circuit theorem, not a theorem permitting an unrestricted suffix.
+
+The proof uses only the three rank18 conditions, not the special F8 pencil.
+
+1. Exact output shape and normalization of quadratic outputs
+
+Use a_i,b_i as the first 2m affine coordinates; their independent normals
+allow this simultaneously, including arbitrary operand constants. A leaf
+with operands x+sum alpha_i*u_i and y+sum beta_i*u_i expands exactly as
+
+  x*y + sum_i u_i*(alpha_i*y+beta_i*x+alpha_i*beta_i)
+      + sum_{i<j} (alpha_i*beta_j+alpha_j*beta_i)*u_i*u_j.
+
+Here u_i^2=u_i. Every output therefore has the form
+
+  F = Q + sum_i u_i*L_i + sum_{i<j} kappa_ij*u_i*u_j,             (1)
+
+where Q is quadratic and all L_i are affine. Q is precisely the output
+obtained by zeroing source inputs INSIDE leaves, together with free affine
+output terms; source readout terms may be absorbed into the constants L_i.
+
+If F is quadratic on the full cube, each kappa_ij=0: its quartic monomial
+a_i*b_i*a_j*b_j occurs nowhere else in (1). The remaining cubic terms
+cannot cancel across i, since a degree-three monomial contains at most one
+complete source pair. Hence L_i is affine in a_i,b_i alone, and u_i*L_i is
+a constant multiple of u_i.
+
+Consequently, if both outputs are globally quadratic, replace every source
+input INSIDE leaves by zero and adjust the source coefficients in each
+output decoder. This produces the same two outputs with the same number
+of gates, all now raw-affine products. This operation need not preserve
+internal leaves, so it is used only for complete outputs.
+
+2. The quadratic-output case is impossible
+
+A quadratic Boolean function vanishing on Omega is a constant multiple of
+p=s*t. Thus two quadratic outputs agreeing with f,g on Omega are f+eta*p
+and g+theta*p. The third scalar is completed with eta+theta. At least one
+of eta,theta,eta+theta is zero. Its polar rank remains18; the other two
+polar ranks are at least16, since adding p changes rank by at most2.
+
+The coherent rank sum is at least50. For a depth-one pair with k products,
+each product contributes rank at most2 to exactly two of the three scalar
+readouts, so the sum is at most4k. Twelve gates would give50<=48.
+
+3. A nonquadratic output has a promise normal in two source planes
+
+Let A_i=span(a_i,b_i) in the space of homogeneous linear normals, and let
+P=span(s,t) denote the homogeneous promise plane. Assume (1) agrees with a
+quadratic target on Omega and is nonquadratic. In affine coordinates s,t,
+its difference from the target is divisible by s*t in squarefree ANF.
+Its degree is at most4. There are two cases.
+
+QUARTIC CASE. The nonzero homogeneous degree-four part is
+
+  T4=sum_{ij in E} a_i wedge b_i wedge a_j wedge b_j.
+
+Think of E as a nonempty graph on the source indices. Its linear wedge
+annihilator is exactly
+
+  Ann(T4) = direct_sum { A_i : i is incident to every edge of E }. (2)
+
+Indeed a component of a normal in A_i contributes, for each edge jk not
+incident to i, a monomial with one factor from A_i and full pairs from A_j
+and A_k. Its source-pair multiplicity pattern determines i and the edge
+jk, so these terms cannot cancel. A component outside all source planes
+likewise cannot cancel. Conversely, each A_i whose vertex meets every edge
+annihilates every edge term. This proves (2).
+
+Divisibility by s*t implies both promise normals annihilate T4. Therefore
+P is contained in Ann(T4). The common vertices of all edges lie among the
+two endpoints of any selected edge ij, so P is contained in A_i+A_j.
+
+CUBIC CASE. All kappa_ij vanish, and the nonzero homogeneous cubic part is
+
+  T3=sum_i a_i wedge b_i wedge L_i.
+
+Promise divisibility gives T3=s wedge t wedge h, a decomposable nonzero
+three-form. Let D be its three-dimensional support, so P is a two-plane
+inside D. We show D meets the sum of at most two source planes in a space
+of dimension at least2.
+
+Write a basis of D as three rows in the coordinate basis consisting of
+the source pairs plus additional singleton coordinates. Each coordinate
+column is a vector of F2^3. A three-column determinant is a coefficient of
+T3. Such a determinant can be nonzero only if two selected columns belong
+to the same source pair, because every monomial of T3 contains a full pair.
+
+Choose three independent columns. Relabel them alpha,beta,gamma so that
+alpha,beta form source pair i and gamma belongs to a different group j.
+For any column delta outside groups i,j, both determinants
+
+  det(alpha,gamma,delta)=det(beta,gamma,delta)=0.
+
+Those triples use three distinct groups, so they have no complete pair.
+Since alpha,beta,gamma are independent, delta belongs to span(gamma).
+The two-dimensional subspace of D that annihilates the column gamma
+therefore has every coordinate outside groups i,j equal to zero.
+
+If j is a source pair, this subspace lies in A_i+A_j. If j is a singleton
+outside the sources, its own gamma coordinate also vanishes, so the
+subspace lies in A_i. In either case there is a subspace K of dimension2
+inside D, supported on at most two source planes. Since P also has
+dimension2 in D of dimension3, P meets K nontrivially.
+
+Both cases give a nonzero normal
+
+  ell in P intersection (A_i+A_j)                               (3)
+
+for at most two source planes. If only one source plane is needed and
+m>=2, choose any distinct source plane as the second one.
+
+4. A codimension-two promised slice gives a strict contradiction
+
+Assume m>=2 and choose (3). Because source planes form a direct sum, write
+ell=ell_i+ell_j. Every nonzero promise normal has an affine level whose
+hyperplane is contained in Omega: s=0, t=0, or s+t=1.
+
+If both components are nonzero, fix their affine levels compatibly with
+this promised level of ell. If one component is zero, fix the other to
+the promised level and fix any nonzero normal in the remaining source
+plane. The two normals are independent, so this gives a nonempty
+codimension-two affine space H contained in Omega. Fixing a nonzero normal
+in a two-dimensional source plane makes its product affine: one fixes an
+operand or the XOR of its operands. Thus both u_i,u_j are free on H.
+
+Delete these two source gates and absorb their now-affine values into the
+leaves. The other source operand normals remain independent on H, because
+the two restrictions involve only the removed source planes. Both final
+outputs are now genuinely quadratic on all of H, as H is contained in
+the promise. Apply Section1 to normalize the remaining complete circuit
+to depth one with at most ten products.
+
+Restricting a rank18 alternating form to a codimension-two subspace loses
+at most four ranks. Thus all three restricted target ranks are at least14,
+and the depth-one bound gives42<=4*10=40, a contradiction.
+
+5. Zero or one source
+
+With no source the circuit is already depth one, and Section2 applies.
+For one source u=a*b, a nonquadratic output has cubic part a wedge b wedge L
+with three-dimensional support D containing both P and A=span(a,b).
+Therefore P meets A nontrivially. Fix the corresponding promised affine
+hyperplane. The source becomes free, leaving at most eleven depth-one
+products on a codimension-one slice. Each restricted scalar rank is at
+least16, giving48<=44. Globally quadratic outputs use Section2 as before.
+
+SCOPE AND REMAINING GAP.
+
+The theorem includes every number of independent quadratic sources and
+arbitrary source-source interactions in leaves. It rules out their entire
+twelve-gate realizations of this promise pair. It does not assert that an
+arbitrary circuit at first-target gates9,10,11 has this shape. In particular,
+dependent source operand planes, source gates depending on previous gates,
+and leaf-to-leaf feedback remain outside this theorem. The unrestricted
+lower bound and the corresponding Lean endpoint remain unproved.

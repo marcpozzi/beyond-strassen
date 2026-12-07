@@ -1,0 +1,41 @@
+{
+  "scope": "Independent ANF enumeration of two-AND scalar circuits on x0*x1=0; no 18-gate lower-bound claim.",
+  "audit": {
+    "n": 6,
+    "promise_points": 48,
+    "first_gate_classes": 605,
+    "second_operand_planes": 1613535,
+    "quadratic_readouts": 915390,
+    "nonlinear_reuse_readouts": 127680,
+    "quadratic_classes": 16384,
+    "rank6_classes": 3360,
+    "reached_classes": 13024,
+    "rank_invariant_counterexamples": 0,
+    "seconds": 1.150871374993585
+  },
+  "trace_projection": {
+    "traceless_masks": [
+      85,
+      179,
+      489
+    ],
+    "inverses": [
+      340,
+      421,
+      241
+    ],
+    "inverse_xor": 0,
+    "full_polar_ranks": [
+      18,
+      18,
+      18
+    ],
+    "full_polar_inverse_xor_zero": true
+  },
+  "lean_formalized": false,
+  "unrestricted_lower18_proved": false,
+  "source_sha256": {
+    "three_by_three_18_promise_check.py": "ebb9f2ab26ecce8e2b6d869bfd436ec568365d40c0cf90045cc0674e7f18065d",
+    "three_by_three_18_promise_rank.cpp": "8ed958e12680ebfb75b9aa3e6b6f18794ff35e9bee333caf9d2254266a72dbf5"
+  }
+}

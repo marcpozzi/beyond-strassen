@@ -1,0 +1,51 @@
+{
+  "scope": "Literal truth tables for generalized active-quartic identities and all paid-wire decoders; no unrestricted classification claim",
+  "input_bits": 16,
+  "assignments": 65536,
+  "decoders_checked": 3072,
+  "decision_tree_leaves_checked": 8712,
+  "families": [
+    {
+      "centers": 1,
+      "leaves": 6,
+      "decoders_constant_second_switch": 8,
+      "decoders_nonconstant_second_switch": 504
+    },
+    {
+      "centers": 2,
+      "leaves": 5,
+      "decoders_constant_second_switch": 16,
+      "decoders_nonconstant_second_switch": 496
+    },
+    {
+      "centers": 3,
+      "leaves": 4,
+      "decoders_constant_second_switch": 32,
+      "decoders_nonconstant_second_switch": 480
+    },
+    {
+      "centers": 4,
+      "leaves": 3,
+      "decoders_constant_second_switch": 64,
+      "decoders_nonconstant_second_switch": 448
+    },
+    {
+      "centers": 5,
+      "leaves": 2,
+      "decoders_constant_second_switch": 128,
+      "decoders_nonconstant_second_switch": 384
+    },
+    {
+      "centers": 6,
+      "leaves": 1,
+      "decoders_constant_second_switch": 256,
+      "decoders_nonconstant_second_switch": 256
+    }
+  ],
+  "lower18_proved": false,
+  "source_sha256": {
+    "experiments/gate9_lowrank_identity_check.py": "933d12bfbce4a18ed2b473acd6e830f0e545a95d4dc6e62ad12bb38f48f67109",
+    "experiments/gate9_lowrank_reduction.txt": "71179bf901ccb28ef717a341ebc735a98d376d16c798016f2959a263fb45d8c3",
+    "experiments/gate9_lowrank_full_chart.cpp": "a21249d3e1f73feab9f24ddea20f8de14ca8886158ff88ea92d6ff55acb8b777"
+  }
+}

@@ -1,0 +1,40 @@
+Bounded spectral probes: no new universal inequality proved
+
+An alternative route would bound the product of the largest normalized
+Walsh coefficients of two circuit outputs f,g and their XOR by
+
+  peak(f)*peak(g)*peak(f+g) >= 2^(-2k).
+
+For quadratic outputs, this would imply the desired sum-of-half-ranks
+inequality. We do NOT have a proof. Likewise we do NOT have a proof that
+the three Fourier Shannon entropies always sum to at most4k.
+
+nonadjacent_late_walsh_probe.cpp tests actual complete Boolean functions,
+including their higher-degree parts. It enumerates all paid-dependency
+skeletons with three gates and six independent raw operand coordinates,
+and four gates and eight independent raw operand coordinates. It also
+tests20000 seeded random circuits for each gate count with arbitrary binary
+linear raw operand masks and arbitrary paid feedback masks. Operand
+constants in these probes are zero. All two-dimensional paid-readout
+subspaces are tested; free raw-affine output corrections do not change
+Walsh magnitudes.
+
+The run checked140448 three-gate readout pairs and843360 four-gate pairs.
+No Walsh-peak counterexample was found. The exact minimum unnormalized
+peak products were4096 and65536 respectively, equal to the proposed bounds.
+Floating-point entropy maxima were12 and16, also equal to the proposed
+bounds. Those numerical observations do not establish an arbitrary-gate
+theorem or exclude any remaining twelve-gate circuit.
+
+A superficially similar spectral-L1 claim is already FALSE with two gates:
+
+  w=a*b,          v=d*(c+w).
+
+The character Fourier L1 norms of w,v,w+v are2,3,3, whose product18 exceeds
+4^2=16. Therefore an L1-product argument cannot be substituted for the
+unproved Walsh-peak or Shannon-entropy inequalities.
+
+The investigation stopped after these bounded checks. The concrete progress
+from this branch is instead the proved dummy-fiber exclusion recorded in
+nonadjacent_late_dummy_fiber.txt, its Lean algebra/semantics modules, and
+the regular12-dimensional corollary in nonadjacent_late_regular12.txt.
