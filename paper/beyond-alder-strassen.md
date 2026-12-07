@@ -1,29 +1,29 @@
-# Beyond Alder–Strassen for Unrestricted Binary Matrix Multiplication
+# General-n Boolean AND-Gate Lower Bounds Beyond the 2n² − 1 Baseline
 
 ## Abstract
 
-The classical Alder–Strassen lower bound (1981) proves that bilinear/arithmetic multiplication of binary matrices over $\mathbb{F}_2$ requires at least $2n^2 - 1$ multiplications for $\langle n, n, n \rangle$ and $(n + p - 1)m + \max(n, p) - 1$ multiplications for rectangular $\langle n, m, p \rangle$. Recently, `GeneralNMatrixLower.lean` lifted both bounds verbatim to the **unrestricted Boolean XOR–AND circuit model** (`Restriction.Program`: arbitrary depth, arbitrary fan-out, arbitrary nonlinear feedback, no bilinear assumption).
+In the **algebraic / bilinear** model (formal polynomials over a field), classical lower bounds for matrix multiplication went well beyond Alder–Strassen's $2n^2 - 1$ (1981) decades ago—most notably Bläser (1999, 2003), who proved $\ge 2n^2 + n - 3$ over arbitrary fields, $\ge \frac{5}{2}n^2 - 3n$ for bilinear complexity, and $R_{\mathbb{F}_2}(\langle 3, 3, 3 \rangle) \ge 19$. Those algebraic arguments do **not** automatically carry over to the **unrestricted Boolean-function XOR–AND circuit model** (`Restriction.Program`: arbitrary nonlinear depth/feedback over $\mathbb{F}_2$, where $x^2 = x$ and higher-degree intermediate products may cancel arbitrarily).
 
-Here we **break the Alder–Strassen barrier** in the unrestricted Boolean XOR–AND circuit model across all $n \ge 3$ and formalize the entire proof suite in pure-kernel Lean 4.36.0 ([BeyondAlderStrassen.lean](../lean/BeyondAlderStrassen.lean), zero `sorry`, zero `admit`, zero `native_decide`, zero Mathlib, zero warnings, standard axioms `[propext, Classical.choice, Quot.sound]` only, independently replayed by `leanchecker -v`).
+`GeneralNMatrixLower.lean` first lifted the Alder–Strassen baseline ($2n^2 - 1$ for square $\langle n, n, n \rangle$ and $(n + p - 1)m + \max(n, p) - 1$ for rectangular $\langle n, m, p \rangle$) to this unrestricted Boolean model. Here we push past that $2n^2 - 1$ Boolean baseline across all $n \ge 3$ and formalize the entire proof suite in pure-kernel Lean 4.36.0 ([BeyondAlderStrassen.lean](../lean/BeyondAlderStrassen.lean), zero `sorry`, zero `admit`, zero `native_decide`, zero Mathlib, zero warnings, standard axioms `[propext, Classical.choice, Quot.sound]` only, independently replayed by `leanchecker -v`).
 
-Specifically, we prove:
+Specifically, in the unrestricted Boolean XOR–AND model over $\mathbb{F}_2$, we prove:
 
-1. **Unconditional Rectangular Breaking ($\Omega(n^2)$ margin, all $n, m, p$ with $3 \le np, 1 \le m$):**
+1. **Unconditional Rectangular Bound (all $n, m, p$ with $3 \le np, 1 \le m$):**
    $$\mathrm{MC}_\wedge(\langle n, m, p \rangle) \ge np + 3m - 3,$$
-   strictly beating Alder–Strassen $(2n - 1)m + n - 1$ on $\langle n, m, n \rangle$ by $(n - 2m)(n - 1) + 2(m - 1) > 0$ whenever $m = 1, n \ge 3$ or $m \ge 2, n \ge 2m$ (e.g., $\langle 4, 2, 4 \rangle \ge 19 > 17$, $\langle 5, 2, 5 \rangle \ge 28 > 22$, $\langle 6, 3, 6 \rangle \ge 42 > 38$).
-2. **Unconditional Singular-Hyperplane Breaking (all $n \ge 3$):**
+   improving the output-dimension bound $np$ by $+3m - 3$ in arbitrary depth and strengthening the $(n + p - 1)m + \max(n, p) - 1$ bound in `GeneralNMatrixLower.lean` whenever $m$ is small relative to $n, p$ (e.g., $\langle 4, 2, 4 \rangle \ge 19$ vs. $17$; $\langle 5, 2, 5 \rangle \ge 28$ vs. $22$; $\langle 6, 3, 6 \rangle \ge 42$ vs. $38$).
+2. **Unconditional Singular-Hyperplane Bound (all $n \ge 3$):**
    For **every** $n \ge 3$ and **every** nonzero singular matrix $C \in \mathbb{F}_2^{n \times n}$ ($\operatorname{rank}(C) \le n - 1$), every unrestricted arbitrary-depth Boolean circuit computing the bilinear hyperplane $C^\perp = \{\langle M, A B \rangle : \langle C, M \rangle = 0\}$ requires
    $$\mathrm{MC}_\wedge(C^\perp) \ge 2n^2 - 1,$$
-   strictly beating the Alder–Strassen hyperplane bound $2n^2 - 2$ (e.g., $31 > 30$ for $4 \times 4$, $49 > 48$ for $5 \times 5$).
+   strictly beating the $2n^2 - 2$ hyperplane baseline (e.g., $31 > 30$ for $4 \times 4$, $49 > 48$ for $5 \times 5$).
 3. **Unconditional Division-Algebra Dichotomy (all $n \ge 3$):**
    For **every** $n \ge 3$ and **every** unrestricted arbitrary-depth Boolean circuit of $k$ AND gates computing $\langle n, n, n \rangle$, **either**:
-   - $k \ge 2n^2$ (strictly breaking Alder–Strassen), **or**
+   - $k \ge 2n^2$, **or**
    - $k = 2n^2 - 1$ and peeling the last $n$ gates yields an $n$-dimensional **all-invertible division algebra** (semifield) $V_n \subseteq \mathbb{F}_2^{n \times n}$ whose **rank-1-free** orthogonal complement $V_n^\perp$ is computed by a $(2n^2 - n - 1)$-gate circuit.
-4. **Unconditional $2n^2$ Breaking Across All $n \ge 3$:**
+4. **Unconditional $2n^2$ Lower Bounds Across All $n \ge 3$:**
    - **Singular Last Gate (`singular_last_gate_lower_2n2`):** Any unrestricted arbitrary-depth circuit for $\langle n, n, n \rangle$ whose last AND gate has a singular output incidence mask ($\operatorname{rank}(D) \le n - 1$, including zero) requires $\ge 2n^2$ AND gates.
    - **Parallel Sink Layers (`sink_layer_breaks_alder_strassen`):** Any unrestricted arbitrary-depth circuit for $\langle n, n, n \rangle$ ending in a parallel sink layer with $> n$ linearly independent output masks requires $\ge 2n^2$ AND gates.
    - **Arbitrary Non-Bilinear Depth-1 Quadratic Circuits (`quadratic_circuit_lower_2n2`):** Every depth-1 quadratic Boolean circuit (allowing arbitrary $A \cdot A$, $B \cdot B$, $A \cdot B$, and constant terms in every AND gate) computing $\langle n, n, n \rangle$ requires $\ge 2n^2$ AND gates for every $n \ge 3$ ($4 \times 4 \ge 32$, $5 \times 5 \ge 50$, $\dots$).
-   - **Complete Arbitrary-Depth $3 \times 3$ (`three_by_three_unconditional_2n2`):** Closing the unique $n = 3$ division algebra $\mathbb{F}_8$ via `ThreeByThreeUnconditional18` gives $\mathrm{MC}_\wedge(\langle 3, 3, 3 \rangle) \ge 18 = 2 \cdot 3^2$ for arbitrary-depth circuits.
+   - **Complete Arbitrary-Depth $3 \times 3$ (`three_by_three_unconditional_2n2`):** Closing the unique $n = 3$ division algebra $\mathbb{F}_8$ via `ThreeByThreeUnconditional18` gives $\mathrm{MC}_\wedge(\langle 3, 3, 3 \rangle) \ge 18 = 2 \cdot 3^2$ for arbitrary-depth Boolean circuits.
 
 ---
 
